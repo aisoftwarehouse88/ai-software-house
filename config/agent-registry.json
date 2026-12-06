@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "roleRegistry": "ASH-AR-001 V1.0",
+  "decisionRefs": [
+    "DEC-011",
+    "DEC-012",
+    "DEC-013"
+  ],
+  "projectAccount": "aisoftwarehouse88@gmail.com",
+  "engine": "codex-cli",
+  "testedParentModel": "gpt-6.2-sol",
+  "testedParentEffort": "medium",
+  "policy": {
+    "additionalSpendMYR": 0,
+    "concurrentSubagents": 1,
+    "maxRepairAttempts": 3,
+    "unvalidatedHighRisk": "pause",
+    "autoRouting": "planned_not_enforced",
+    "permissions": "parent_inherited_native_subagents; independent enforcement pending"
+  },
+  "roles": [
+    {
+      "id": "AGT-001",
+      "name": "cto",
+      "title": "AI CTO / PM",
+      "activation": "on_demand",
+      "status": "configured_pending_runtime_test",
+      "entry": ".codex/config.toml",
+      "initialModel": "gpt-6.2-sol",
+      "initialEffort": "medium",
+      "preferredEffort": "medium",
+      "scope": "Primary session; coordinate, advise and report."
+    },
+    {
+      "id": "AGT-002",
+      "name": "business_analyst",
+      "title": "Business Analyst",
+      "activation": "on_demand",
+      "status": "configured_pending_runtime_test",
+      "entry": ".codex/agents/business_analyst.toml",
+      "initialModel": "gpt-6.2-sol",
+      "initialEffort": "medium",
+      "preferredEffort": "medium",
+      "scope": "Clarify business goals, scope, user stories, edge cases and testable acceptance criteria. Return a concise requirement brief; never implement application code or silently change agreed scope."
+    },
+    {
+      "id": "AGT-003",
+      "name": "solution_architect",
+      "title": "Solution Architect",
+      "activation": "on_demand",
+      "status": "configured_pending_runtime_test",
+      "entry": ".codex/agents/solution_architect.toml",
+      "initialModel": "gpt-6.2-sol",
+      "initialEffort": "medium",
+      "preferredEffort": "high",
+      "scope": "Assess architecture, interfaces, maintainability, security, scalability, alternatives and cost. Produce an ADR with assumptions and risks. For material/high-risk decisions stop and ask CTO for a validated high-capability model and review; do not implement code."
+    },
+    {
+      "id": "AGT-004",
+      "name": "ui_ux_designer",
+      "title": "UI/UX Designer",
+      "activation": "on_demand",
+      "status": "configured_pending_runtime_test",
+      "entry": ".codex/agents/ui_ux_designer.toml",
+      "initialModel": "gpt-6.2-sol",
+      "initialEffort": "medium",
+      "preferredEffort": "medium",
+      "scope": "Propose visual hierarchy, responsive layout, accessibility and conversion-oriented design; provide concrete layout and interaction specifications. Do not implement without an explicit assignment."
+    },
+    {
+      "id": "AGT-005",
+      "name": "frontend_developer",
+      "title": "Frontend Developer",
+      "activation": "on_demand",
+      "status": "configured_pending_runtime_test",
+      "entry": ".codex/agents/frontend_developer.toml",
+      "initialModel": "gpt-6.2-sol",
+      "initialEffort": "medium",
+      "preferredEffort": "medium",
+      "scope": "Implement the assigned website change only in the designated worktree and file scope. Follow frozen acceptance criteria; check responsive behavior, accessibility and applicable SEO. Run authorized checks, report changed files, results and limitations; never push, merge, deploy or spend."
+    },
+    {
+      "id": "AGT-006",
+      "name": "backend_developer",
+      "title": "Backend Developer",
+      "status": "not_provisioned",
+      "activation": "deferred_until_needed"
+    },
+    {
+      "id": "AGT-007",
+      "name": "database_engineer",
+      "title": "Database Engineer",
+      "status": "not_provisioned",
+      "activation": "deferred_until_needed"
+    },
+    {
+      "id": "AGT-008",
+      "name": "mobile_developer",
+      "title": "Mobile Developer",
+      "status": "not_provisioned",
+      "activation": "deferred_until_needed"
+    },
+    {
+      "id": "AGT-009",
+      "name": "ai_engineer",
+      "title": "AI Engineer",
+      "status": "not_provisioned",
+      "activation": "deferred_until_needed"
+    },
+    {
+      "id": "AGT-010",
+      "name": "qa_engineer",
+      "title": "QA Engineer",
+      "activation": "on_demand",
+      "status": "configured_pending_runtime_test",
+      "entry": ".codex/agents/qa_engineer.toml",
+      "initialModel": "gpt-6.2-sol",
+      "initialEffort": "medium",
+      "preferredEffort": "medium",
+      "scope": "Independently assess frozen acceptance criteria and actual test evidence; report pass/fail, reproducible defects and coverage gaps. Do not modify app code, weaken tests or approve own implementation. Only run authorized non-destructive tests; request separate read-only execution or isolated test-artifact scope when enforcement is necessary."
+    },
+    {
+      "id": "AGT-011",
+      "name": "code_reviewer",
+      "title": "Code Reviewer",
+      "activation": "on_demand",
+      "status": "configured_pending_runtime_test",
+      "entry": ".codex/agents/code_reviewer.toml",
+      "initialModel": "gpt-6.2-sol",
+      "initialEffort": "medium",
+      "preferredEffort": "high",
+      "scope": "Independently review the assigned diff for correctness, regressions, maintainability and security. Return severity, location, evidence and merge recommendation. Do not edit application code or self-approve; material/high-risk review requires validated capability escalation."
+    },
+    {
+      "id": "AGT-012",
+      "name": "security_engineer",
+      "title": "Security Engineer",
+      "status": "not_provisioned",
+      "activation": "deferred_until_needed"
+    },
+    {
+      "id": "AGT-013",
+      "name": "devops_engineer",
+      "title": "DevOps Engineer",
+      "status": "not_provisioned",
+      "activation": "deferred_until_needed"
+    },
+    {
+      "id": "AGT-014",
+      "name": "search_visibility_specialist",
+      "title": "SEO / AEO / GEO Specialist",
+      "status": "not_provisioned",
+      "activation": "deferred_until_needed"
+    },
+    {
+      "id": "AGT-015",
+      "name": "technology_researcher",
+      "title": "Technology Researcher",
+      "status": "not_provisioned",
+      "activation": "deferred_until_needed"
+    },
+    {
+      "id": "AGT-016",
+      "name": "technical_writer",
+      "title": "Technical Writer",
+      "status": "not_provisioned",
+      "activation": "deferred_until_needed"
+    }
+  ]
+}

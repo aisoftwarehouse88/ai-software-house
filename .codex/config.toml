@@ -1,0 +1,7 @@
+# Project-scoped settings. No provider credentials or permission overrides.
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 1
