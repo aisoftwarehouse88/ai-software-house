@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-MY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Preview the Stillform Interiors consultation enquiry experience with this demonstration form.">
+  <title>Contact | Stillform Interiors</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="index.html" aria-label="Stillform Interiors home">
+        <svg class="plan-mark" viewBox="0 0 50 38" fill="none" aria-hidden="true"><path d="M2 36V19H33V36M17 19V3H48V31" stroke="currentColor" stroke-width="2"/></svg>
+        <span>Stillform Interiors</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" hidden>Menu <span class="menu-icon" aria-hidden="true"></span></button>
+      <nav class="site-nav" id="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="contact-page" id="main-content" tabindex="-1">
+    <div class="frame contact-layout">
+      <section class="contact-intro" aria-labelledby="page-title">
+        <h1 id="page-title">Contact</h1>
+        <p class="lead">Tell us a little about your home and what you’d like to change.</p>
+        <div class="contact-area">
+          <h2>Service area</h2>
+          <p>Kuala Lumpur &amp; Klang Valley</p>
+        </div>
+      </section>
+      <section class="form-panel" aria-labelledby="consultation-enquiry">
+        <h2 id="consultation-enquiry" tabindex="-1">Consultation enquiry</h2>
+        <p id="demo-note"><strong>Demonstration form.</strong> Use sample details. This form simulates an enquiry without sending or saving any information.</p>
+        <p class="form-note">All fields are required unless marked optional.</p>
+        <noscript><p>Enable JavaScript to try the demonstration form.</p></noscript>
+        <form id="enquiry-form" aria-labelledby="consultation-enquiry" aria-describedby="demo-note" autocomplete="off">
+          <fieldset disabled>
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" type="text" required aria-describedby="name-error">
+                <p class="field-error" id="name-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" type="email" required aria-describedby="email-error">
+                <p class="field-error" id="email-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="location">Project location</label>
+                <input id="location" type="text" required aria-describedby="location-error">
+                <p class="field-error" id="location-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="service">Service of interest <span>(optional)</span></label>
+                <select id="service">
+                  <option value="">Select a service</option>
+                  <option>Interior design</option>
+                  <option>Space planning</option>
+                  <option>Materials &amp; finishes</option>
+                  <option>Still deciding</option>
+                </select>
+              </div>
+              <div class="field field-wide">
+                <label for="project">Tell us about your project</label>
+                <textarea id="project" rows="5" required aria-describedby="project-error"></textarea>
+                <p class="field-error" id="project-error" hidden></p>
+              </div>
+            </div>
+            <button class="button" type="submit">Send enquiry <span class="arrow" aria-hidden="true"></span></button>
+          </fieldset>
+          <p class="form-status" role="status" aria-atomic="true"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer" id="site-footer">
+    <div class="frame footer-inner">
+      <a href="index.html" aria-label="Stillform Interiors home">Stillform Interiors</a>
+      <p>Kuala Lumpur &amp; Klang Valley</p>
+    </div>
+  </footer>
+</body>
+</html>
