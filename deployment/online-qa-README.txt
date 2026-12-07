@@ -1,0 +1,1 @@
+ASH-019 online QA adapter; uses existing Playwright environment. 9 pure URL/allowlist assertions PASS; remote browser run pending. No API token or source changes. Use --mode online with existing site and separate new output folder.
