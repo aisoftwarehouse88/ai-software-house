@@ -1,0 +1,13 @@
+test_actual_static_QA (__main__.TestLoop.test_actual_static_QA) ... ok
+test_blocked_no_repair (__main__.TestLoop.test_blocked_no_repair) ... ok
+test_invalid_patch (__main__.TestLoop.test_invalid_patch) ... ok
+test_limit_mock_adapters (__main__.TestLoop.test_limit_mock_adapters) ... ok
+test_out_of_scope_failure (__main__.TestLoop.test_out_of_scope_failure) ... ok
+test_qa_evidence_mismatch (__main__.TestLoop.test_qa_evidence_mismatch) ... ok
+test_reject_partial (__main__.TestLoop.test_reject_partial) ... ok
+test_success_mock_adapters (__main__.TestLoop.test_success_mock_adapters) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.969s
+
+OK
