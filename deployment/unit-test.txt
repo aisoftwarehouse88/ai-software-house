@@ -1,0 +1,11 @@
+test_good_html_redirect (__main__.SmokeTests.test_good_html_redirect) ... ok
+test_missing_noindex (__main__.SmokeTests.test_missing_noindex) ... ok
+test_preview (__main__.SmokeTests.test_preview) ... ok
+test_reject_wrong_host (__main__.SmokeTests.test_reject_wrong_host) ... ok
+test_wrong_bytes (__main__.SmokeTests.test_wrong_bytes) ... ok
+test_wrong_route (__main__.SmokeTests.test_wrong_route) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK

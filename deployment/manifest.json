@@ -1,0 +1,18 @@
+{
+  "schema": "ASH-019-STAGING-0.1",
+  "source_commit": "62a96436e2d14c9a758e27aa308f628d348c0192",
+  "project": "ash-stillform-staging",
+  "branch": "staging",
+  "source_sha256": {
+    "assets/courtyard.jpg": "c444e0b21b692fd498d752f42bcac02d39c8f620012763dfd9ebdbcf68f36d44",
+    "assets/hero.jpg": "1544dbe6939003d4107d67b6a08c2605104acd1ae8b77d643c9a8ca5a1d8acc1",
+    "assets/walnut.jpg": "c253024b4a830187ae3419ca08019a9807de192c5e5fa1430247dc9b3a49dbb5",
+    "about.html": "2aa4d2c850456b5e0ec2e985ff8ac88bc046323c84448358b17db6c7975ec997",
+    "app.js": "000177a53c13f273b6eef06fbaeb79627b94c0af1169ac3202ca409544974965",
+    "contact.html": "6b331830c2dda39e07d3fa9c5fbde7c30018d33fcd1837c3a6d756edfc509ae4",
+    "index.html": "37f302b617ae127744e2d3018fd7fbe1c15fcc9b3e99614f39dc3a38bd8bbe10",
+    "portfolio.html": "43fcd15b937ffa604050906ff0af6a332a3d3bc201e816cfd9d965ec18f41210",
+    "services.html": "75250536b8310950368eba6a41c31a65d944048e253d6eba6a12e05ed197b5a7",
+    "styles.css": "e85cb0fec8e25da60c445bf99c6fc6baa28c5eba892b64d87a83e02641a51307"
+  }
+}
