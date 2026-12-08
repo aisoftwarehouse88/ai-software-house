@@ -1,0 +1,1 @@
+{"type":"object","properties":{"proposalSha256":{"type":"string"},"verdict":{"type":"string","enum":["CONTINUE","PAUSE"]},"rationale":{"type":"string"}},"required":["proposalSha256","verdict","rationale"],"additionalProperties":false}

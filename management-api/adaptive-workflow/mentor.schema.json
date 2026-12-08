@@ -1,0 +1,1 @@
+{"type":"object","properties":{"evidenceAttempt":{"type":"string"},"verdict":{"type":"string","enum":["CONTINUE","PAUSE"]},"strategy":{"type":"string"},"rationale":{"type":"string"},"testPlan":{"type":"string"}},"required":["evidenceAttempt","verdict","strategy","rationale","testPlan"],"additionalProperties":false}
