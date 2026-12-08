@@ -1,10 +1,11 @@
 {
   "schemaVersion": 1,
-  "roleRegistry": "ASH-AR-001 V1.0",
+  "roleRegistry": "ASH-AR-001 V1.1 (DEC-028 configuration candidate)",
   "decisionRefs": [
     "DEC-011",
     "DEC-012",
-    "DEC-013"
+    "DEC-013",
+    "DEC-028"
   ],
   "projectAccount": "aisoftwarehouse88@gmail.com",
   "engine": "codex-cli",
@@ -16,7 +17,17 @@
     "maxRepairAttempts": 3,
     "unvalidatedHighRisk": "pause",
     "autoRouting": "planned_not_enforced",
-    "permissions": "parent_inherited_native_subagents; independent enforcement pending"
+    "permissions": "parent_inherited_native_subagents; independent enforcement pending",
+    "legacyMaxRepairAttemptsNote": "maxRepairAttempts retained for backwards compatibility with previous fixed POCs only; not the new per-defect policy. Live integration pending.",
+    "repairPolicy": {
+      "status": "approved_local_candidate_tested_live_integration_pending",
+      "sameDefectEscalationThreshold": 3,
+      "projectFixedCallCeiling": null,
+      "projectFixedTokenCeiling": null,
+      "afterEscalation": "CTO-approved evidence-linked distinct strategy; subsequent continuation requires objective progress; stop on no valid path",
+      "zeroAdditionalSpend": true,
+      "quotaAndProcessEligibilityRequired": true
+    }
   },
   "roles": [
     {
@@ -29,7 +40,7 @@
       "initialModel": "gpt-6.2-sol",
       "initialEffort": "medium",
       "preferredEffort": "medium",
-      "scope": "Primary session; coordinate, advise and report."
+      "scope": "Primary session; coordinate, advise and report. Own evidence-based continuation decisions and per-defect escalation under DEC-028; no universal project cap, retain zero extra spend, quota and execution safety gates."
     },
     {
       "id": "AGT-002",
@@ -53,7 +64,12 @@
       "initialModel": "gpt-6.2-sol",
       "initialEffort": "medium",
       "preferredEffort": "high",
-      "scope": "Assess architecture, interfaces, maintainability, security, scalability, alternatives and cost. Produce an ADR with assumptions and risks. For material/high-risk decisions stop and ask CTO for a validated high-capability model and review; do not implement code."
+      "scope": "Assess architecture, interfaces, maintainability, security, scalability, alternatives and cost. Produce an ADR with assumptions and risks. For material/high-risk decisions stop and ask CTO for a validated high-capability model and review; do not implement code. On demand, provide technical mentoring and independent defect RCA after three failed repairs or recurrence events of the same defect, or earlier for complex risks. Review prior evidence, propose a distinct testable strategy or recommend pause. Use fresh independent context; if own architecture implicated request independent second opinion. CTO decides continuation; QA retains frozen acceptance. No code writes or new privileges.",
+      "operatingModes": [
+        "architecture",
+        "technical_mentor",
+        "escalation_rca"
+      ]
     },
     {
       "id": "AGT-004",
