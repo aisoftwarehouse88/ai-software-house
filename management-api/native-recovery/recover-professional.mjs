@@ -1,0 +1,61 @@
+// One bounded local recovery of the exact failed synthetic workflow. Original state is read-only.
+import fs from 'node:fs';import path from 'node:path';import os from 'node:os';
+import {DatabaseSync} from 'node:sqlite';import {createHash} from 'node:crypto';import {fileURLToPath} from 'node:url';
+import {createInterface} from 'node:readline/promises';
+import {spawnSync} from 'node:child_process';
+import {nativeArgs,nativeSpec,resolveWindowsTarget} from './native-transport.mjs';
+import {createAdapter,capture,minimalEnv,checkEnvironment} from './codex-adapter-v2.mjs';
+import {PRO_BRIEF,PRO_ACTIONS,validateDesign,validatePage,renderProfessional,validateReview} from './professional.mjs';
+import {verifyRelease} from './remote.mjs';
+export const DESIGN_HASH='8c529ffe02d332231765c45ffd1d930ee627cd6f3b8c27c6272bed9f5d351e00';
+const BASE_MANIFEST='8fe33683cca0212e0e075a99dda1252aba0b863c485c7f5ae8475fe81ec5fe73';
+const LIVE_FINGERPRINT='c2dbffa147f07cf73e32ad27caf390125cb2a9b58189448727204232eb8d9c48';
+const RELEASE='fae897b23c86e0790d7639c89480a01d5797125e7b13878a9cfacc2c232256d4';
+const hash=x=>createHash('sha256').update(x).digest('hex');
+const knownUsage={input:21086,cachedInput:13952,output:174,total:21260};
+function regular(p,limit){const st=fs.lstatSync(p);if(!st.isFile()||st.isSymbolicLink()||st.size>limit)throw Error('unsafe_evidence');return fs.readFileSync(p);}
+function dir(p){const s=fs.lstatSync(p);if(!s.isDirectory()||s.isSymbolicLink())throw Error('unsafe_evidence');}
+function readDb(p,fn){const before=hash(regular(p,10000000));for(const suffix of ['-wal','-journal','-shm','.controller-lock'])if(fs.existsSync(p+suffix))throw Error('active_or_unreconciled_database');const db=new DatabaseSync(p,{readOnly:true});let out;try{out=fn(db)}finally{db.close()}if(hash(regular(p,10000000))!==before)throw Error('checkpoint_changed');return out;}
+function sameUsage(a,b){return !!a&&Object.keys(b).every(k=>a[k]===b[k]);}
+export function validateCheckpoint(s,expected=DESIGN_HASH){
+ if(s?.schema!==1||!Array.isArray(s.projects)||s.projects.length!==1||!Array.isArray(s.jobs)||s.jobs.length!==5||s.recoveryRequired)throw Error('checkpoint_not_eligible');
+ const p=s.projects[0][1],jobs=s.jobs.map(x=>x[1]);if(p.brief!==PRO_BRIEF||p.revision!==1||p.approvedRevision!==1||!PRO_ACTIONS.every((a,i)=>jobs[i]?.action===a&&jobs[i].projectId===p.id&&jobs[i].revision===1&&jobs[i].workflow==='professional-v1'))throw Error('checkpoint_scope_mismatch');
+ const [d,f,...rest]=jobs;if(d.status!=='succeeded'||d.attempt!==1||d.report?.reason!=='role_output_verified'||!sameUsage(d.report.usage,knownUsage)||f.status!=='failed'||f.attempt!==1||f.report?.reason!=='nonzero_exit'||f.report?.usage!==null||rest.some(j=>j.status!=='queued'||j.attempt!==0)||jobs.some(j=>j.leaseId))throw Error('checkpoint_not_eligible');
+ const design=validateDesign(d.report.spec);if(hash(JSON.stringify(design))!==expected)throw Error('design_hash_mismatch');return {design,designSha256:expected,priorUsage:{...knownUsage},priorUnknownReceipts:1};
+}
+export function readCheckpoint(root,expected=DESIGN_HASH){
+ const manifest=regular(path.join(root,'remote-release.json'),20000);if(hash(manifest)!==BASE_MANIFEST||verifyRelease(root,JSON.parse(manifest))!==RELEASE)throw Error('wrong_base_release');
+ const old=path.join(root,'professional-live-verification'),remote=path.join(root,'remote-state'),runner=path.join(old,'runner');for(const p of [old,remote,runner])dir(p);
+ for(const lock of [path.join(remote,'runner.lock'),path.join(runner,'worker.lock')])if(fs.existsSync(lock))throw Error('runner_still_active');
+ readDb(path.join(remote,'journal.sqlite'),db=>{const permit=db.prepare('SELECT id FROM live_budget WHERE id=1').get();const r=db.prepare('SELECT fingerprint,result FROM jobs WHERE id=?').get('ash-r-live-002');if(!permit||!r?.result||r.fingerprint!==LIVE_FINGERPRINT)throw Error('prior_permit_missing');const v=JSON.parse(r.result);if(v.status!=='INTERRUPTED'||v.details?.reason!=='live_process_uncertain'||v.fingerprint!==LIVE_FINGERPRINT||v.release!==RELEASE)throw Error('prior_receipt_mismatch');});
+ readDb(path.join(runner,'journal.sqlite'),db=>{if(db.prepare('SELECT payload FROM journal WHERE id=1').get())throw Error('worker_reconciliation_required');});
+ return readDb(path.join(old,'control.sqlite'),db=>validateCheckpoint(JSON.parse(db.prepare('SELECT payload FROM control_state WHERE id=1').get().payload),expected));
+}
+export async function mockTransport(design){
+ const temp=fs.mkdtempSync(path.join(os.tmpdir(),'ash-native-echo-'));try{
+ const entry=path.join(temp,'echo.cjs');fs.writeFileSync(entry,"const fs=require('node:fs');process.stdout.write(JSON.stringify({args:process.argv.slice(2),stdin:fs.readFileSync(0,'utf8')}))\n",{flag:'wx'});
+ const target={command:process.execPath,prefix:[entry]};const out={};
+ for(const mode of ['pro_design','pro_develop']){const ctx={design};const expected=nativeArgs(mode,ctx);const r=await capture({...nativeSpec(target,mode,ctx),cwd:temp,env:minimalEnv(process.env),timeoutMs:15000});if(r.uncertain||r.code!==0)throw Error('mock_transport_failed');const actual=JSON.parse(r.stdout);out[mode]={argvExact:JSON.stringify(expected.args)===JSON.stringify(actual.args),promptExact:expected.stdin===actual.stdin,expectedArgs:expected.args.length,actualArgs:actual.args.length,promptSha256:hash(actual.stdin)};if(!out[mode].argvExact||!out[mode].promptExact)throw Error('mock_transport_mismatch');}return out;
+ }finally{fs.rmSync(temp,{recursive:true,force:true})}
+}
+const json=(p,x)=>fs.writeFileSync(p,JSON.stringify(x,null,2)+'\n',{flag:'wx',flush:true,mode:0o600});
+export async function runRecovery({root,checkpoint,adapter,authorized=false,signal}){
+ if(!authorized||signal?.aborted)return {status:'NOT_AUTHORIZED',modelAttempts:0};
+ const design=validateDesign(checkpoint.design);if(hash(JSON.stringify(design))!==checkpoint.designSha256)throw Error('design_hash_mismatch');
+ const folder=path.join(root,'professional-recovery-v1');fs.mkdirSync(folder,{mode:0o700}); // exclusive, durable budget; never reuse a directory
+ const attempts=[],prior={...checkpoint.priorUsage};let unknown=checkpoint.priorUnknownReceipts,artifact=null,review=null,status='UNVERIFIED',reason='recovery_incomplete';
+ json(path.join(folder,'permit.json'),{schema:1,designSha256:checkpoint.designSha256,additionalRoleAttemptsMax:2,originalDesignReused:true,extraSpendingAuthorizedMYR:0});
+ async function role(action,ctx){if(signal?.aborted)throw Error('cancelled_before_dispatch');if(attempts.length>=2)throw Error('budget_exhausted');const i=attempts.length+1;json(path.join(folder,`attempt-${i}-started.json`),{action,startedAt:new Date().toISOString()});const receipt={action,status:'INTERRUPTED',reason:'role_result_unknown',usage:null};attempts.push(receipt);let x;try{x=await adapter.role(action,ctx,{signal})}catch{unknown++;throw Error('role_result_unknown')}if(!x||!['PASS','FAILED','BLOCKED','INTERRUPTED'].includes(x.status)||typeof x.reason!=='string'||!/^[a-z0-9_]{1,100}$/.test(x.reason)){unknown++;throw Error('role_result_unknown')}const u=x.usage;const valid=u&&['input','cachedInput','output','total'].every(k=>Number.isSafeInteger(u[k])&&u[k]>=0)&&u.cachedInput<=u.input&&u.total===u.input+u.output;if((u&&!valid)||(x.status==='PASS'&&!valid)){unknown++;throw Error('role_result_unknown')}receipt.status=x.status;receipt.reason=x.reason;receipt.usage=u??null;if(!receipt.usage)unknown++;else for(const k of Object.keys(prior))prior[k]+=receipt.usage[k];json(path.join(folder,`attempt-${i}-result.json`),receipt);return x;}
+ try{const dev=await role('pro_develop',{design});if(dev.status!=='PASS'){reason=dev.reason;return finish()}const page=validatePage(dev.spec,design); // validatePage returns markup; original page AST is preserved separately
+ json(path.join(folder,'page.json'),dev.spec);const html=renderProfessional(design,dev.spec);const bytes=Buffer.from(html);const digest=hash(bytes);const staged=path.join(folder,'candidate.html');fs.writeFileSync(staged,bytes,{flag:'wx',flush:true});if(!fs.readFileSync(staged).equals(bytes)||!page)throw Error('artifact_integrity_failed');
+ const qa=await role('pro_review',{design,page:dev.spec});review=qa.spec??null;if(qa.status!=='PASS'){reason=qa.reason;return finish()}validateReview(qa.spec,digest);if(qa.spec.verdict!=='PASS'||hash(fs.readFileSync(staged))!==digest)throw Error('artifact_integrity_failed');fs.copyFileSync(staged,path.join(folder,'Tidy-Studio.html'),fs.constants.COPYFILE_EXCL);artifact={file:'professional-recovery-v1/Tidy-Studio.html',sha256:digest};status='PASS';reason='bounded_recovery_source_qa_passed';return finish();
+ }catch(e){reason=['cancelled_before_dispatch','budget_exhausted','role_result_unknown','artifact_integrity_failed'].includes(e.message)?e.message:'recovery_failed';return finish();}
+ function finish(){const out={status,reason,designReused:true,designSha256:checkpoint.designSha256,additionalRoleAttempts:attempts.length,additionalRoleAttemptsMax:2,attempts,usage:{...prior,unknownReceipts:unknown},review,artifact,actualCharges:null,extraSpendingAuthorizedMYR:0,visualAcceptance:'pending'};json(path.join(folder,'recovery-result.json'),out);return out;}
+}
+function noCodexRunning(env){const sr=Object.entries(env).find(([k])=>k.toLowerCase()==='systemroot')?.[1];if(!sr)throw Error('windows_root_missing');const script="$ErrorActionPreference='Stop'; $p=@(Get-Process -Name codex -ErrorAction SilentlyContinue); [Console]::WriteLine($p.Count)";const r=spawnSync(path.join(sr,'System32','WindowsPowerShell','v1.0','powershell.exe'),['-NoProfile','-NonInteractive','-EncodedCommand',Buffer.from(script,'utf16le').toString('base64')],{encoding:'utf8',timeout:10000,maxBuffer:10000,env,windowsHide:true});return !r.error&&r.status===0&&r.stdout.trim()==='0';}
+async function main(){
+ const root=path.dirname(fileURLToPath(import.meta.url));if(process.platform!=='win32'||!checkEnvironment(process.env))throw Error('windows_and_clean_environment_required');if(fs.existsSync(path.join(root,'professional-recovery-v1')))throw Error('recovery_already_reserved');
+ const checkpoint=readCheckpoint(root),mock=await mockTransport(checkpoint.design),env=minimalEnv(process.env);const temp=fs.mkdtempSync(path.join(os.tmpdir(),'ash-native-preflight-'));let target;try{target=resolveWindowsTarget(env,{cwd:temp});}finally{fs.rmSync(temp,{recursive:true,force:true});}const adapter=createAdapter({enabled:true,resolve:()=>target});const preflight=await adapter.preflight();const clean=noCodexRunning(env);console.log(JSON.stringify({status:preflight.status==='PASS'&&clean?'TRANSPORT_PREFLIGHT_PASS':'STOP',modelCalls:0,designSha256:checkpoint.designSha256,originalCheckpoint:'preserved_read_only',transport:mock,cliKind:target.kind,preflight,noCodexProcessObserved:clean},null,2));if(preflight.status!=='PASS'||!clean)throw Error('preflight_or_process_check_failed');
+ const rl=createInterface({input:process.stdin,output:process.stdout});let answer;try{answer=await rl.question('Optional one-time recovery: max TWO additional role attempts (Developer then Reviewer), reuse saved design. Confirm original Runner stopped, no old model task running, authorized ChatGPT account and available allowance, zero paid credits, auto reload OFF. Type Y to explicitly authorize these two additional attempts, or N to stop with zero model calls: ')}finally{rl.close()}if(answer!=='Y'){console.log('STOP: zero model calls; no recovery permit created.');return;}if(!noCodexRunning(env))throw Error('prior_process_detected');readCheckpoint(root);const ac=new AbortController();const stop=()=>ac.abort();process.on('SIGINT',stop);process.on('SIGTERM',stop);try{const result=await runRecovery({root,checkpoint,adapter,authorized:true,signal:ac.signal});console.log(JSON.stringify(result,null,2));if(result.status!=='PASS')process.exitCode=1;}finally{process.off('SIGINT',stop);process.off('SIGTERM',stop)}
+}
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))main().catch(e=>{console.log(JSON.stringify({status:'STOP',reason:/^[a-z0-9_]+$/.test(e.message)?e.message:'local_check_failed',noAutomaticRetry:true},null,2));process.exitCode=1;});
