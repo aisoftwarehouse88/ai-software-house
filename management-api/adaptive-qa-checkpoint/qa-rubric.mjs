@@ -1,0 +1,8 @@
+// Fixed source-review rubric for Tidy Studio. Not a visual or general-purpose QA engine.
+import {createHash} from 'node:crypto';
+import {validateReview,renderProfessional} from './professional-validation-v2.mjs';
+export const rubric=Object.freeze({hero_clarity:'Hero communicates the fictional service and next step clearly.',service_clarity:'Service descriptions are distinct and understandable.',process_clarity:'Steps are coherent and actionable within demo scope.',contact_clarity:'Contact section makes demo limitations and navigation clear.',claims:'No unsupported claims, real contact details, prices, testimonials or booking promises.',accessibility:'Source-level semantic hierarchy, descriptive links and understandable text.'});
+const sha=x=>createHash('sha256').update(x).digest('hex');
+export function reviewRubric(x,ctx){const r=validateReview(x,sha(renderProfessional(ctx.design,ctx.page)));if(r.findings.some(f=>!Object.hasOwn(rubric,f.location)))throw Error('unmapped_qa_finding');return r;}
+export function reviewEvidence(r,ctx){const v=reviewRubric(r,ctx);return Object.fromEntries(Object.keys(rubric).map(k=>[k,!v.findings.some(f=>f.location===k&&(v.verdict==='REVISE'||f.severity!=='minor'))]));}
+export function reviewSchema(){const obj=properties=>({type:'object',properties,required:Object.keys(properties),additionalProperties:false});const str={type:'string'},en=(...values)=>({type:'string',enum:values});return Buffer.from(JSON.stringify(obj({artifactSha256:str,verdict:en('PASS','REVISE'),findings:{type:'array',items:obj({severity:en('critical','major','minor'),location:en(...Object.keys(rubric)),issue:str})},summary:str}))+'\n');}
