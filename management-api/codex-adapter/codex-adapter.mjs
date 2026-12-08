@@ -7,10 +7,45 @@ const FLAGS=['-a','never','-c','approval_policy="never"','exec','--json','--sand
 const badEnv=/^(OPENAI_(API_KEY|BASE_URL|API_BASE|ORG_ID|PROJECT_ID)|CODEX_(API_KEY|ACCESS_TOKEN|HOME)|AZURE_OPENAI_.*|ANTHROPIC_API_KEY)$/i;
 export function checkEnvironment(env){return !Object.entries(env).some(([k,v])=>badEnv.test(k)&&v);}
 function minimalEnv(env){const keep=/^(PATH|PATHEXT|SYSTEMROOT|WINDIR|COMSPEC|TEMP|TMP|USERPROFILE|HOME|APPDATA|LOCALAPPDATA|HOMEDRIVE|HOMEPATH|USERNAME|USER|LOGNAME|LANG|LC_.*|PROGRAMFILES(?:\(X86\))?|PROGRAMDATA|NUMBER_OF_PROCESSORS|PROCESSOR_ARCHITECTURE|OS)$/i;return Object.fromEntries(Object.entries(env).filter(([k])=>keep.test(k)));}
-export function windowsSpec(mode,env){if(process.platform!=='win32')throw Error('windows_only');const root=env.SystemRoot||env.SYSTEMROOT;if(!root||!path.isAbsolute(root))throw Error('windows_root_missing');const command=path.join(root,'System32','WindowsPowerShell','v1.0','powershell.exe');const argv=mode==='version'?['--version']:mode==='login'?['login','status']:mode==='probe'?FLAGS:null;if(!argv)throw Error('invalid_mode');const quoted=argv.map(s=>"'"+s.replaceAll("'","''")+"'").join(' ');const script=`$ErrorActionPreference='Stop'; $OutputEncoding=[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false); $c=Get-Command codex -CommandType Application,ExternalScript -ErrorAction Stop; & $c.Source ${quoted}; exit $LASTEXITCODE`;return {command,args:['-NoProfile','-NonInteractive','-EncodedCommand',Buffer.from(script,'utf16le').toString('base64')]};}
+// Use the single-command selection proven by the Founder diagnostic. Do not bypass execution policy.
+export function windowsScript(mode){
+ const argv=mode==='version'?['--version']:mode==='login'?['login','status']:mode==='probe'?FLAGS:null;
+ if(!argv)throw Error('invalid_mode');
+ const quoted=argv.map(s=>"'"+s.replaceAll("'","''")+"'").join(' ');
+ const select="$ErrorActionPreference='Stop'; $c=Get-Command codex -ErrorAction Stop | Select-Object -First 1; if($c.CommandType -notin @('Application','ExternalScript') -or -not $c.Source) { exit 42 }; ";
+ // Windows PowerShell 5.1 may serialize native stderr as CLIXML. Capture the login message in the success stream,
+ // without suppressing errors or interpreting arbitrary XML. Accept only a single exact line after successful exit.
+ if(mode==='login')return select+"$ErrorActionPreference='Continue'; $global:LASTEXITCODE=99; $lines=@(& $c.Source "+quoted+" 2>&1); $rc=$LASTEXITCODE; foreach($line in $lines){ [Console]::WriteLine([string]$line) }; exit $rc";
+ if(mode==='version')return select+"$global:LASTEXITCODE=99; & $c.Source "+quoted+"; exit $LASTEXITCODE";
+ return select+"$OutputEncoding=[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false); $ErrorActionPreference='Continue'; $global:LASTEXITCODE=99; & $c.Source "+quoted+"; exit $LASTEXITCODE";
+}
+export function windowsSpec(mode,env){if(process.platform!=='win32')throw Error('windows_only');const root=Object.entries(env).find(([k])=>k.toLowerCase()==='systemroot')?.[1];if(!root||!path.isAbsolute(root))throw Error('windows_root_missing');const command=path.join(root,'System32','WindowsPowerShell','v1.0','powershell.exe');return {command,args:['-NoProfile','-NonInteractive','-EncodedCommand',Buffer.from(windowsScript(mode),'utf16le').toString('base64')]};}
+// Diagnostic metadata is allowlisted. Never expose raw subprocess output, paths, auth cache or environment values.
+export function preflightSummary(r,expected){const out=r.stdout||'',err=r.stderr||'';return {exitCode:Number.isInteger(r.code)?r.code:null,uncertain:r.uncertain===true,stdoutChars:out.length,stderrChars:err.length,exactExpected:r.code===0&&!r.uncertain&&out.trim()===expected,clixml:/#< CLIXML/i.test(err),commandNotFound:/CommandNotFoundException|not recognized as the name|cannot find the (?:file|path)/i.test(out+'\n'+err),executionPolicy:/PSSecurityException|running scripts is disabled|not digitally signed/i.test(out+'\n'+err)};}
 // A timeout/abort/overflow is uncertain: Windows descendants are NOT proven stopped.
 // Never retry such a model job automatically or report success from a partial trace.
 export function capture({command,args,cwd,env,timeoutMs=60000,signal,maxBytes=200000}){return new Promise(resolve=>{let out=[],err=[],bytes=0,reason=null,done=false,timer,grace;let child;const finish=x=>{if(done)return;done=true;clearTimeout(timer);clearTimeout(grace);signal?.removeEventListener('abort',abort);resolve(x)};const stop=r=>{if(reason||done)return;reason=r;try{child?.kill()}catch{}grace=setTimeout(()=>{child?.stdout?.destroy();child?.stderr?.destroy();child?.unref();finish({uncertain:true,reason:r})},1500);};const abort=()=>stop('cancelled_or_lease_lost');if(signal?.aborted)return finish({uncertain:false,reason:'aborted_before_spawn'});try{child=spawn(command,args,{cwd,env,shell:false,windowsHide:true,stdio:['ignore','pipe','pipe']})}catch{return finish({uncertain:false,reason:'spawn_failed'})}const collect=(list,b)=>{bytes+=b.length;if(bytes>maxBytes){stop('output_limit');return}if(!reason)list.push(b)};child.stdout.on('data',b=>collect(out,b));child.stderr.on('data',b=>collect(err,b));child.on('error',()=>finish({uncertain:!!child.pid,reason:'spawn_failed'}));child.on('close',(code,sig)=>finish(reason?{uncertain:true,reason}:{code,sig,stdout:Buffer.concat(out).toString('utf8'),stderr:Buffer.concat(err).toString('utf8'),uncertain:!!sig}));timer=setTimeout(()=>stop('timeout'),timeoutMs);signal?.addEventListener('abort',abort,{once:true});});}
 export function inspectProbeResult(r){if(r.uncertain)return {status:'INTERRUPTED',reason:r.reason||'process_uncertain',usage:null};const combined=(r.stdout||'')+'\n'+(r.stderr||'');if(/rate.limit|usage limit|quota|insufficient.credits|out of credits|credit balance/i.test(combined))return {status:'BLOCKED',reason:'quota_or_credit_limit',usage:null};if(/approval|ask a human/i.test(r.stderr||'')){let usage=null;try{usage=inspectTrace(r.stdout).usage}catch{}return {status:'BLOCKED',reason:'approval_configuration_warning',usage};}if(r.code!==0)return {status:'FAILED',reason:r.reason||'nonzero_exit',usage:null};try{const x=inspectTrace(r.stdout);if(x.status!=='PASS_TRACE_ONLY')return {status:'FAILED',reason:'trace_not_verified',usage:null};return {status:'PASS',reason:'fixed_response_verified',usage:x.usage};}catch{return {status:'FAILED',reason:'invalid_trace',usage:null}}}
-export function createAdapter({enabled=false,env=process.env,spec=windowsSpec,execute=capture}={}){return {async probe({signal}={}){if(!enabled)return {status:'BLOCKED',reason:'local_opt_in_required',usage:null};if(!checkEnvironment(env))return {status:'BLOCKED',reason:'alternate_credentials_or_endpoint_detected',usage:null};const cwd=fs.mkdtempSync(path.join(os.tmpdir(),'ash-codex-probe-'));const safeEnv=minimalEnv(env);let launched=false;try{const call=async(mode,timeoutMs)=>execute({...spec(mode,env),cwd,env:safeEnv,timeoutMs,signal});const v=await call('version',10000);if(v.uncertain||v.code!==0||v.stdout.trim()!=='codex-cli 0.174.0')return {status:'BLOCKED',reason:'cli_version_not_verified',usage:null};const l=await call('login',10000);if(l.uncertain||l.code!==0||l.stdout.trim()!=='Logged in using ChatGPT')return {status:'BLOCKED',reason:'chatgpt_login_not_verified',usage:null};if(signal?.aborted)return {status:'INTERRUPTED',reason:'lease_lost',usage:null};launched=true;return inspectProbeResult(await call('probe',60000));}catch{return {status:launched?'INTERRUPTED':'BLOCKED',reason:'adapter_error',usage:null}}// Keep isolated workspace when a process might survive. No recursive delete of unknown process files.
-}};}
+export function createAdapter({enabled=false,env=process.env,spec=windowsSpec,execute=capture}={}){
+ async function preflight({signal,cwd}={}){
+  if(!checkEnvironment(env))return {status:'BLOCKED',reason:'alternate_credentials_or_endpoint_detected'};
+  const work=cwd||fs.mkdtempSync(path.join(os.tmpdir(),'ash-codex-preflight-'));const safeEnv=minimalEnv(env);
+  try{
+   const call=async mode=>execute({...spec(mode,env),cwd:work,env:safeEnv,timeoutMs:10000,signal});
+   const v=preflightSummary(await call('version'),'codex-cli 0.174.0');
+   if(!v.exactExpected)return {status:v.uncertain?'INTERRUPTED':'BLOCKED',reason:'cli_version_not_verified',version:v};
+   const l=preflightSummary(await call('login'),'Logged in using ChatGPT');
+   if(!l.exactExpected)return {status:l.uncertain?'INTERRUPTED':'BLOCKED',reason:'chatgpt_login_not_verified',version:v,login:l};
+   return {status:'PASS',reason:'pinned_version_and_chatgpt_verified',version:v,login:l};
+  }catch{return {status:'BLOCKED',reason:'preflight_adapter_error'};}
+ }
+ return {preflight,async probe({signal}={}){
+  if(!enabled)return {status:'BLOCKED',reason:'local_opt_in_required',usage:null};
+  if(!checkEnvironment(env))return {status:'BLOCKED',reason:'alternate_credentials_or_endpoint_detected',usage:null};
+  const cwd=fs.mkdtempSync(path.join(os.tmpdir(),'ash-codex-probe-'));let launched=false;
+  try{const ready=await preflight({signal,cwd});if(ready.status!=='PASS')return {status:ready.status,reason:ready.reason,usage:null};
+   if(signal?.aborted)return {status:'INTERRUPTED',reason:'lease_lost',usage:null};
+   launched=true;return inspectProbeResult(await execute({...spec('probe',env),cwd,env:minimalEnv(env),timeoutMs:60000,signal}));
+  }catch{return {status:launched?'INTERRUPTED':'BLOCKED',reason:'adapter_error',usage:null}} // Keep isolated workspace on uncertain exit.
+ }};
+}
