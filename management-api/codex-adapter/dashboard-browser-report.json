@@ -1,0 +1,14 @@
+{
+  "mode": "Chromium DOM + test-only HTTP bridge, injected model",
+  "passed": 8,
+  "checks": [
+    "authenticated project status",
+    "approved scope and artifact gate",
+    "queued workflow status and tokens",
+    "AI and program distinguished",
+    "artifact enabled after QA",
+    "project switch isolates current scope and artifact",
+    "mobile no horizontal overflow",
+    "no page errors"
+  ]
+}

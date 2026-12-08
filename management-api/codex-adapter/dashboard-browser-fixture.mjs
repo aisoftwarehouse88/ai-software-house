@@ -1,0 +1,4 @@
+// Browser test fixture only; NEVER launches real Codex.
+import {start} from './server.mjs';import {SITE_BRIEF} from './site-spec.mjs';
+const app=await start({dir:process.argv[2],auto:true,interval:40,siteEnabled:true,codexAdapter:{site:async()=>({status:'PASS',reason:'site_spec_verified',usage:{input:21020,cachedInput:13952,output:198,total:21218},spec:{headline:'A cleaner home',intro:'Fictional demo',services:[{title:'Home',description:'Tidy rooms'},{title:'Kitchen',description:'Clean surfaces'},{title:'Move-in',description:'Prepare rooms'}],contact:'Demo only'}})}});const p=(await app.api('POST','projects',{name:'Tidy Demo Test',brief:SITE_BRIEF})).data;await app.api('POST','projects/'+p.id+'/approve',{revision:1});const q=(await app.api('POST','projects',{name:'Other project',brief:'Unapproved'})).data;
+console.log(JSON.stringify({origin:app.origin,code:app.access,id:p.id,other:q.id}));process.on('SIGTERM',async()=>{await app.close();process.exit(0)});
