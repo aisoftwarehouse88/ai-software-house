@@ -1,0 +1,104 @@
+TAP version 13
+# (node:18663) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: unsupported existing capability routed to architect BEFORE developer; alternative plan verified by developer, CTO, reviewer and QA
+ok 1 - unsupported existing capability routed to architect BEFORE developer; alternative plan verified by developer, CTO, reviewer and QA
+  ---
+  duration_ms: 65.160238
+  type: 'test'
+  ...
+# Subtest: developer can challenge plan immediately, independent architect gets blocker evidence
+ok 2 - developer can challenge plan immediately, independent architect gets blocker evidence
+  ---
+  duration_ms: 56.461433
+  type: 'test'
+  ...
+# Subtest: same unsupported capability with new prose is blocked without repeated developer calls
+ok 3 - same unsupported capability with new prose is blocked without repeated developer calls
+  ---
+  duration_ms: 22.616725
+  type: 'test'
+  ...
+# Subtest: repeated developer blocker with same plan stops cycle
+ok 4 - repeated developer blocker with same plan stops cycle
+  ---
+  duration_ms: 42.285577
+  type: 'test'
+  ...
+# Subtest: gate pause/restart preserves completed role, no replay; deterministic progress callbacks
+ok 5 - gate pause/restart preserves completed role, no replay; deterministic progress callbacks
+  ---
+  duration_ms: 41.348208
+  type: 'test'
+  ...
+# Subtest: unknown receipt freezes after restart, no auto replay
+ok 6 - unknown receipt freezes after restart, no auto replay
+  ---
+  duration_ms: 10.764889
+  type: 'test'
+  ...
+# Subtest: invalid reply is distinct from product bug, retains known tokens, no automatic replay
+ok 7 - invalid reply is distinct from product bug, retains known tokens, no automatic replay
+  ---
+  duration_ms: 14.660828
+  type: 'test'
+  ...
+# Subtest: model cannot reference invented evidence or propose unapproved files or old base
+ok 8 - model cannot reference invented evidence or propose unapproved files or old base
+  ---
+  duration_ms: 24.492126
+  type: 'test'
+  ...
+# Subtest: changed baseline prevents staging; reviewer veto prevents test-plan dispatch
+ok 9 - changed baseline prevents staging; reviewer veto prevents test-plan dispatch
+  ---
+  duration_ms: 33.217205
+  type: 'test'
+  ...
+# Subtest: same session ID cannot impersonate a different role
+ok 10 - same session ID cannot impersonate a different role
+  ---
+  duration_ms: 15.209029
+  type: 'test'
+  ...
+# Subtest: post-gate uncertainty retains measured receipt but refuses next role
+ok 11 - post-gate uncertainty retains measured receipt but refuses next role
+  ---
+  duration_ms: 8.808138
+  type: 'test'
+  ...
+# (node:18669) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: exact recovered page and prior source review match, actual supported tag catalogue excludes form and label
+ok 12 - exact recovered page and prior source review match, actual supported tag catalogue excludes form and label
+  ---
+  duration_ms: 6.371397
+  type: 'test'
+  ...
+# Subtest: actual recovered evidence through native schema transport, capability check and independent candidate review; fixture only
+ok 13 - actual recovered evidence through native schema transport, capability check and independent candidate review; fixture only
+  ---
+  duration_ms: 156.235811
+  type: 'test'
+  ...
+# Subtest: trace validation retains measured invalid output and refuses tool events
+ok 14 - trace validation retains measured invalid output and refuses tool events
+  ---
+  duration_ms: 3.02453
+  type: 'test'
+  ...
+# Subtest: disabled adapter and alternate credential deny subprocess
+ok 15 - disabled adapter and alternate credential deny subprocess
+  ---
+  duration_ms: 1.048077
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 419.75748
