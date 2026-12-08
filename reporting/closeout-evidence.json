@@ -1,0 +1,81 @@
+{
+  "schema": "ASH-020-closeout-evidence-1.0",
+  "date": "2026-12-08 MYT",
+  "source": "Founder-provided PowerShell outputs and final Windows screenshot in ASH-020 chat; assistant did not independently access the local machine",
+  "tested_commit": "eb346eaffa94d82bbb56fb64574051e4b9c0a460",
+  "reporting_core": {
+    "tests_pass": 21,
+    "tests_total": 21,
+    "node_wrapper_exit": 0,
+    "generated_diff_ignoring_eol": "none; LF/CRLF warnings only"
+  },
+  "native": {
+    "sessions": 23,
+    "events": 103,
+    "total": 3113480,
+    "input": 3052338,
+    "cached": 2610304,
+    "output": 61142,
+    "reasoning": 3077,
+    "matched_sessions": 19,
+    "matched_tokens": 2697654,
+    "historical_records": 21,
+    "additional_sessions": 4,
+    "additional_tokens": 415826,
+    "unmatched": 0,
+    "mismatch": 0,
+    "duplicates": 0,
+    "excluded": 0,
+    "tests_pass": 21,
+    "tests_total": 21,
+    "exit": 0,
+    "api_equivalent_usd": 1.38214972,
+    "priced_sessions": 22,
+    "unpriced_sessions": 1,
+    "actual_charge_usd": null,
+    "notes": "Final screenshot confirms counts and total/cost; input/cache/output/reasoning from earlier sanitized session inventory. The subsequent standalone PowerShell else error is display wrapper syntax, not collector failure. No re-run necessary."
+  },
+  "additional": [
+    {
+      "scope": "unallocated initial CLI mixed model",
+      "total": 30030
+    },
+    {
+      "scope": "platform candidate ASH-013 child, native snapshot only",
+      "total": 25090
+    },
+    {
+      "scope": "creative design pilot, unallocated",
+      "total": 127702
+    },
+    {
+      "scope": "reference design pilot, unallocated",
+      "total": 233004
+    }
+  ],
+  "historical_scopes": [
+    {
+      "scope": "platform",
+      "total": 881836,
+      "estimated_usd": 0.36058882
+    },
+    {
+      "scope": "freshspace",
+      "total": 1475256,
+      "estimated_usd": 0.5522112
+    },
+    {
+      "scope": "stillform",
+      "total": 340562,
+      "estimated_usd": 0.2443753
+    }
+  ],
+  "acceptance": "Engineering verified for scoped POC reporting and local native cumulative inventory; Founder acceptance pending. Not general production metering.",
+  "limits": [
+    "No response-level fork-inheritance proof for new 25,090-token child; do not claim exact deduplicated lifetime billing.",
+    "One mixed model session unpriced; reference rates dated 2026-12-07, not actual charges.",
+    "Actual invoice charges, shared subscription credits, ChatGPT and ImageGen usage, complete historical attempt and per-job duration coverage unknown.",
+    "Historical ledger unchanged; native inventory reconciles rather than adds the full total. Separate legacy report is preserved as baseline.",
+    "No automated local execution bridge or unattended end-to-end delivery yet."
+  ]
+}
