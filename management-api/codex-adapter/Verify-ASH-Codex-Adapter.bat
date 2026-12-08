@@ -13,7 +13,7 @@ echo Regression PASS. The next optional step uses ONE real Codex model call.
 echo Confirm the authorized ChatGPT account, remaining allowance, zero paid credits and automatic reload OFF.
 echo No API key, no customer data, no project source changes, no automatic retry.
 choice /C YN /N /M "Proceed with one subscription smoke test? [Y/N] "
-if errorlevel 2 (
+if not "%ERRORLEVEL%"=="1" (
  echo Model test skipped. No inference.
  pause
  exit /b 0
