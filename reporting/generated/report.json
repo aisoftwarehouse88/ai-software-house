@@ -1,0 +1,1177 @@
+{
+  "schema": "ASH-020-report-0.1",
+  "project": "AI Software House",
+  "fixture": "Stillform",
+  "baseline_commit": "bfe93b879171b7f8a5a4a577d61322e3ad30a804",
+  "deployed_source_commit": "62a96436e2d14c9a758e27aa308f628d348c0192",
+  "preview_url": "https://f84ab4cd.ash-stillform-staging.pages.dev/",
+  "delivery": {
+    "local_qa": "33/33 PASS",
+    "online_qa": "33/33 PASS",
+    "smoke": "10/10 PASS",
+    "repair": "injected FAIL → one actual patch → 33/33 PASS",
+    "source_maps_agree": 10,
+    "original_unchanged": true,
+    "local_seconds": 15.56,
+    "online_seconds": 12.45,
+    "production": "not deployed",
+    "evidence_paths": [
+      "qa/evidence/stillform-http.json",
+      "bugfix/evidence/qa-0/qa-report.json",
+      "bugfix/evidence/qa-1/qa-report.json",
+      "bugfix/evidence/loop-report.json",
+      "deployment/evidence/online-smoke.json",
+      "deployment/evidence/online-browser-qa.json"
+    ]
+  },
+  "usage": {
+    "scope": "known measured records only, not complete lifetime total",
+    "summary": {
+      "records": 21,
+      "input": {
+        "known_subtotal": 2644168,
+        "records_with_value": 21,
+        "records_missing": 0
+      },
+      "cached": {
+        "known_subtotal": 2283520,
+        "records_with_value": 21,
+        "records_missing": 0
+      },
+      "output": {
+        "known_subtotal": 53486,
+        "records_with_value": 21,
+        "records_missing": 0
+      },
+      "reasoning": {
+        "known_subtotal": 2833,
+        "records_with_value": 20,
+        "records_missing": 1
+      },
+      "total": {
+        "known_subtotal": 2697654,
+        "records_with_value": 21,
+        "records_missing": 0
+      },
+      "api_equivalent_usd": {
+        "known_subtotal": 1.15717532,
+        "records_with_value": 21,
+        "records_missing": 0
+      },
+      "actual_charge_usd": {
+        "known_subtotal": null,
+        "records_with_value": 0,
+        "records_missing": 21
+      }
+    },
+    "by_scope": {
+      "freshspace": {
+        "records": 5,
+        "input": {
+          "known_subtotal": 1449946,
+          "records_with_value": 5,
+          "records_missing": 0
+        },
+        "cached": {
+          "known_subtotal": 1368832,
+          "records_with_value": 5,
+          "records_missing": 0
+        },
+        "output": {
+          "known_subtotal": 25310,
+          "records_with_value": 5,
+          "records_missing": 0
+        },
+        "reasoning": {
+          "known_subtotal": 1808,
+          "records_with_value": 5,
+          "records_missing": 0
+        },
+        "total": {
+          "known_subtotal": 1475256,
+          "records_with_value": 5,
+          "records_missing": 0
+        },
+        "api_equivalent_usd": {
+          "known_subtotal": 0.5522112,
+          "records_with_value": 5,
+          "records_missing": 0
+        },
+        "actual_charge_usd": {
+          "known_subtotal": null,
+          "records_with_value": 0,
+          "records_missing": 5
+        }
+      },
+      "platform": {
+        "records": 14,
+        "input": {
+          "known_subtotal": 869284,
+          "records_with_value": 14,
+          "records_missing": 0
+        },
+        "cached": {
+          "known_subtotal": 636288,
+          "records_with_value": 14,
+          "records_missing": 0
+        },
+        "output": {
+          "known_subtotal": 12552,
+          "records_with_value": 14,
+          "records_missing": 0
+        },
+        "reasoning": {
+          "known_subtotal": 113,
+          "records_with_value": 13,
+          "records_missing": 1
+        },
+        "total": {
+          "known_subtotal": 881836,
+          "records_with_value": 14,
+          "records_missing": 0
+        },
+        "api_equivalent_usd": {
+          "known_subtotal": 0.36058882,
+          "records_with_value": 14,
+          "records_missing": 0
+        },
+        "actual_charge_usd": {
+          "known_subtotal": null,
+          "records_with_value": 0,
+          "records_missing": 14
+        }
+      },
+      "stillform": {
+        "records": 2,
+        "input": {
+          "known_subtotal": 324938,
+          "records_with_value": 2,
+          "records_missing": 0
+        },
+        "cached": {
+          "known_subtotal": 278400,
+          "records_with_value": 2,
+          "records_missing": 0
+        },
+        "output": {
+          "known_subtotal": 15624,
+          "records_with_value": 2,
+          "records_missing": 0
+        },
+        "reasoning": {
+          "known_subtotal": 912,
+          "records_with_value": 2,
+          "records_missing": 0
+        },
+        "total": {
+          "known_subtotal": 340562,
+          "records_with_value": 2,
+          "records_missing": 0
+        },
+        "api_equivalent_usd": {
+          "known_subtotal": 0.2443753,
+          "records_with_value": 2,
+          "records_missing": 0
+        },
+        "actual_charge_usd": {
+          "known_subtotal": null,
+          "records_with_value": 0,
+          "records_missing": 2
+        }
+      }
+    },
+    "by_role": {
+      "Business Consultant": {
+        "records": 3,
+        "input": {
+          "known_subtotal": 53865,
+          "records_with_value": 3,
+          "records_missing": 0
+        },
+        "cached": {
+          "known_subtotal": 0,
+          "records_with_value": 3,
+          "records_missing": 0
+        },
+        "output": {
+          "known_subtotal": 3172,
+          "records_with_value": 3,
+          "records_missing": 0
+        },
+        "reasoning": {
+          "known_subtotal": 0,
+          "records_with_value": 3,
+          "records_missing": 0
+        },
+        "total": {
+          "known_subtotal": 57037,
+          "records_with_value": 3,
+          "records_missing": 0
+        },
+        "api_equivalent_usd": {
+          "known_subtotal": 0.0069725,
+          "records_with_value": 3,
+          "records_missing": 0
+        },
+        "actual_charge_usd": {
+          "known_subtotal": null,
+          "records_with_value": 0,
+          "records_missing": 3
+        }
+      },
+      "CLI smoke": {
+        "records": 2,
+        "input": {
+          "known_subtotal": 46188,
+          "records_with_value": 2,
+          "records_missing": 0
+        },
+        "cached": {
+          "known_subtotal": 7296,
+          "records_with_value": 2,
+          "records_missing": 0
+        },
+        "output": {
+          "known_subtotal": 27,
+          "records_with_value": 2,
+          "records_missing": 0
+        },
+        "reasoning": {
+          "known_subtotal": 0,
+          "records_with_value": 1,
+          "records_missing": 1
+        },
+        "total": {
+          "known_subtotal": 46215,
+          "records_with_value": 2,
+          "records_missing": 0
+        },
+        "api_equivalent_usd": {
+          "known_subtotal": 0.0787836,
+          "records_with_value": 2,
+          "records_missing": 0
+        },
+        "actual_charge_usd": {
+          "known_subtotal": null,
+          "records_with_value": 0,
+          "records_missing": 2
+        }
+      },
+      "CTO": {
+        "records": 5,
+        "input": {
+          "known_subtotal": 883698,
+          "records_with_value": 5,
+          "records_missing": 0
+        },
+        "cached": {
+          "known_subtotal": 778752,
+          "records_with_value": 5,
+          "records_missing": 0
+        },
+        "output": {
+          "known_subtotal": 4552,
+          "records_with_value": 5,
+          "records_missing": 0
+        },
+        "reasoning": {
+          "known_subtotal": 146,
+          "records_with_value": 5,
+          "records_missing": 0
+        },
+        "total": {
+          "known_subtotal": 888250,
+          "records_with_value": 5,
+          "records_missing": 0
+        },
+        "api_equivalent_usd": {
+          "known_subtotal": 0.3332872,
+          "records_with_value": 5,
+          "records_missing": 0
+        },
+        "actual_charge_usd": {
+          "known_subtotal": null,
+          "records_with_value": 0,
+          "records_missing": 5
+        }
+      },
+      "Designer": {
+        "records": 1,
+        "input": {
+          "known_subtotal": 57405,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "cached": {
+          "known_subtotal": 56064,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "output": {
+          "known_subtotal": 953,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "reasoning": {
+          "known_subtotal": 75,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "total": {
+          "known_subtotal": 58358,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "api_equivalent_usd": {
+          "known_subtotal": 0.0178184,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "actual_charge_usd": {
+          "known_subtotal": null,
+          "records_with_value": 0,
+          "records_missing": 1
+        }
+      },
+      "Developer": {
+        "records": 5,
+        "input": {
+          "known_subtotal": 1406610,
+          "records_with_value": 5,
+          "records_missing": 0
+        },
+        "cached": {
+          "known_subtotal": 1319040,
+          "records_with_value": 5,
+          "records_missing": 0
+        },
+        "output": {
+          "known_subtotal": 38301,
+          "records_with_value": 5,
+          "records_missing": 0
+        },
+        "reasoning": {
+          "known_subtotal": 2612,
+          "records_with_value": 5,
+          "records_missing": 0
+        },
+        "total": {
+          "known_subtotal": 1444911,
+          "records_with_value": 5,
+          "records_missing": 0
+        },
+        "api_equivalent_usd": {
+          "known_subtotal": 0.690054,
+          "records_with_value": 5,
+          "records_missing": 0
+        },
+        "actual_charge_usd": {
+          "known_subtotal": null,
+          "records_with_value": 0,
+          "records_missing": 5
+        }
+      },
+      "PM": {
+        "records": 2,
+        "input": {
+          "known_subtotal": 40994,
+          "records_with_value": 2,
+          "records_missing": 0
+        },
+        "cached": {
+          "known_subtotal": 0,
+          "records_with_value": 2,
+          "records_missing": 0
+        },
+        "output": {
+          "known_subtotal": 5812,
+          "records_with_value": 2,
+          "records_missing": 0
+        },
+        "reasoning": {
+          "known_subtotal": 0,
+          "records_with_value": 2,
+          "records_missing": 0
+        },
+        "total": {
+          "known_subtotal": 46806,
+          "records_with_value": 2,
+          "records_missing": 0
+        },
+        "api_equivalent_usd": {
+          "known_subtotal": 0.0070054,
+          "records_with_value": 2,
+          "records_missing": 0
+        },
+        "actual_charge_usd": {
+          "known_subtotal": null,
+          "records_with_value": 0,
+          "records_missing": 2
+        }
+      },
+      "QA": {
+        "records": 1,
+        "input": {
+          "known_subtotal": 103714,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "cached": {
+          "known_subtotal": 101376,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "output": {
+          "known_subtotal": 508,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "reasoning": {
+          "known_subtotal": 0,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "total": {
+          "known_subtotal": 104222,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "api_equivalent_usd": {
+          "known_subtotal": 0.0198936,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "actual_charge_usd": {
+          "known_subtotal": null,
+          "records_with_value": 0,
+          "records_missing": 1
+        }
+      },
+      "Repair": {
+        "records": 1,
+        "input": {
+          "known_subtotal": 17068,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "cached": {
+          "known_subtotal": 0,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "output": {
+          "known_subtotal": 37,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "reasoning": {
+          "known_subtotal": 0,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "total": {
+          "known_subtotal": 17105,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "api_equivalent_usd": {
+          "known_subtotal": 0.0017253,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "actual_charge_usd": {
+          "known_subtotal": null,
+          "records_with_value": 0,
+          "records_missing": 1
+        }
+      },
+      "Runtime canary": {
+        "records": 1,
+        "input": {
+          "known_subtotal": 34626,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "cached": {
+          "known_subtotal": 20992,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "output": {
+          "known_subtotal": 124,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "reasoning": {
+          "known_subtotal": 0,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "total": {
+          "known_subtotal": 34750,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "api_equivalent_usd": {
+          "known_subtotal": 0.00163532,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "actual_charge_usd": {
+          "known_subtotal": null,
+          "records_with_value": 0,
+          "records_missing": 1
+        }
+      }
+    },
+    "by_model": {
+      "gpt-6-luna": {
+        "records": 7,
+        "input": {
+          "known_subtotal": 146553,
+          "records_with_value": 7,
+          "records_missing": 0
+        },
+        "cached": {
+          "known_subtotal": 20992,
+          "records_with_value": 7,
+          "records_missing": 0
+        },
+        "output": {
+          "known_subtotal": 9145,
+          "records_with_value": 7,
+          "records_missing": 0
+        },
+        "reasoning": {
+          "known_subtotal": 0,
+          "records_with_value": 7,
+          "records_missing": 0
+        },
+        "total": {
+          "known_subtotal": 155698,
+          "records_with_value": 7,
+          "records_missing": 0
+        },
+        "api_equivalent_usd": {
+          "known_subtotal": 0.01733852,
+          "records_with_value": 7,
+          "records_missing": 0
+        },
+        "actual_charge_usd": {
+          "known_subtotal": null,
+          "records_with_value": 0,
+          "records_missing": 7
+        }
+      },
+      "gpt-6.2-sol": {
+        "records": 14,
+        "input": {
+          "known_subtotal": 2497615,
+          "records_with_value": 14,
+          "records_missing": 0
+        },
+        "cached": {
+          "known_subtotal": 2262528,
+          "records_with_value": 14,
+          "records_missing": 0
+        },
+        "output": {
+          "known_subtotal": 44341,
+          "records_with_value": 14,
+          "records_missing": 0
+        },
+        "reasoning": {
+          "known_subtotal": 2833,
+          "records_with_value": 13,
+          "records_missing": 1
+        },
+        "total": {
+          "known_subtotal": 2541956,
+          "records_with_value": 14,
+          "records_missing": 0
+        },
+        "api_equivalent_usd": {
+          "known_subtotal": 1.1398368,
+          "records_with_value": 14,
+          "records_missing": 0
+        },
+        "actual_charge_usd": {
+          "known_subtotal": null,
+          "records_with_value": 0,
+          "records_missing": 14
+        }
+      }
+    },
+    "by_source_kind": {
+      "direct_cli": {
+        "records": 1,
+        "input": {
+          "known_subtotal": 17068,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "cached": {
+          "known_subtotal": 0,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "output": {
+          "known_subtotal": 37,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "reasoning": {
+          "known_subtotal": 0,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "total": {
+          "known_subtotal": 17105,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "api_equivalent_usd": {
+          "known_subtotal": 0.0017253,
+          "records_with_value": 1,
+          "records_missing": 0
+        },
+        "actual_charge_usd": {
+          "known_subtotal": null,
+          "records_with_value": 0,
+          "records_missing": 1
+        }
+      },
+      "historical_cli_summary": {
+        "records": 5,
+        "input": {
+          "known_subtotal": 1087311,
+          "records_with_value": 5,
+          "records_missing": 0
+        },
+        "cached": {
+          "known_subtotal": 966400,
+          "records_with_value": 5,
+          "records_missing": 0
+        },
+        "output": {
+          "known_subtotal": 27488,
+          "records_with_value": 5,
+          "records_missing": 0
+        },
+        "reasoning": {
+          "known_subtotal": 2090,
+          "records_with_value": 4,
+          "records_missing": 1
+        },
+        "total": {
+          "known_subtotal": 1114799,
+          "records_with_value": 5,
+          "records_missing": 0
+        },
+        "api_equivalent_usd": {
+          "known_subtotal": 0.613342,
+          "records_with_value": 5,
+          "records_missing": 0
+        },
+        "actual_charge_usd": {
+          "known_subtotal": null,
+          "records_with_value": 0,
+          "records_missing": 5
+        }
+      },
+      "historical_native_summary": {
+        "records": 15,
+        "input": {
+          "known_subtotal": 1539789,
+          "records_with_value": 15,
+          "records_missing": 0
+        },
+        "cached": {
+          "known_subtotal": 1317120,
+          "records_with_value": 15,
+          "records_missing": 0
+        },
+        "output": {
+          "known_subtotal": 25961,
+          "records_with_value": 15,
+          "records_missing": 0
+        },
+        "reasoning": {
+          "known_subtotal": 743,
+          "records_with_value": 15,
+          "records_missing": 0
+        },
+        "total": {
+          "known_subtotal": 1565750,
+          "records_with_value": 15,
+          "records_missing": 0
+        },
+        "api_equivalent_usd": {
+          "known_subtotal": 0.54210802,
+          "records_with_value": 15,
+          "records_missing": 0
+        },
+        "actual_charge_usd": {
+          "known_subtotal": null,
+          "records_with_value": 0,
+          "records_missing": 15
+        }
+      }
+    },
+    "rows": [
+      {
+        "id": "011-01",
+        "scope": "platform",
+        "role": "CLI smoke",
+        "model": "gpt-6.2-sol",
+        "kind": "historical_cli_summary",
+        "input": 23680,
+        "cached": 0,
+        "output": 19,
+        "reasoning": null,
+        "total": 23699,
+        "source": "Roadmap J12 test 1",
+        "thread": "011-01",
+        "granularity": "session_summary",
+        "actual_charge_usd": null,
+        "api_equivalent_usd": 0.04755,
+        "estimate_model_basis": "reported/configured model; not independently native-verified"
+      },
+      {
+        "id": "011-02",
+        "scope": "platform",
+        "role": "CLI smoke",
+        "model": "gpt-6.2-sol",
+        "kind": "historical_cli_summary",
+        "input": 22508,
+        "cached": 7296,
+        "output": 8,
+        "reasoning": 0,
+        "total": 22516,
+        "source": "Roadmap J12 test 2",
+        "thread": "011-02",
+        "granularity": "session_summary",
+        "actual_charge_usd": null,
+        "api_equivalent_usd": 0.0312336,
+        "estimate_model_basis": "reported/configured model; not independently native-verified"
+      },
+      {
+        "id": "013-01",
+        "scope": "platform",
+        "role": "CTO",
+        "model": "gpt-6.2-sol",
+        "kind": "historical_cli_summary",
+        "input": 119211,
+        "cached": 101504,
+        "output": 732,
+        "reasoning": 45,
+        "total": 119943,
+        "source": "Roadmap J14 blocked attempt",
+        "thread": "013-01",
+        "granularity": "session_summary",
+        "actual_charge_usd": null,
+        "api_equivalent_usd": 0.0528844,
+        "estimate_model_basis": "reported/configured model; not independently native-verified"
+      },
+      {
+        "id": "013-02",
+        "scope": "platform",
+        "role": "CTO",
+        "model": "gpt-6.2-sol",
+        "kind": "historical_native_summary",
+        "input": 72419,
+        "cached": 55168,
+        "output": 369,
+        "reasoning": 0,
+        "total": 72788,
+        "source": "Roadmap J14 parent; child missing",
+        "thread": "01a24bc9-f0c4-76b2-b802-233e7081f67e",
+        "granularity": "session_summary",
+        "actual_charge_usd": null,
+        "api_equivalent_usd": 0.0437088,
+        "estimate_model_basis": "historical native audit"
+      },
+      {
+        "id": "014-dev-parent",
+        "scope": "platform",
+        "role": "CTO",
+        "model": "gpt-6.2-sol",
+        "kind": "historical_native_summary",
+        "input": 186515,
+        "cached": 166016,
+        "output": 734,
+        "reasoning": 10,
+        "total": 187249,
+        "source": "Roadmap J15 seven distinct responses",
+        "thread": "01a24bfc-5dbb-78c0-9800-e4206f69c5c5",
+        "granularity": "session_summary",
+        "actual_charge_usd": null,
+        "api_equivalent_usd": 0.0649396,
+        "estimate_model_basis": "historical native audit"
+      },
+      {
+        "id": "014-dev-child",
+        "scope": "platform",
+        "role": "Developer",
+        "model": "gpt-6.2-sol",
+        "kind": "historical_native_summary",
+        "input": 113744,
+        "cached": 111360,
+        "output": 584,
+        "reasoning": 36,
+        "total": 114328,
+        "source": "Roadmap J15 four distinct responses",
+        "thread": "01a24bfc-9d76-7940-8061-81a394a7b063",
+        "granularity": "session_summary",
+        "actual_charge_usd": null,
+        "api_equivalent_usd": 0.021744,
+        "estimate_model_basis": "historical native audit"
+      },
+      {
+        "id": "014-qa-parent",
+        "scope": "platform",
+        "role": "CTO",
+        "model": "gpt-6.2-sol",
+        "kind": "historical_native_summary",
+        "input": 98008,
+        "cached": 72576,
+        "output": 490,
+        "reasoning": 22,
+        "total": 98498,
+        "source": "Roadmap J15 four distinct responses",
+        "thread": "01a24c0e-15a5-7051-bf78-69826bf7e61c",
+        "granularity": "session_summary",
+        "actual_charge_usd": null,
+        "api_equivalent_usd": 0.0630216,
+        "estimate_model_basis": "historical native audit"
+      },
+      {
+        "id": "014-qa-child",
+        "scope": "platform",
+        "role": "QA",
+        "model": "gpt-6.2-sol",
+        "kind": "historical_native_summary",
+        "input": 103714,
+        "cached": 101376,
+        "output": 508,
+        "reasoning": 0,
+        "total": 104222,
+        "source": "Roadmap J15 four distinct responses",
+        "thread": "01a24c0e-3990-7db0-990d-ae46f5290e75",
+        "granularity": "session_summary",
+        "actual_charge_usd": null,
+        "api_equivalent_usd": 0.0198936,
+        "estimate_model_basis": "historical native audit"
+      },
+      {
+        "id": "016-fs-parent",
+        "scope": "freshspace",
+        "role": "CTO",
+        "model": "gpt-6.2-sol",
+        "kind": "historical_native_summary",
+        "input": 407545,
+        "cached": 383488,
+        "output": 2227,
+        "reasoning": 69,
+        "total": 409772,
+        "source": "Roadmap J17 14 unique responses",
+        "thread": "016-fs-parent",
+        "granularity": "session_summary",
+        "actual_charge_usd": null,
+        "api_equivalent_usd": 0.1087328,
+        "estimate_model_basis": "historical native audit"
+      },
+      {
+        "id": "016-fs-designer",
+        "scope": "freshspace",
+        "role": "Designer",
+        "model": "gpt-6.2-sol",
+        "kind": "historical_native_summary",
+        "input": 57405,
+        "cached": 56064,
+        "output": 953,
+        "reasoning": 75,
+        "total": 58358,
+        "source": "Roadmap J17 two unique responses",
+        "thread": "016-fs-designer",
+        "granularity": "session_summary",
+        "actual_charge_usd": null,
+        "api_equivalent_usd": 0.0178184,
+        "estimate_model_basis": "historical native audit"
+      },
+      {
+        "id": "016-fs-dev",
+        "scope": "freshspace",
+        "role": "Developer",
+        "model": "gpt-6.2-sol",
+        "kind": "historical_native_summary",
+        "input": 304840,
+        "cached": 294400,
+        "output": 10569,
+        "reasoning": 495,
+        "total": 315409,
+        "source": "Roadmap J17 eight unique responses",
+        "thread": "016-fs-dev",
+        "granularity": "session_summary",
+        "actual_charge_usd": null,
+        "api_equivalent_usd": 0.15601,
+        "estimate_model_basis": "historical native audit"
+      },
+      {
+        "id": "016-bc1",
+        "scope": "platform",
+        "role": "Business Consultant",
+        "model": "gpt-6-luna",
+        "kind": "historical_native_summary",
+        "input": 17095,
+        "cached": 0,
+        "output": 194,
+        "reasoning": 0,
+        "total": 17289,
+        "source": "Roadmap J17 native pilot 01",
+        "thread": "01a24c5e-2e26-7862-b25d-56d8801ed525",
+        "granularity": "session_summary",
+        "actual_charge_usd": null,
+        "api_equivalent_usd": 0.0018065,
+        "estimate_model_basis": "historical native audit"
+      },
+      {
+        "id": "016-bc2",
+        "scope": "platform",
+        "role": "Business Consultant",
+        "model": "gpt-6-luna",
+        "kind": "historical_native_summary",
+        "input": 17544,
+        "cached": 0,
+        "output": 1358,
+        "reasoning": 0,
+        "total": 18902,
+        "source": "Roadmap J17 native pilot 02",
+        "thread": "01a24c6a-f144-7653-90e0-47a2d588a3b0",
+        "granularity": "session_summary",
+        "actual_charge_usd": null,
+        "segment": "pilot02",
+        "api_equivalent_usd": 0.0024334,
+        "estimate_model_basis": "historical native audit"
+      },
+      {
+        "id": "016-bc3",
+        "scope": "platform",
+        "role": "Business Consultant",
+        "model": "gpt-6-luna",
+        "kind": "historical_native_summary",
+        "input": 19226,
+        "cached": 0,
+        "output": 1620,
+        "reasoning": 0,
+        "total": 20846,
+        "source": "Roadmap J17 native pilot 03 incremental (39748 cumulative excluded)",
+        "thread": "01a24c6a-f144-7653-90e0-47a2d588a3b0",
+        "granularity": "session_summary",
+        "actual_charge_usd": null,
+        "segment": "pilot03",
+        "api_equivalent_usd": 0.0027326,
+        "estimate_model_basis": "historical native audit"
+      },
+      {
+        "id": "016-pm1",
+        "scope": "platform",
+        "role": "PM",
+        "model": "gpt-6-luna",
+        "kind": "historical_native_summary",
+        "input": 18903,
+        "cached": 0,
+        "output": 2790,
+        "reasoning": 0,
+        "total": 21693,
+        "source": "Roadmap J17 PM pilot 01",
+        "thread": "01a24c88-931e-7062-b1aa-a3996069dec2",
+        "granularity": "session_summary",
+        "actual_charge_usd": null,
+        "segment": "pilot01",
+        "api_equivalent_usd": 0.0032853,
+        "estimate_model_basis": "historical native audit"
+      },
+      {
+        "id": "016-pm2",
+        "scope": "platform",
+        "role": "PM",
+        "model": "gpt-6-luna",
+        "kind": "historical_native_summary",
+        "input": 22091,
+        "cached": 0,
+        "output": 3022,
+        "reasoning": 0,
+        "total": 25113,
+        "source": "Roadmap J17 native PM pilot 02 incremental (46806 cumulative excluded)",
+        "thread": "01a24c88-931e-7062-b1aa-a3996069dec2",
+        "granularity": "session_summary",
+        "actual_charge_usd": null,
+        "segment": "pilot02",
+        "api_equivalent_usd": 0.0037201,
+        "estimate_model_basis": "historical native audit"
+      },
+      {
+        "id": "016-fs-blocked",
+        "scope": "freshspace",
+        "role": "Developer",
+        "model": "gpt-6.2-sol",
+        "kind": "historical_native_summary",
+        "input": 66114,
+        "cached": 55680,
+        "output": 419,
+        "reasoning": 36,
+        "total": 66533,
+        "source": "Roadmap J17 visual-to-code blocked attempt",
+        "thread": "01a25001-f0a2-7540-860b-256465eb1d53",
+        "granularity": "session_summary",
+        "actual_charge_usd": null,
+        "api_equivalent_usd": 0.030626,
+        "estimate_model_basis": "historical native audit"
+      },
+      {
+        "id": "016-canary",
+        "scope": "platform",
+        "role": "Runtime canary",
+        "model": "gpt-6-luna",
+        "kind": "historical_native_summary",
+        "input": 34626,
+        "cached": 20992,
+        "output": 124,
+        "reasoning": 0,
+        "total": 34750,
+        "source": "Roadmap J17 native canary",
+        "thread": "01a25010-8e04-7643-bda5-5662d12025a3",
+        "granularity": "session_summary",
+        "actual_charge_usd": null,
+        "api_equivalent_usd": 0.00163532,
+        "estimate_model_basis": "historical native audit"
+      },
+      {
+        "id": "016-fs-v2",
+        "scope": "freshspace",
+        "role": "Developer",
+        "model": "gpt-6.2-sol",
+        "kind": "historical_cli_summary",
+        "input": 614042,
+        "cached": 579200,
+        "output": 11142,
+        "reasoning": 1133,
+        "total": 625184,
+        "source": "Roadmap J17 V2 CLI; native model not verified",
+        "thread": "01a25017-09a3-7921-a3c2-b0693c402837",
+        "granularity": "session_summary",
+        "actual_charge_usd": null,
+        "api_equivalent_usd": 0.239024,
+        "estimate_model_basis": "reported/configured model; not independently native-verified"
+      },
+      {
+        "id": "016-stillform",
+        "scope": "stillform",
+        "role": "Developer",
+        "model": "gpt-6.2-sol",
+        "kind": "historical_cli_summary",
+        "input": 307870,
+        "cached": 278400,
+        "output": 15587,
+        "reasoning": 912,
+        "total": 323457,
+        "source": "Decision Register DEC-015 Stillform CLI; native model not verified",
+        "thread": "01a25091-7571-7f62-9a5b-6c38019b46a3",
+        "granularity": "session_summary",
+        "actual_charge_usd": null,
+        "api_equivalent_usd": 0.24265,
+        "estimate_model_basis": "reported/configured model; not independently native-verified"
+      },
+      {
+        "id": "018-repair",
+        "scope": "stillform",
+        "role": "Repair",
+        "model": "gpt-6-luna",
+        "source": "bugfix/evidence/repair-1/codex.jsonl; configured Luna Low, native unverified",
+        "fresh": true,
+        "thread": "01a25123-ca7a-7461-8414-097123aadf84",
+        "granularity": "session_summary",
+        "kind": "direct_cli",
+        "input": 17068,
+        "cached": 0,
+        "output": 37,
+        "reasoning": 0,
+        "total": 17105,
+        "actual_charge_usd": null,
+        "api_equivalent_usd": 0.0017253,
+        "estimate_model_basis": "reported/configured model; not independently native-verified"
+      }
+    ],
+    "missing": [
+      "ASH-010 basic response usage not collected",
+      "ASH-013 BA child usage absent; failed attempt possible uncollected child usage",
+      "Native raw response logs underlying historic aggregates not available in inspected Drive folders or verified Git tree; summary-only dedup based on historical audit",
+      "FreshSpace V2 and Stillform CLI native effective model/response-level evidence pending",
+      "FreshSpace and Stillform visual/ImageGen usage unknown",
+      "ChatGPT authoring/review usage, historical credit debits, subscription allocation and invoice-level incremental charges unknown",
+      "Exact count of Founder interventions and total elapsed project time not captured"
+    ],
+    "actual_billing_status": "unknown; no additional spend authorized; free plan observed previously; no invoice verification",
+    "subscription_allocation_usd": null,
+    "quota_attribution": "unknown",
+    "rates": {
+      "as_of": "2026-12-07",
+      "source": "Historical DEC-014 rates; USD per million tokens, not refreshed or billing proof",
+      "models": {
+        "gpt-6.2-sol": [
+          2,
+          0.1,
+          10
+        ],
+        "gpt-6-luna": [
+          0.1,
+          0.01,
+          0.5
+        ]
+      }
+    }
+  },
+  "autonomy": {
+    "ai": [
+      "Codex native BA delegation and independent developer/QA pilot",
+      "FreshSpace design/development and failed visual-to-code attempt",
+      "Business Consultant and PM standalone pilots",
+      "Stillform developer generated five-page website; visual design proposal AI-assisted",
+      "One actual Luna-configured repair patch proposal; model identity native unverified",
+      "ChatGPT prepared scripts and CSS refinements; not a deployed agent"
+    ],
+    "deterministic": [
+      "Frozen acceptance and source integrity checks",
+      "Independent local and online browser QA; HTTP smoke",
+      "Bug controller validates and applies bounded patch; deterministic retest",
+      "Wrangler staging deployment commands and Git evidence/versioning",
+      "ASH-020 report arithmetic and evidence checks"
+    ],
+    "founder": [
+      "Initial local environment and Codex sign-in/approval",
+      "Started bounded PowerShell/Codex commands and supplied screenshots/files/logs",
+      "Visual review, reference/asset approval and prototype acceptance",
+      "Cloudflare account verification, scoped token creation and masked entry",
+      "Started local QA/repair/deployment and online QA runs"
+    ],
+    "limitations": [
+      "Staged human-triggered execution, not one unattended request-to-delivery run",
+      "No percentage autonomy asserted without a complete event denominator",
+      "Prototype only: five static pages, simulated form, no backend/payment/login/database",
+      "Public preview; noindex is not access control; no production deployment",
+      "No full accessibility/security/performance/commercial visual audit; 90+ aspirational, not certified",
+      "Generic QA and repair, durable state, management UI, hard quota control and cross-client isolation pending"
+    ],
+    "uat": [
+      "Open the immutable staging URL and review all five pages",
+      "Check desktop/mobile navigation, service links and mock enquiry; do not enter real customer data",
+      "Confirm branding, content, accessibility and actual commercial requirements before production approval"
+    ]
+  },
+  "provenance": {
+    "roadmap": "https://docs.google.com/spreadsheets/d/188OIT4jT0pIerTWEANq_XAm-djDkTu8D68AVSw7RRMQ/edit",
+    "baseline_commit": "bfe93b879171b7f8a5a4a577d61322e3ad30a804",
+    "raw_log_coverage": "Only repair CLI re-read directly; historical summary rows are previously audited records. No native raw parser claimed. Native normalized response input requires trusted thread/response IDs; replacing a historical aggregate requires removing its overlapping rows."
+  }
+}

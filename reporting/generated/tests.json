@@ -1,0 +1,86 @@
+[
+  {
+    "name": "historical ASH-014 reconciliation",
+    "status": "PASS"
+  },
+  {
+    "name": "historical FreshSpace initial native reconciliation",
+    "status": "PASS"
+  },
+  {
+    "name": "resumed BC and PM incremental totals",
+    "status": "PASS"
+  },
+  {
+    "name": "actual evidence and repair CLI",
+    "status": "PASS"
+  },
+  {
+    "name": "unknown reasoning and billing not coerced to zero",
+    "status": "PASS"
+  },
+  {
+    "name": "exact duplicate excluded",
+    "status": "PASS"
+  },
+  {
+    "name": "conflicting duplicate rejected",
+    "status": "PASS"
+  },
+  {
+    "name": "overlapping native response and session rejected",
+    "status": "PASS"
+  },
+  {
+    "name": "native normalized response dedup",
+    "status": "PASS"
+  },
+  {
+    "name": "invalid cached rejected",
+    "status": "PASS"
+  },
+  {
+    "name": "invalid reasoning rejected",
+    "status": "PASS"
+  },
+  {
+    "name": "bad total rejected",
+    "status": "PASS"
+  },
+  {
+    "name": "missing token field stays unknown",
+    "status": "PASS"
+  },
+  {
+    "name": "actual charge without billing source rejected",
+    "status": "PASS"
+  },
+  {
+    "name": "corrupt QA counts rejected",
+    "status": "PASS"
+  },
+  {
+    "name": "changed source hash rejected",
+    "status": "PASS"
+  },
+  {
+    "name": "wrong preview rejected",
+    "status": "PASS"
+  },
+  {
+    "name": "resumed CLI refused",
+    "status": "PASS"
+  },
+  {
+    "name": "duplicate smoke row rejected",
+    "status": "PASS"
+  },
+  {
+    "name": "repair cross-check mismatch rejected",
+    "status": "PASS"
+  },
+  {
+    "name": "cached estimate formula",
+    "status": "PASS"
+  }
+]
