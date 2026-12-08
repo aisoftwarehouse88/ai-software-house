@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {parseQueue,pollOnce,diskState,githubAPI,runAction} from './bridge.mjs';
+const now=Date.parse('2026-12-08T10:00:00Z'),stamp=new Date(now).toISOString();
+const user={login:'aisoftwarehouse88',id:365581785};
+const job={schema:1,id:'ash022-test',action:'health_check',target:'ash-local-poc-v1',ttl_seconds:600};
+const comment=(j=job,extra={})=>({id:10,user,created_at:stamp,updated_at:stamp,body:'ASH_JOB_V1\n'+JSON.stringify(j),...extra});
+const test=async(name,fn)=>{await fn();console.log('PASS '+name);};
+await test('valid job',()=>assert.equal(parseQueue([comment()],now).jobs.length,1));
+await test('foreign author ignored',()=>assert.equal(parseQueue([comment(job,{user:{login:'other',id:1}})],now).jobs.length,0));
+await test('arbitrary command denied',()=>assert.throws(()=>parseQueue([comment({...job,action:'powershell'})],now),/invalid_job/));
+await test('extra fields denied',()=>assert.throws(()=>parseQueue([comment({...job,command:'whoami'})],now),/invalid_job/));
+await test('edited job denied',()=>assert.throws(()=>parseQueue([comment(job,{updated_at:'later'})],now),/job_edited/));
+await test('wrong target denied',()=>assert.throws(()=>parseQueue([comment({...job,target:'other'})],now),/invalid_job/));
+await test('duplicate job denied',()=>assert.throws(()=>parseQueue([comment(),comment(job,{id:11})],now),/duplicate_job/));
+await test('expired marked',()=>assert.equal(parseQueue([comment()],now+601000).jobs[0].expired,true));
+await test('real health action',async()=>assert.equal((await runAction('health_check')).node_major,Number(process.versions.node.split('.')[0])));
+await test('unknown action rejected',async()=>assert.rejects(()=>runAction('shell'),/action_denied/));
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'ash022-'));let runs=0;const sent=[];let comments=[comment()];const state=diskState(dir);
+const api={queue:async()=>({comments}),publish:async r=>{sent.push(r);throw Error('simulated_disconnect');}};
+try{
+ await test('execute then persist before network failure',async()=>{await assert.rejects(()=>pollOnce(api,state,async()=>{runs++;return {ok:true};},now),/simulated_disconnect/);assert.equal(runs,1);assert.equal(state.result(job.id).status,'PASS');});
+ await test('retry upload without rerun',async()=>{api.publish=async r=>sent.push(r);await pollOnce(api,state,async()=>{runs++;},now);assert.equal(runs,1);assert.deepEqual(sent[0],sent[1]);});
+ await test('remote result skips repeat',async()=>{comments.push({...comment(),id:12,body:'ASH_RESULT_V1\n'+JSON.stringify(sent[0])});const r=await pollOnce(api,state,async()=>{runs++;},now);assert.equal(r.completed,0);assert.equal(runs,1);});
+ await test('crash journal prevents rerun',async()=>{const j={...job,id:'ash022-crash'};comments=[comment(j,{id:13})];state.start(parseQueue(comments,now).jobs[0]);await pollOnce(api,state,async()=>{runs++;},now);assert.equal(runs,1);assert.equal(sent.at(-1).status,'INTERRUPTED');});
+ await test('closed queue stops',async()=>assert.equal((await pollOnce({queue:async()=>({closed:true})},state)).stop,true));
+ await test('expired job not executed',async()=>{comments=[comment({...job,id:'ash022-expired'},{id:14})];await pollOnce(api,state,async()=>{runs++;},now+601000);assert.equal(runs,1);});
+ await test('official API identity and fixed routes',async()=>{const urls=[];const mock=async(url,opt)=>{urls.push([url,opt.method]);const data=url.endsWith('/user')?user:url.endsWith('/ai-software-house')?{private:true,full_name:'aisoftwarehouse88/ai-software-house',owner:user}:url.includes('?per_page')?[]:url.endsWith('/comments')?{}:{number:1,title:'ASH-022 Phase A — Local Runner POC queue',user,state:'open',comments:0};return {ok:true,text:async()=>JSON.stringify(data)};};const g=githubAPI('github_pat_mock',mock);await g.verify();await g.queue();await g.publish(sent[0]);assert.equal(urls.length,5);assert.ok(urls.every(x=>x[0].startsWith('https://api.github.com/')));assert.equal(urls.at(-1)[1],'POST');});
+ await test('wrong authenticated account rejected',async()=>assert.rejects(()=>githubAPI('github_pat_mock',async()=>({ok:true,text:async()=>JSON.stringify({login:'other',id:1})})).verify(),/wrong_github_account/));
+}finally{fs.rmSync(dir,{recursive:true,force:true});}
+console.log('18 tests PASS');
