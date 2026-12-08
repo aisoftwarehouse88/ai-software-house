@@ -1,6 +1,7 @@
 import {spawn} from 'node:child_process';
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';
 import {inspectTrace} from './codex-contract.mjs';
+import {SITE_PROMPT,inspectSiteTrace} from './site-spec.mjs';
 // One fixed smoke task. No arbitrary model prompts, shell strings, paid fallback, or raw logs.
 export const MODEL='gpt-6.2-sol';
 const FLAGS=['-a','never','-c','approval_policy="never"','exec','--json','--sandbox','read-only','--ignore-user-config','--skip-git-repo-check','--ephemeral','-c','forced_login_method="chatgpt"','-c','model_provider="openai"','-m',MODEL,'Do not read files, use tools or modify anything. Reply only ASH_CODEX_OK.'];
@@ -9,7 +10,7 @@ export function checkEnvironment(env){return !Object.entries(env).some(([k,v])=>
 function minimalEnv(env){const keep=/^(PATH|PATHEXT|SYSTEMROOT|WINDIR|COMSPEC|TEMP|TMP|USERPROFILE|HOME|APPDATA|LOCALAPPDATA|HOMEDRIVE|HOMEPATH|USERNAME|USER|LOGNAME|LANG|LC_.*|PROGRAMFILES(?:\(X86\))?|PROGRAMDATA|NUMBER_OF_PROCESSORS|PROCESSOR_ARCHITECTURE|OS)$/i;return Object.fromEntries(Object.entries(env).filter(([k])=>keep.test(k)));}
 // Use the single-command selection proven by the Founder diagnostic. Do not bypass execution policy.
 export function windowsScript(mode){
- const argv=mode==='version'?['--version']:mode==='login'?['login','status']:mode==='probe'?FLAGS:null;
+ const argv=mode==='version'?['--version']:mode==='login'?['login','status']:mode==='probe'?FLAGS:mode==='site'?[...FLAGS.slice(0,-1),SITE_PROMPT]:null;
  if(!argv)throw Error('invalid_mode');
  const quoted=argv.map(s=>"'"+s.replaceAll("'","''")+"'").join(' ');
  const select="$ErrorActionPreference='Stop'; $c=Get-Command codex -ErrorAction Stop | Select-Object -First 1; if($c.CommandType -notin @('Application','ExternalScript') -or -not $c.Source) { exit 42 }; ";
@@ -39,13 +40,14 @@ export function createAdapter({enabled=false,env=process.env,spec=windowsSpec,ex
    return {status:'PASS',reason:'pinned_version_and_chatgpt_verified',version:v,login:l};
   }catch{return {status:'BLOCKED',reason:'preflight_adapter_error'};}
  }
- return {preflight,async probe({signal}={}){
+ async function invoke({signal,mode='probe'}={}){
   if(!enabled)return {status:'BLOCKED',reason:'local_opt_in_required',usage:null};
   if(!checkEnvironment(env))return {status:'BLOCKED',reason:'alternate_credentials_or_endpoint_detected',usage:null};
   const cwd=fs.mkdtempSync(path.join(os.tmpdir(),'ash-codex-probe-'));let launched=false;
   try{const ready=await preflight({signal,cwd});if(ready.status!=='PASS')return {status:ready.status,reason:ready.reason,usage:null};
    if(signal?.aborted)return {status:'INTERRUPTED',reason:'lease_lost',usage:null};
-   launched=true;return inspectProbeResult(await execute({...spec('probe',env),cwd,env:minimalEnv(env),timeoutMs:60000,signal}));
+   launched=true;const r=await execute({...spec(mode,env),cwd,env:minimalEnv(env),timeoutMs:60000,signal});if(mode==='probe')return inspectProbeResult(r);if(r.uncertain||r.code!==0||/rate.limit|usage limit|quota|credit|approval|ask a human/i.test(r.stderr||''))return {...inspectProbeResult({...r,stdout:''}),spec:null};try{const x=inspectSiteTrace(r.stdout);return {status:'PASS',reason:'site_spec_verified',usage:x.usage,spec:x.spec}}catch(e){return {status:'FAILED',reason:'site_spec_or_trace_invalid',usage:e.usage??null,spec:null}};
   }catch{return {status:launched?'INTERRUPTED':'BLOCKED',reason:'adapter_error',usage:null}} // Keep isolated workspace on uncertain exit.
- }};
+ }
+ return {preflight,probe:({signal}={})=>invoke({signal,mode:'probe'}),site:({signal}={})=>invoke({signal,mode:'site'})};
 }

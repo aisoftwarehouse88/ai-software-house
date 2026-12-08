@@ -3,6 +3,8 @@ import {randomUUID, timingSafeEqual,createHash} from 'node:crypto';
 import {DatabaseSync} from 'node:sqlite';
 import fs from 'node:fs';
 import path from 'node:path';
+import {SITE_BRIEF,validateSite} from './site-spec.mjs';
+const modelAction=a=>['codex_probe','codex_site'].includes(a);
 
 // ASH-022 B2: local SQLite checkpoint, one controller per database. No network exposure or AI.
 class Fault extends Error { constructor(status,code){super(code);this.status=status;} }
@@ -11,7 +13,7 @@ const shape=(v,keys)=>{if(!v||typeof v!=='object'||Array.isArray(v)||Object.keys
 const bounded=(s,n)=>typeof s==='string'&&s.trim().length>0&&s.length<=n;
 const eq=(a,b)=>{const x=Buffer.from(a||''),y=Buffer.from(b||'');return x.length===y.length&&timingSafeEqual(x,y);};
 const validToken=t=>typeof t==='string'&&/^[a-zA-Z0-9_-]{32,128}$/.test(t);
-export function createControl({founderToken,runnerToken,now=Date.now,leaseMs=30000,runnerId='local-poc',dbPath,codexEnabled=false}={}){
+export function createControl({founderToken,runnerToken,now=Date.now,leaseMs=30000,runnerId='local-poc',dbPath,codexEnabled=false,siteEnabled=false}={}){
  if(!validToken(founderToken)||!validToken(runnerToken)||eq(founderToken,runnerToken))throw Error('separate_test_credentials_required');
  if(!Number.isSafeInteger(leaseMs)||leaseMs<1000||leaseMs>60000)throw Error('invalid_lease');
  if(typeof dbPath!=='string'||!path.isAbsolute(dbPath)||dbPath===':memory:')throw Error('absolute_database_path_required');
@@ -40,12 +42,12 @@ export function createControl({founderToken,runnerToken,now=Date.now,leaseMs=300
    if(method!=='POST'||resource!=='runner'||parts.length!==3)fail(403,'runner_scope_denied');
    if(id==='claim'){
     shape(b,[]);lastHeartbeat=now();if(recoveryRequired||[...jobs.values()].some(active))return {job:null};
-    const j=[...jobs.values()].find(j=>j.status==='queued'&&(j.action!=='codex_probe'||codexEnabled)&&current(j,project(j.projectId))&&j.dependencies.every(d=>job(project(j.projectId),d).status==='succeeded'));
-    if(!j)return {job:null};j.status='running';j.attempt++;j.leaseId=randomUUID();j.leaseUntil=now()+leaseMs;event(project(j.projectId),j,'claimed');return {job:{id:j.id,projectId:j.projectId,action:j.action,revision:j.revision,attempt:j.attempt,leaseId:j.leaseId,leaseUntil:j.leaseUntil}};
+    const j=[...jobs.values()].find(j=>j.status==='queued'&&(!modelAction(j.action)||(j.action==='codex_probe'?codexEnabled:siteEnabled))&&current(j,project(j.projectId))&&j.dependencies.every(d=>job(project(j.projectId),d).status==='succeeded'));
+    if(!j)return {job:null};j.status='running';j.attempt++;j.leaseId=randomUUID();j.leaseUntil=now()+leaseMs;event(project(j.projectId),j,'claimed');return {job:{id:j.id,projectId:j.projectId,action:j.action,revision:j.revision,attempt:j.attempt,leaseId:j.leaseId,leaseUntil:j.leaseUntil,...(['site_render','site_qa'].includes(j.action)?{siteSpec:structuredClone(jobs.get(j.siteSource).report.spec)}:{})}};
    }
    if(id==='heartbeat'||id==='result'){
-    if(!b||typeof b!=='object')fail(400,'invalid_schema');const p=project(b.projectId),j=job(p,b.jobId);const codexResult=id==='result'&&j.action==='codex_probe';shape(b,id==='heartbeat'?['projectId','jobId','leaseId','attempt']:['projectId','jobId','leaseId','attempt','outcome',...(codexResult?['report']:[])]);
-    if(codexResult){shape(b.report,['status','reason','usage']);if(!['PASS','FAILED','BLOCKED'].includes(b.report.status)||!bounded(b.report.reason,100)||b.outcome!==(b.report.status==='PASS'?'PASS':'FAIL'))fail(400,'invalid_report');const u=b.report.usage;if(u!==null){shape(u,['input','cachedInput','output','total']);if(!Object.values(u).every(v=>Number.isSafeInteger(v)&&v>=0)||u.cachedInput>u.input||u.total!==u.input+u.output)fail(400,'invalid_usage');}if(b.report.status==='PASS'&&!u)fail(400,'usage_required');}
+    if(!b||typeof b!=='object')fail(400,'invalid_schema');const p=project(b.projectId),j=job(p,b.jobId);const codexResult=id==='result'&&modelAction(j.action);shape(b,id==='heartbeat'?['projectId','jobId','leaseId','attempt']:['projectId','jobId','leaseId','attempt','outcome',...(codexResult?['report']:[])]);
+    if(codexResult){shape(b.report,['status','reason','usage',...(j.action==='codex_site'?['spec']:[])]);if(!['PASS','FAILED','BLOCKED'].includes(b.report.status)||!bounded(b.report.reason,100)||b.outcome!==(b.report.status==='PASS'?'PASS':'FAIL'))fail(400,'invalid_report');const u=b.report.usage;if(u!==null){shape(u,['input','cachedInput','output','total']);if(!Object.values(u).every(v=>Number.isSafeInteger(v)&&v>=0)||u.cachedInput>u.input||u.total!==u.input+u.output)fail(400,'invalid_usage');}if(b.report.status==='PASS'&&!u)fail(400,'usage_required');if(j.action==='codex_site'){if(b.report.status==='PASS'){try{validateSite(b.report.spec)}catch{fail(400,'invalid_site_spec')}}else if(b.report.spec!==null)fail(400,'invalid_site_spec');}}
     if(id==='result'){
      const receipt=receipts.get(j.id+':'+b.attempt);
      if(receipt){if(j.attempt!==b.attempt||receipt.leaseHash!==digest(b.leaseId)||receipt.outcome!==b.outcome||(codexResult&&JSON.stringify(receipt.result.report)!==JSON.stringify(b.report)))fail(409,'result_conflict');return structuredClone(receipt.result);}
@@ -83,7 +85,13 @@ export function createControl({founderToken,runnerToken,now=Date.now,leaseMs=300
    const j={id:randomUUID(),projectId:p.id,revision:p.revision,action:b.action,dependencies:[...b.dependencies],status:'queued',attempt:0,leaseId:null,leaseUntil:null};jobs.set(j.id,j);event(p,j,'queued');return publicJob(j);
   }
   if(parts.length===4&&method==='POST'&&sub==='codex-probe'){
-   shape(b,['revision']);if(!codexEnabled)fail(403,'local_opt_in_required');if(b.revision!==p.revision||p.approvedRevision!==p.revision)fail(409,'approval_required');const existing=[...jobs.values()].find(j=>j.action==='codex_probe');if(existing){if(existing.projectId===p.id&&existing.revision===p.revision)return {job:publicJob(existing)};fail(409,'one_probe_per_workspace');}if(jobs.size>=500)fail(409,'job_capacity');const j={id:randomUUID(),projectId:p.id,revision:p.revision,action:'codex_probe',dependencies:[],status:'queued',attempt:0,leaseId:null,leaseUntil:null};jobs.set(j.id,j);event(p,j,'queued');return {job:publicJob(j)};
+   shape(b,['revision']);if(!codexEnabled)fail(403,'local_opt_in_required');if(b.revision!==p.revision||p.approvedRevision!==p.revision)fail(409,'approval_required');const existing=[...jobs.values()].find(j=>modelAction(j.action));if(existing){if(existing.action==='codex_probe'&&existing.projectId===p.id&&existing.revision===p.revision)return {job:publicJob(existing)};fail(409,'one_probe_per_workspace');}if(jobs.size>=500)fail(409,'job_capacity');const j={id:randomUUID(),projectId:p.id,revision:p.revision,action:'codex_probe',dependencies:[],status:'queued',attempt:0,leaseId:null,leaseUntil:null};jobs.set(j.id,j);event(p,j,'queued');return {job:publicJob(j)};
+  }
+  if(parts.length===4&&method==='POST'&&sub==='site-workflow'){
+   shape(b,['revision']);if(!siteEnabled)fail(403,'local_opt_in_required');if(b.revision!==p.revision||p.approvedRevision!==p.revision)fail(409,'approval_required');if(p.brief!==SITE_BRIEF)fail(400,'synthetic_scope_only');
+   const prior=[...jobs.values()].filter(j=>j.projectId===p.id&&j.revision===p.revision&&j.workflow==='synthetic-site-v1');if(prior.length)return {jobs:prior.map(publicJob)};
+   if([...jobs.values()].some(j=>modelAction(j.action)))fail(409,'one_model_job_per_workspace');if(jobs.size>497)fail(409,'job_capacity');
+   const chain=[];let prev=null,source=null;for(const action of ['codex_site','site_render','site_qa']){const j={id:randomUUID(),projectId:p.id,revision:p.revision,action,workflow:'synthetic-site-v1',dependencies:prev?[prev]:[],status:'queued',attempt:0,leaseId:null,leaseUntil:null,...(source?{siteSource:source}:{})};jobs.set(j.id,j);event(p,j,'queued');chain.push(publicJob(j));if(!source)source=j.id;prev=j.id;}return {jobs:chain};
   }
   if(parts.length===4&&method==='POST'&&sub==='workflow'){
    shape(b,['revision']);if(b.revision!==p.revision||p.approvedRevision!==p.revision)fail(409,'approval_required');
@@ -98,7 +106,7 @@ export function createControl({founderToken,runnerToken,now=Date.now,leaseMs=300
   if(parts.length===5&&method==='POST'&&['cancel','retry'].includes(sub)){
    shape(b,[]);const j=job(p,jid);
    if(sub==='cancel'){if(j.status==='queued')j.status='cancelled';else if(j.status==='running')j.status='cancel_requested';else fail(409,'not_cancellable');event(p,j,j.status);return publicJob(j);}
-   if(j.action==='codex_probe'||recoveryRequired||!['failed','interrupted'].includes(j.status)||j.attempt>=2||!current(j,p))fail(409,'retry_denied');j.status='queued';event(p,j,'retry_authorized');return publicJob(j);
+   if(modelAction(j.action)||recoveryRequired||!['failed','interrupted'].includes(j.status)||j.attempt>=2||!current(j,p))fail(409,'retry_denied');j.status='queued';event(p,j,'retry_authorized');return publicJob(j);
   }
   fail(404,'not_found');
  }
