@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-08 MYT",
+  "source": "GitHub REST readback of private issue 1; Founder reported Runner Connected",
+  "queue": "https://github.com/aisoftwarehouse88/ai-software-house/issues/1",
+  "tested_checkout": "f299ef3b333c5ed6e90ab06465bf4cd1b2a35014",
+  "rows": [
+    {
+      "comment_id": 7513049065,
+      "author": "aisoftwarehouse88",
+      "author_id": 365581785,
+      "created_at": "2026-12-08T09:48:58Z",
+      "updated_at": "2026-12-08T09:48:58Z",
+      "body": "ASH_JOB_V1\n{\"schema\":1,\"id\":\"ash022-poc-001\",\"action\":\"health_check\",\"target\":\"ash-local-poc-v1\",\"ttl_seconds\":86400}"
+    },
+    {
+      "comment_id": 7513049865,
+      "author": "aisoftwarehouse88",
+      "author_id": 365581785,
+      "created_at": "2026-12-08T09:49:00Z",
+      "updated_at": "2026-12-08T09:49:00Z",
+      "body": "ASH_JOB_V1\n{\"schema\":1,\"id\":\"ash022-poc-002\",\"action\":\"native_selftest\",\"target\":\"ash-local-poc-v1\",\"ttl_seconds\":86400}"
+    },
+    {
+      "comment_id": 7513605032,
+      "author": "aisoftwarehouse88",
+      "author_id": 365581785,
+      "created_at": "2026-12-08T10:11:53Z",
+      "updated_at": "2026-12-08T10:11:53Z",
+      "body": "ASH_RESULT_V1\n{\"schema\":1,\"id\":\"ash022-poc-001\",\"fingerprint\":\"1cd808da0ab357b02aab3877dfdcd89606a27e8ccde73a81a0e6e3fa7b7b3247\",\"action\":\"health_check\",\"status\":\"PASS\",\"details\":{\"runner\":\"ASH-022 Phase A v1\",\"node_major\":26,\"platform\":\"win32\"}}"
+    },
+    {
+      "comment_id": 7513605377,
+      "author": "aisoftwarehouse88",
+      "author_id": 365581785,
+      "created_at": "2026-12-08T10:11:54Z",
+      "updated_at": "2026-12-08T10:11:54Z",
+      "body": "ASH_RESULT_V1\n{\"schema\":1,\"id\":\"ash022-poc-002\",\"fingerprint\":\"ac92126ce521d4a4ecc743112048d98a672a819493432020e762eca785a57b14\",\"action\":\"native_selftest\",\"status\":\"PASS\",\"details\":{\"tests_passed\":21,\"tests_expected\":21,\"real_session_logs_read\":false}}"
+    },
+    {
+      "comment_id": 7513623088,
+      "author": "aisoftwarehouse88",
+      "author_id": 365581785,
+      "created_at": "2026-12-08T10:12:38Z",
+      "updated_at": "2026-12-08T10:12:38Z",
+      "body": "ASH_JOB_V1\n{\"schema\":1,\"id\":\"ash022-poc-003\",\"action\":\"native_selftest\",\"target\":\"ash-local-poc-v1\",\"ttl_seconds\":600}"
+    },
+    {
+      "comment_id": 7513625144,
+      "author": "aisoftwarehouse88",
+      "author_id": 365581785,
+      "created_at": "2026-12-08T10:12:43Z",
+      "updated_at": "2026-12-08T10:12:43Z",
+      "body": "ASH_RESULT_V1\n{\"schema\":1,\"id\":\"ash022-poc-003\",\"fingerprint\":\"f95e23c86021eb55446d18a71fc891e0b8eeea5d2dfe86e08d6dd75767e8a431\",\"action\":\"native_selftest\",\"status\":\"PASS\",\"details\":{\"tests_passed\":21,\"tests_expected\":21,\"real_session_logs_read\":false}}"
+    }
+  ],
+  "observed": {
+    "jobs": 3,
+    "pass": 3,
+    "failed": 0,
+    "duplicate_result_comments": 0,
+    "new_job_round_trip_seconds": 5,
+    "windows_node_major": 26,
+    "native_tests_per_run": 21
+  },
+  "limitations": "Result comments authored by the official account; no cryptographic machine attestation. No raw local session logs read, no real arbitrary terminal or Codex jobs. Polling and local process launch require Founder; no continuous Chat background reasoning."
+}
