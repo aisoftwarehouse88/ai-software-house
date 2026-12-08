@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {inspectRoleTrace,rolePrompt} from './professional-validation-v2.mjs';
+import {createAdapter} from './codex-adapter-v3.mjs';
+import {design,page} from './professional-fixture.mjs';
+const usage={input_tokens:21387,cached_input_tokens:13952,output_tokens:1023};
+const trace=text=>[{type:'thread.started'},{type:'turn.started'},{type:'item.completed',item:{type:'agent_message',text}},{type:'turn.completed',usage}].map(x=>JSON.stringify(x)).join('\n');
+const ctx={design};
+const cases=[['invalid_json','not-json'],['invalid_shape',JSON.stringify({...page,extra:'not allowed'})],['invalid_node',JSON.stringify({...page,sections:page.sections.map((s,i)=>i===0?{...s,nodes:[{tag:'img',classes:[],href:null,children:['bad']}]}:s)})],['structure_gate',JSON.stringify({...page,sections:page.sections.map((s,i)=>i===0?{...s,nodes:['missing heading']}:s)})],['invalid_text',JSON.stringify({...page,title:'<script>'})]];
+for(const [reason,body] of cases)test('specific safe classification '+reason,()=>{assert.throws(()=>inspectRoleTrace(trace(body),'pro_develop',ctx),e=>e.message==='invalid_role_output'&&e.validationReason===reason&&e.usage.total===22410)});
+test('valid fixture accepted unchanged',()=>assert.deepEqual(inspectRoleTrace(trace(JSON.stringify(page)),'pro_develop',ctx).spec,page));
+test('adapter preserves exact allowlisted cause without raw output and without retry',async()=>{let models=0;const a=createAdapter({enabled:true,env:{},resolve:()=>({command:'mock',prefix:[]}),execute:async o=>o.args[0]==='--version'?{code:0,stdout:'codex-cli 0.174.0'}:o.args[0]==='login'?{code:0,stdout:'Logged in using ChatGPT'}:(models++,{code:0,stdout:trace('secret-invalid-json')})});const r=await a.role('pro_develop',ctx);assert.deepEqual(r,{status:'FAILED',reason:'role_output_invalid_json',usage:{input:21387,cachedInput:13952,output:1023,total:22410},spec:null});assert.equal(models,1);assert.ok(!JSON.stringify(r).includes('secret-invalid-json'));});
+test('prompt now states validator constraints',()=>{const p=rolePrompt('pro_develop',ctx);for(const part of ['max 5','max 12','max 16','never nest anchors','Title max 100','href:null','no control characters'])assert.ok(p.includes(part));});
