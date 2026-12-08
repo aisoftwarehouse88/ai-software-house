@@ -1,0 +1,166 @@
+{
+  "result": {
+    "status": "BLOCKED"
+  },
+  "report": {
+    "project": "tidy-studio-recovery",
+    "incident": "phase-1-capability-and-qa",
+    "status": "BLOCKED",
+    "active": null,
+    "usage": {
+      "input": 84754,
+      "cachedInput": 0,
+      "output": 1774,
+      "total": 86528,
+      "unknownReceipts": 0
+    },
+    "roles": 2,
+    "candidate": null,
+    "lastEvent": "e3f6f4586e7fb64c52cfdb02cd280b829ec1566c2668234d75b6d3847d3f3fdf"
+  },
+  "events": [
+    {
+      "seq": 1,
+      "hash": "b96c42e8add7ba9790ec6296ce52941676af639dbb0a1ef67c531e83d6e2d4f2",
+      "previous": "5d97340c99ef078827af60e33df123efd1944a4d58bc35fc3c7cebb5834e601c",
+      "at": 1796756612843,
+      "type": "INCIDENT_OPENED",
+      "data": {
+        "project": "tidy-studio-recovery",
+        "incident": "phase-1-capability-and-qa",
+        "pin": "5d97340c99ef078827af60e33df123efd1944a4d58bc35fc3c7cebb5834e601c"
+      }
+    },
+    {
+      "seq": 2,
+      "hash": "8e3cc493ac3fb8ebc46a5ac7cbabe54420bb2ba57824d1bed1820e69efe0179a",
+      "previous": "b96c42e8add7ba9790ec6296ce52941676af639dbb0a1ef67c531e83d6e2d4f2",
+      "at": 1796756612848,
+      "type": "TASK_QUEUED",
+      "data": {
+        "task": "62b3823c-5c21-457f-9d35-61425acb8309",
+        "kind": "triage",
+        "role": "AGT-001",
+        "contextHash": "d265224186c78ada2a1dd86fa0be9e213ddfba7edb32953ada3519688a120111"
+      }
+    },
+    {
+      "seq": 3,
+      "hash": "c0c5e8a38e8e6bc49c5922b11c0a8ed0162ee49646fa24aaf16c6576d5d9b9cf",
+      "previous": "8e3cc493ac3fb8ebc46a5ac7cbabe54420bb2ba57824d1bed1820e69efe0179a",
+      "at": 1796756613974,
+      "type": "ROLE_STARTED",
+      "data": {
+        "id": "62b3823c-5c21-457f-9d35-61425acb8309",
+        "kind": "triage",
+        "role": "AGT-001",
+        "contextHash": "d265224186c78ada2a1dd86fa0be9e213ddfba7edb32953ada3519688a120111"
+      }
+    },
+    {
+      "seq": 4,
+      "hash": "0f46602289f30b7ffb3d281641e3e0f7e702a196b70d30e1a03b3d2c6eea6a16",
+      "previous": "c0c5e8a38e8e6bc49c5922b11c0a8ed0162ee49646fa24aaf16c6576d5d9b9cf",
+      "at": 1796756632421,
+      "type": "ROLE_COMPLETED",
+      "data": {
+        "task": "62b3823c-5c21-457f-9d35-61425acb8309",
+        "role": "AGT-001",
+        "session": "01a2570a-2ef6-73e0-aaae-3930747f82b5",
+        "usage": {
+          "input": 41721,
+          "cachedInput": 0,
+          "output": 568,
+          "total": 42289
+        },
+        "reply": {
+          "taskId": "62b3823c-5c21-457f-9d35-61425acb8309",
+          "parentHash": "d265224186c78ada2a1dd86fa0be9e213ddfba7edb32953ada3519688a120111",
+          "decision": "REFER",
+          "message": "Refer to the Architect for technical analysis. The incident is interrupted and the retained artifact remains unverified.\n\nProduct defects. The retained contact section offers a checklist and a services link. It omits the demo form and persistent labels called for by the design. The original brief requires a contact section, and the approved design adds the form requirement. The source review also identifies low-contrast link text and focus styling in the contact panel, plus low-contrast decorative glyphs exposed to assistive technology. These findings come from source review. Visual and assistive-technology behavior remain unverified.\n\nPlatform capability. The declared capabilities, recursive Developer schema and runtime validator exclude form controls and labels. The AST also has no attribute slot for label associations or decorative accessibility metadata. A schema-valid Developer response cannot express the specified form through this contract. The renderer owns the CSS, including the conflicting color rules. The frozen contact CTA check only requires an anchor in the contact section, so it can pass while source QA flags the missing form.\n\nOutput protocol. The final review receipt reports role_output_invalid_text. In the supplied adapter this reason follows successful JSON parsing and a downstream text-validation failure. The exact field and rejected value are unknown. Earlier role_output_verified receipts establish contract acceptance for those responses. They leave repair effectiveness and product acceptance to separate checks.\n\nUnknown evidence. Five recorded contact repairs scored zero and retained the same page hash. The history does not establish why each attempt retained that hash. The latest Developer response body is unavailable, pending state is null, and a reservation remains unreconciled. The retained page's relationship to the latest candidate is unknown. The Architect should assess the design-to-capability mismatch and the review-output failure independently, and account for the missing candidate and unresolved workflow state before drawing conclusions about recovery.",
+          "evidence": [
+            "design.json",
+            "page.json",
+            "last-review.json",
+            "evidence.json",
+            "pro_develop.schema.json",
+            "professional-validation-v2.mjs",
+            "adaptive-role-adapter-v2.mjs",
+            "adaptive-workflow-v2.mjs",
+            "qa-rubric.mjs",
+            "Recovered-Tidy-Studio-UNVERIFIED.html"
+          ],
+          "mode": "NONE",
+          "capabilities": [],
+          "changes": []
+        }
+      }
+    },
+    {
+      "seq": 5,
+      "hash": "4a9c56c148bc784bcdf66bc3a8857ad98d774d9bf14a533831b1cd4f7866977d",
+      "previous": "0f46602289f30b7ffb3d281641e3e0f7e702a196b70d30e1a03b3d2c6eea6a16",
+      "at": 1796756632422,
+      "type": "TASK_QUEUED",
+      "data": {
+        "task": "0a2c92b3-ea93-4d81-befc-e935e9d395d4",
+        "kind": "diagnose",
+        "role": "AGT-003",
+        "contextHash": "f43e7b0ce64fed2d8917213b5ec3c815cd415dafd096bf72814ff24d53ed2a2e"
+      }
+    },
+    {
+      "seq": 6,
+      "hash": "1af422207b94b53641ba4455f937a4d299a93c07313a8a5f8ada1be9d3765feb",
+      "previous": "4a9c56c148bc784bcdf66bc3a8857ad98d774d9bf14a533831b1cd4f7866977d",
+      "at": 1796756633580,
+      "type": "ROLE_STARTED",
+      "data": {
+        "id": "0a2c92b3-ea93-4d81-befc-e935e9d395d4",
+        "kind": "diagnose",
+        "role": "AGT-003",
+        "contextHash": "f43e7b0ce64fed2d8917213b5ec3c815cd415dafd096bf72814ff24d53ed2a2e"
+      }
+    },
+    {
+      "seq": 7,
+      "hash": "7a2b5c28179339bbb70bef5da035400ff198c88f2e44660467130136a59bd41e",
+      "previous": "1af422207b94b53641ba4455f937a4d299a93c07313a8a5f8ada1be9d3765feb",
+      "at": 1796756662541,
+      "type": "ROLE_COMPLETED",
+      "data": {
+        "task": "0a2c92b3-ea93-4d81-befc-e935e9d395d4",
+        "role": "AGT-003",
+        "session": "01a2570a-78cb-74b2-b05a-cf5742a54e40",
+        "usage": {
+          "input": 43033,
+          "cachedInput": 0,
+          "output": 1206,
+          "total": 44239
+        },
+        "reply": null
+      }
+    },
+    {
+      "seq": 8,
+      "hash": "e3f6f4586e7fb64c52cfdb02cd280b829ec1566c2668234d75b6d3847d3f3fdf",
+      "previous": "7a2b5c28179339bbb70bef5da035400ff198c88f2e44660467130136a59bd41e",
+      "at": 1796756662541,
+      "type": "INCIDENT_BLOCKED",
+      "data": {
+        "reason": "known_invalid_role_reply"
+      }
+    }
+  ],
+  "staged": null,
+  "priorUsage": {
+    "input": 504504,
+    "cachedInput": 48256,
+    "output": 17547,
+    "total": 522051,
+    "unknownReceipts": 1
+  },
+  "actualTests": false,
+  "websiteDelivered": false,
+  "actualCharges": null
+}

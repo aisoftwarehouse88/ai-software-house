@@ -1,0 +1,172 @@
+TAP version 13
+# (node:862) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: actual founder report exact hash, full event/context reconstruction, only Architect queued; restart preserves ID and totals
+ok 1 - actual founder report exact hash, full event/context reconstruction, only Architect queued; restart preserves ID and totals
+  ---
+  duration_ms: 25.983986
+  type: 'test'
+  ...
+# Subtest: tampered original report denied, unmodified old bytes
+ok 2 - tampered original report denied, unmodified old bytes
+  ---
+  duration_ms: 8.657974
+  type: 'test'
+  ...
+# Subtest: imported CTO output actually available to new Architect; original failed role retried once only
+ok 3 - imported CTO output actually available to new Architect; original failed role retried once only
+  ---
+  duration_ms: 19.667464
+  type: 'test'
+  ...
+# Subtest: valid Architect recovery continues to Developer, no replay; known invalid next stage correction persists across restart
+ok 4 - valid Architect recovery continues to Developer, no replay; known invalid next stage correction persists across restart
+  ---
+  duration_ms: 34.010826
+  type: 'test'
+  ...
+# Subtest: later protocol correction bounded to one; repeat invalid blocks
+ok 5 - later protocol correction bounded to one; repeat invalid blocks
+  ---
+  duration_ms: 25.328661
+  type: 'test'
+  ...
+# Subtest: unknown outcome freezes across restart, no replay or fabricated usage
+ok 6 - unknown outcome freezes across restart, no replay or fabricated usage
+  ---
+  duration_ms: 15.698654
+  type: 'test'
+  ...
+# Subtest: identity mismatch and missing diagnostic retention fail closed, never correction
+ok 7 - identity mismatch and missing diagnostic retention fail closed, never correction
+  ---
+  duration_ms: 19.326062
+  type: 'test'
+  ...
+# Subtest: typed diagnosis and local-only redacted evidence; raw text absent from returned receipt
+ok 8 - typed diagnosis and local-only redacted evidence; raw text absent from returned receipt
+  ---
+  duration_ms: 3.292302
+  type: 'test'
+  ...
+# Subtest: diagnostic storage error preserves usage but disallows correction
+ok 9 - diagnostic storage error preserves usage but disallows correction
+  ---
+  duration_ms: 16.713992
+  type: 'test'
+  ...
+# Subtest: schema pins task/context and allowed evidence/file refs; semantic safety unchanged
+ok 10 - schema pins task/context and allowed evidence/file refs; semantic safety unchanged
+  ---
+  duration_ms: 0.566332
+  type: 'test'
+  ...
+# Subtest: actual recovery report through native transport fixture: all subsequent stages, no CTO triage, only synthetic candidate staged
+ok 11 - actual recovery report through native transport fixture: all subsequent stages, no CTO triage, only synthetic candidate staged
+  ---
+  duration_ms: 115.795844
+  type: 'test'
+  ...
+# (node:863) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: unsupported existing capability routed to architect BEFORE developer; alternative plan verified by developer, CTO, reviewer and QA
+ok 12 - unsupported existing capability routed to architect BEFORE developer; alternative plan verified by developer, CTO, reviewer and QA
+  ---
+  duration_ms: 78.706664
+  type: 'test'
+  ...
+# Subtest: developer can challenge plan immediately, independent architect gets blocker evidence
+ok 13 - developer can challenge plan immediately, independent architect gets blocker evidence
+  ---
+  duration_ms: 72.15314
+  type: 'test'
+  ...
+# Subtest: same unsupported capability with new prose is blocked without repeated developer calls
+ok 14 - same unsupported capability with new prose is blocked without repeated developer calls
+  ---
+  duration_ms: 28.351373
+  type: 'test'
+  ...
+# Subtest: repeated developer blocker with same plan stops cycle
+ok 15 - repeated developer blocker with same plan stops cycle
+  ---
+  duration_ms: 42.737066
+  type: 'test'
+  ...
+# Subtest: gate pause/restart preserves completed role, no replay; deterministic progress callbacks
+ok 16 - gate pause/restart preserves completed role, no replay; deterministic progress callbacks
+  ---
+  duration_ms: 52.29832
+  type: 'test'
+  ...
+# Subtest: unknown receipt freezes after restart, no auto replay
+ok 17 - unknown receipt freezes after restart, no auto replay
+  ---
+  duration_ms: 14.528144
+  type: 'test'
+  ...
+# Subtest: invalid reply is distinct from product bug, retains known tokens, no automatic replay
+ok 18 - invalid reply is distinct from product bug, retains known tokens, no automatic replay
+  ---
+  duration_ms: 14.602134
+  type: 'test'
+  ...
+# Subtest: model cannot reference invented evidence or propose unapproved files or old base
+ok 19 - model cannot reference invented evidence or propose unapproved files or old base
+  ---
+  duration_ms: 30.442784
+  type: 'test'
+  ...
+# Subtest: changed baseline prevents staging; reviewer veto prevents test-plan dispatch
+ok 20 - changed baseline prevents staging; reviewer veto prevents test-plan dispatch
+  ---
+  duration_ms: 41.260661
+  type: 'test'
+  ...
+# Subtest: same session ID cannot impersonate a different role
+ok 21 - same session ID cannot impersonate a different role
+  ---
+  duration_ms: 14.731039
+  type: 'test'
+  ...
+# Subtest: post-gate uncertainty retains measured receipt but refuses next role
+ok 22 - post-gate uncertainty retains measured receipt but refuses next role
+  ---
+  duration_ms: 11.889755
+  type: 'test'
+  ...
+# (node:869) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: exact recovered page and prior source review match, actual supported tag catalogue excludes form and label
+ok 23 - exact recovered page and prior source review match, actual supported tag catalogue excludes form and label
+  ---
+  duration_ms: 2.833533
+  type: 'test'
+  ...
+# Subtest: actual recovered evidence through native schema transport, capability check and independent candidate review; fixture only
+ok 24 - actual recovered evidence through native schema transport, capability check and independent candidate review; fixture only
+  ---
+  duration_ms: 138.88727
+  type: 'test'
+  ...
+# Subtest: trace validation retains measured invalid output and refuses tool events
+ok 25 - trace validation retains measured invalid output and refuses tool events
+  ---
+  duration_ms: 4.145776
+  type: 'test'
+  ...
+# Subtest: disabled adapter and alternate credential deny subprocess
+ok 26 - disabled adapter and alternate credential deny subprocess
+  ---
+  duration_ms: 0.560313
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 480.905062
