@@ -1,0 +1,20 @@
+{
+  "transport": "Playwright set_content + test-only Python HTTP bridge; browser direct navigation blocked, real browser cookie/origin not certified",
+  "tests": 13,
+  "passed": 13,
+  "names": [
+    "UI DOM with test HTTP bridge",
+    "invalid local session denied",
+    "real session login",
+    "actual local file extraction",
+    "real draft not approved",
+    "single approval automatic three-job workflow",
+    "real status query PM",
+    "no cross-context chat leak",
+    "revision invalidates approval",
+    "UI refresh reads persistent backend state",
+    "mobile no overflow",
+    "no page errors",
+    "no external browser requests"
+  ]
+}

@@ -1,0 +1,504 @@
+TAP version 13
+# (node:997) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: disabled adapter never starts subprocess
+ok 1 - disabled adapter never starts subprocess
+  ---
+  duration_ms: 2.706391
+  type: 'test'
+  ...
+# Subtest: alternate billing environment rejected
+ok 2 - alternate billing environment rejected
+  ---
+  duration_ms: 0.55547
+  type: 'test'
+  ...
+# Subtest: version and login failures stop before model
+ok 3 - version and login failures stop before model
+  ---
+  duration_ms: 3.128056
+  type: 'test'
+  ...
+# Subtest: successful trace parses actual shape, one process call
+ok 4 - successful trace parses actual shape, one process call
+  ---
+  duration_ms: 2.045486
+  type: 'test'
+  ...
+# Subtest: approval warning blocks further progression but records observed usage
+ok 5 - approval warning blocks further progression but records observed usage
+  ---
+  duration_ms: 0.51106
+  type: 'test'
+  ...
+# Subtest: quota, malformed trace, nonzero exit and unexpected tool use fail closed
+ok 6 - quota, malformed trace, nonzero exit and unexpected tool use fail closed
+  ---
+  duration_ms: 0.898556
+  type: 'test'
+  ...
+# Subtest: actual local child capture with no model invocation
+ok 7 - actual local child capture with no model invocation
+  ---
+  duration_ms: 70.775324
+  type: 'test'
+  ...
+# Subtest: timeout, output cap and cancellation are uncertain, never PASS
+ok 8 - timeout, output cap and cancellation are uncertain, never PASS
+  ---
+  duration_ms: 108.278935
+  type: 'test'
+  ...
+# Subtest: API default disabled even after scope approval
+ok 9 - API default disabled even after scope approval
+  ---
+  duration_ms: 161.305298
+  type: 'test'
+  ...
+# Subtest: approved scoped one-shot automatic adapter, persisted usage, duplicate no new inference, other project denied
+ok 10 - approved scoped one-shot automatic adapter, persisted usage, duplicate no new inference, other project denied
+  ---
+  duration_ms: 122.938417
+  type: 'test'
+  ...
+# Subtest: failed probe cannot be retried
+ok 11 - failed probe cannot be retried
+  ---
+  duration_ms: 78.915128
+  type: 'test'
+  ...
+# Subtest: uncertain execution freezes worker and refuses automatic replay
+ok 12 - uncertain execution freezes worker and refuses automatic replay
+  ---
+  duration_ms: 50.137781
+  type: 'test'
+  ...
+# Subtest: Codex gate defaults to deny and each missing prerequisite denies
+ok 13 - Codex gate defaults to deny and each missing prerequisite denies
+  ---
+  duration_ms: 1.22226
+  type: 'test'
+  ...
+# Subtest: fixed read-only plan no actual execution or paid fallback
+ok 14 - fixed read-only plan no actual execution or paid fallback
+  ---
+  duration_ms: 0.331929
+  type: 'test'
+  ...
+# Subtest: synthetic completed trace counts usage, does not claim bill
+ok 15 - synthetic completed trace counts usage, does not claim bill
+  ---
+  duration_ms: 2.857691
+  type: 'test'
+  ...
+# Subtest: deny malformed, missing turn, failed and tool action trace
+ok 16 - deny malformed, missing turn, failed and tool action trace
+  ---
+  duration_ms: 8.869681
+  type: 'test'
+  ...
+# (node:1004) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: browser gateway requires session
+ok 17 - browser gateway requires session
+  ---
+  duration_ms: 42.69392
+  type: 'test'
+  ...
+# Subtest: cross origin login rejected
+ok 18 - cross origin login rejected
+  ---
+  duration_ms: 13.601361
+  type: 'test'
+  ...
+# Subtest: wrong login denied
+ok 19 - wrong login denied
+  ---
+  duration_ms: 8.676685
+  type: 'test'
+  ...
+# Subtest: local session + csrf issued
+ok 20 - local session + csrf issued
+  ---
+  duration_ms: 13.499601
+  type: 'test'
+  ...
+# Subtest: CSRF denied on write
+ok 21 - CSRF denied on write
+  ---
+  duration_ms: 15.681084
+  type: 'test'
+  ...
+# Subtest: browser cannot call runner claim or arbitrary route
+ok 22 - browser cannot call runner claim or arbitrary route
+  ---
+  duration_ms: 17.975549
+  type: 'test'
+  ...
+# Subtest: actual UTF-8 text extraction + source hash
+ok 23 - actual UTF-8 text extraction + source hash
+  ---
+  duration_ms: 2.226067
+  type: 'test'
+  ...
+# Subtest: deny archive traversal, invalid UTF8, unsupported, binary and oversize
+ok 24 - deny archive traversal, invalid UTF8, unsupported, binary and oversize
+  ---
+  duration_ms: 2.279015
+  type: 'test'
+  ...
+# Subtest: URL reference local metadata only and reject dangerous schemes
+ok 25 - URL reference local metadata only and reject dangerous schemes
+  ---
+  duration_ms: 1.440785
+  type: 'test'
+  ...
+# Subtest: intake endpoint produces editable unapproved brief
+ok 26 - intake endpoint produces editable unapproved brief
+  ---
+  duration_ms: 39.750078
+  type: 'test'
+  ...
+# Subtest: workflow denied before approval
+ok 27 - workflow denied before approval
+  ---
+  duration_ms: 8.718843
+  type: 'test'
+  ...
+# Subtest: one approval, atomic three-step queue, duplicate request same jobs
+ok 28 - one approval, atomic three-step queue, duplicate request same jobs
+  ---
+  duration_ms: 56.575242
+  type: 'test'
+  ...
+# Subtest: automatic continuation of three actual local actions without new approvals
+ok 29 - automatic continuation of three actual local actions without new approvals
+  ---
+  duration_ms: 184.701102
+  type: 'test'
+  ...
+# Subtest: status routing is project scoped; new requirements route BC
+ok 30 - status routing is project scoped; new requirements route BC
+  ---
+  duration_ms: 14.325267
+  type: 'test'
+  ...
+# Subtest: brief revision revokes approval and old workflow cannot be dispatched
+ok 31 - brief revision revokes approval and old workflow cannot be dispatched
+  ---
+  duration_ms: 32.186008
+  type: 'test'
+  ...
+# Subtest: browser gateway does not expose internal bearer or lease
+ok 32 - browser gateway does not expose internal bearer or lease
+  ---
+  duration_ms: 3.000829
+  type: 'test'
+  ...
+# Subtest: durable runner journal recovers ambiguous result publication, not execution
+ok 33 - durable runner journal recovers ambiguous result publication, not execution
+  ---
+  duration_ms: 65.626966
+  type: 'test'
+  ...
+# (node:1036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: exclusive controller lock rejects concurrent startup
+ok 34 - exclusive controller lock rejects concurrent startup
+  ---
+  duration_ms: 1.001039
+  type: 'test'
+  ...
+# Subtest: approved queued task persists across server close/reopen
+ok 35 - approved queued task persists across server close/reopen
+  ---
+  duration_ms: 82.51843
+  type: 'test'
+  ...
+# Subtest: actual separate Node process executes fixed action
+ok 36 - actual separate Node process executes fixed action
+  ---
+  duration_ms: 399.973817
+  type: 'test'
+  ...
+# Subtest: result receipt survives restart and is idempotent
+ok 37 - result receipt survives restart and is idempotent
+  ---
+  duration_ms: 54.968751
+  type: 'test'
+  ...
+# Subtest: active job on restart becomes interrupted, queue freezes
+ok 38 - active job on restart becomes interrupted, queue freezes
+  ---
+  duration_ms: 43.80567
+  type: 'test'
+  ...
+# Subtest: freeze persists across another restart; verified reconciliation enables next work
+ok 39 - freeze persists across another restart; verified reconciliation enables next work
+  ---
+  duration_ms: 274.595019
+  type: 'test'
+  ...
+# Subtest: durable state excludes bearer credentials
+ok 40 - durable state excludes bearer credentials
+  ---
+  duration_ms: 0.71391
+  type: 'test'
+  ...
+# Subtest: stale lock fails closed rather than auto removing it
+ok 41 - stale lock fails closed rather than auto removing it
+  ---
+  duration_ms: 0.35612
+  type: 'test'
+  ...
+# Subtest: corrupt database fails closed
+ok 42 - corrupt database fails closed
+  ---
+  duration_ms: 1.636403
+  type: 'test'
+  ...
+# (node:1073) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 01 distinct credentials required
+ok 43 - 01 distinct credentials required
+  ---
+  duration_ms: 1.427949
+  type: 'test'
+  ...
+# Subtest: 02 unauthorized denied
+ok 44 - 02 unauthorized denied
+  ---
+  duration_ms: 34.820441
+  type: 'test'
+  ...
+# Subtest: 03 browser origin denied
+ok 45 - 03 browser origin denied
+  ---
+  duration_ms: 6.089407
+  type: 'test'
+  ...
+# Subtest: 04 runner cannot list founder project data
+ok 46 - 04 runner cannot list founder project data
+  ---
+  duration_ms: 6.73995
+  type: 'test'
+  ...
+# Subtest: 05 founder cannot impersonate runner
+ok 47 - 05 founder cannot impersonate runner
+  ---
+  duration_ms: 14.870092
+  type: 'test'
+  ...
+# Subtest: 06 injected approval flags rejected
+ok 48 - 06 injected approval flags rejected
+  ---
+  duration_ms: 6.483658
+  type: 'test'
+  ...
+# Subtest: 07 separate project records
+ok 49 - 07 separate project records
+  ---
+  duration_ms: 2.833424
+  type: 'test'
+  ...
+# Subtest: 08 dispatch without approval denied
+ok 50 - 08 dispatch without approval denied
+  ---
+  duration_ms: 6.530787
+  type: 'test'
+  ...
+# Subtest: 09 wrong approval revision denied
+ok 51 - 09 wrong approval revision denied
+  ---
+  duration_ms: 14.382022
+  type: 'test'
+  ...
+# Subtest: 10 explicit approval succeeds
+ok 52 - 10 explicit approval succeeds
+  ---
+  duration_ms: 12.030253
+  type: 'test'
+  ...
+# Subtest: 11 arbitrary action denied
+ok 53 - 11 arbitrary action denied
+  ---
+  duration_ms: 4.826036
+  type: 'test'
+  ...
+# Subtest: 12 cross-project dependency denied
+ok 54 - 12 cross-project dependency denied
+  ---
+  duration_ms: 3.10053
+  type: 'test'
+  ...
+# Subtest: 13 job lease hidden from founder view
+ok 55 - 13 job lease hidden from founder view
+  ---
+  duration_ms: 1.905162
+  type: 'test'
+  ...
+# Subtest: 14 claim first eligible job
+ok 56 - 14 claim first eligible job
+  ---
+  duration_ms: 5.694469
+  type: 'test'
+  ...
+# Subtest: 15 one slot with concurrent claims
+ok 57 - 15 one slot with concurrent claims
+  ---
+  duration_ms: 6.59719
+  type: 'test'
+  ...
+# Subtest: 16 cannot edit scope during active lease
+ok 58 - 16 cannot edit scope during active lease
+  ---
+  duration_ms: 2.073196
+  type: 'test'
+  ...
+# Subtest: 17 reject cross-project result
+ok 59 - 17 reject cross-project result
+  ---
+  duration_ms: 3.515341
+  type: 'test'
+  ...
+# Subtest: 18 wrong lease rejected
+ok 60 - 18 wrong lease rejected
+  ---
+  duration_ms: 3.748446
+  type: 'test'
+  ...
+# Subtest: 19 heartbeat extends lease
+ok 61 - 19 heartbeat extends lease
+  ---
+  duration_ms: 7.941066
+  type: 'test'
+  ...
+# Subtest: 20 result succeeds
+ok 62 - 20 result succeeds
+  ---
+  duration_ms: 4.05218
+  type: 'test'
+  ...
+# Subtest: 21 identical result replay succeeds without extra execution
+ok 63 - 21 identical result replay succeeds without extra execution
+  ---
+  duration_ms: 1.756918
+  type: 'test'
+  ...
+# Subtest: 22 dependent becomes eligible and real client executes
+ok 64 - 22 dependent becomes eligible and real client executes
+  ---
+  duration_ms: 12.482972
+  type: 'test'
+  ...
+# Subtest: 23 another project claims after prior job
+ok 65 - 23 another project claims after prior job
+  ---
+  duration_ms: 5.19766
+  type: 'test'
+  ...
+# Subtest: 24 active cancel is cooperative
+ok 66 - 24 active cancel is cooperative
+  ---
+  duration_ms: 19.25605
+  type: 'test'
+  ...
+# Subtest: 25 queued cancel immediate
+ok 67 - 25 queued cancel immediate
+  ---
+  duration_ms: 4.684584
+  type: 'test'
+  ...
+# Subtest: 26 scope revision invalidates queued job
+ok 68 - 26 scope revision invalidates queued job
+  ---
+  duration_ms: 12.424153
+  type: 'test'
+  ...
+# Subtest: 27 old dependency revision denied
+ok 69 - 27 old dependency revision denied
+  ---
+  duration_ms: 8.084452
+  type: 'test'
+  ...
+# Subtest: 28 expired lease becomes interrupted; no auto replay
+ok 70 - 28 expired lease becomes interrupted; no auto replay
+  ---
+  duration_ms: 21.753649
+  type: 'test'
+  ...
+# Subtest: 29 expired lease freezes queue until Founder confirms worker stopped
+ok 71 - 29 expired lease freezes queue until Founder confirms worker stopped
+  ---
+  duration_ms: 29.466822
+  type: 'test'
+  ...
+# Subtest: 30 explicit retry creates new attempt
+ok 72 - 30 explicit retry creates new attempt
+  ---
+  duration_ms: 12.88058
+  type: 'test'
+  ...
+# Subtest: 31 failure and bounded retry
+ok 73 - 31 failure and bounded retry
+  ---
+  duration_ms: 6.331263
+  type: 'test'
+  ...
+# Subtest: 32 project event scoping
+ok 74 - 32 project event scoping
+  ---
+  duration_ms: 2.370931
+  type: 'test'
+  ...
+# Subtest: 33 heartbeat staleness becomes Unknown
+ok 75 - 33 heartbeat staleness becomes Unknown
+  ---
+  duration_ms: 9.388132
+  type: 'test'
+  ...
+# Subtest: 34 non-loopback runner target denied
+ok 76 - 34 non-loopback runner target denied
+  ---
+  duration_ms: 0.473884
+  type: 'test'
+  ...
+# Subtest: 35 no pending work returns idle
+ok 77 - 35 no pending work returns idle
+  ---
+  duration_ms: 6.091171
+  type: 'test'
+  ...
+# Subtest: real deflated ZIP extracts text with archive and entry provenance
+ok 78 - real deflated ZIP extracts text with archive and entry provenance
+  ---
+  duration_ms: 8.180803
+  type: 'test'
+  ...
+# Subtest: stored ZIP JSON entry parsed
+ok 79 - stored ZIP JSON entry parsed
+  ---
+  duration_ms: 0.235807
+  type: 'test'
+  ...
+# Subtest: reject traversal, expansion and duplicate entries
+ok 80 - reject traversal, expansion and duplicate entries
+  ---
+  duration_ms: 0.859371
+  type: 'test'
+  ...
+# Subtest: reject corrupt CRC or truncated archive
+ok 81 - reject corrupt CRC or truncated archive
+  ---
+  duration_ms: 0.309777
+  type: 'test'
+  ...
+1..81
+# tests 81
+# suites 0
+# pass 81
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1240.092178
