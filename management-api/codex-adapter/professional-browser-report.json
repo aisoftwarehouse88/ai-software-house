@@ -1,0 +1,14 @@
+{
+  "scope": "authored fixture, Chromium DOM; no live model output or visual acceptance",
+  "passed": 8,
+  "checks": [
+    "one main and h1",
+    "four sections and valid headings",
+    "all internal anchor targets exist",
+    "desktop no overflow",
+    "mobile no overflow",
+    "all visible headings",
+    "CTA navigation",
+    "no page errors or external requests"
+  ]
+}
