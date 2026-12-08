@@ -1,0 +1,72 @@
+TAP version 13
+# (node:16715) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: packaged schema-aware workflow, actual local render, exact role usage and remote preview hash
+ok 1 - packaged schema-aware workflow, actual local render, exact role usage and remote preview hash
+  ---
+  duration_ms: 66.413221
+  type: 'test'
+  ...
+# Subtest: phase gate closes after completed role; same persistent workspace resumes with only QA
+ok 2 - phase gate closes after completed role; same persistent workspace resumes with only QA
+  ---
+  duration_ms: 41.98107
+  type: 'test'
+  ...
+# Subtest: no authorization no workspace; unknown model result freezes and cannot be replayed
+ok 3 - no authorization no workspace; unknown model result freezes and cannot be replayed
+  ---
+  duration_ms: 19.804377
+  type: 'test'
+  ...
+# Subtest: local reservation survives missing remote result; replay receipt without rerunning; terminal denies next phase
+ok 4 - local reservation survives missing remote result; replay receipt without rerunning; terminal denies next phase
+  ---
+  duration_ms: 50.183543
+  type: 'test'
+  ...
+# Subtest: unreconciled reservation denies replay, new or missing local journal denies foreign receipt
+ok 5 - unreconciled reservation denies replay, new or missing local journal denies foreign receipt
+  ---
+  duration_ms: 2.445557
+  type: 'test'
+  ...
+# Subtest: wrong job target/release/edit/duplicate rejected; expired first job not admitted
+ok 6 - wrong job target/release/edit/duplicate rejected; expired first job not admitted
+  ---
+  duration_ms: 1.06227
+  type: 'test'
+  ...
+# Subtest: receipt tamper, unknown usage mismatch and invalid remote phase order denied
+ok 7 - receipt tamper, unknown usage mismatch and invalid remote phase order denied
+  ---
+  duration_ms: 41.044099
+  type: 'test'
+  ...
+# Subtest: fixed GitHub issue and official private repo, redirects disallowed, wrong account rejected
+ok 8 - fixed GitHub issue and official private repo, redirects disallowed, wrong account rejected
+  ---
+  duration_ms: 0.806382
+  type: 'test'
+  ...
+# Subtest: release manifest verifies every shipped file and all four schemas, rejects tamper/extra files
+ok 9 - release manifest verifies every shipped file and all four schemas, rejects tamper/extra files
+  ---
+  duration_ms: 10.498151
+  type: 'test'
+  ...
+# Subtest: resume checks persistent role usage against prior phase receipt before admission
+ok 10 - resume checks persistent role usage against prior phase receipt before admission
+  ---
+  duration_ms: 30.434579
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 371.416177
