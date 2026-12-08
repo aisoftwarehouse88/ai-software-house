@@ -1,0 +1,278 @@
+TAP version 13
+# (node:3841) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: exclusive controller lock rejects concurrent startup
+ok 1 - exclusive controller lock rejects concurrent startup
+  ---
+  duration_ms: 1.319857
+  type: 'test'
+  ...
+# Subtest: approved queued task persists across server close/reopen
+ok 2 - approved queued task persists across server close/reopen
+  ---
+  duration_ms: 53.648684
+  type: 'test'
+  ...
+# Subtest: actual separate Node process executes fixed action
+ok 3 - actual separate Node process executes fixed action
+  ---
+  duration_ms: 222.750869
+  type: 'test'
+  ...
+# Subtest: result receipt survives restart and is idempotent
+ok 4 - result receipt survives restart and is idempotent
+  ---
+  duration_ms: 22.55997
+  type: 'test'
+  ...
+# Subtest: active job on restart becomes interrupted, queue freezes
+ok 5 - active job on restart becomes interrupted, queue freezes
+  ---
+  duration_ms: 16.824013
+  type: 'test'
+  ...
+# Subtest: freeze persists across another restart; verified reconciliation enables next work
+ok 6 - freeze persists across another restart; verified reconciliation enables next work
+  ---
+  duration_ms: 125.226145
+  type: 'test'
+  ...
+# Subtest: durable state excludes bearer credentials
+ok 7 - durable state excludes bearer credentials
+  ---
+  duration_ms: 0.682577
+  type: 'test'
+  ...
+# Subtest: stale lock fails closed rather than auto removing it
+ok 8 - stale lock fails closed rather than auto removing it
+  ---
+  duration_ms: 0.267453
+  type: 'test'
+  ...
+# Subtest: corrupt database fails closed
+ok 9 - corrupt database fails closed
+  ---
+  duration_ms: 0.918823
+  type: 'test'
+  ...
+# (node:3842) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 01 distinct credentials required
+ok 10 - 01 distinct credentials required
+  ---
+  duration_ms: 0.985354
+  type: 'test'
+  ...
+# Subtest: 02 unauthorized denied
+ok 11 - 02 unauthorized denied
+  ---
+  duration_ms: 24.825502
+  type: 'test'
+  ...
+# Subtest: 03 browser origin denied
+ok 12 - 03 browser origin denied
+  ---
+  duration_ms: 4.232424
+  type: 'test'
+  ...
+# Subtest: 04 runner cannot list founder project data
+ok 13 - 04 runner cannot list founder project data
+  ---
+  duration_ms: 3.847674
+  type: 'test'
+  ...
+# Subtest: 05 founder cannot impersonate runner
+ok 14 - 05 founder cannot impersonate runner
+  ---
+  duration_ms: 10.958571
+  type: 'test'
+  ...
+# Subtest: 06 injected approval flags rejected
+ok 15 - 06 injected approval flags rejected
+  ---
+  duration_ms: 3.272769
+  type: 'test'
+  ...
+# Subtest: 07 separate project records
+ok 16 - 07 separate project records
+  ---
+  duration_ms: 2.429288
+  type: 'test'
+  ...
+# Subtest: 08 dispatch without approval denied
+ok 17 - 08 dispatch without approval denied
+  ---
+  duration_ms: 5.891141
+  type: 'test'
+  ...
+# Subtest: 09 wrong approval revision denied
+ok 18 - 09 wrong approval revision denied
+  ---
+  duration_ms: 5.261032
+  type: 'test'
+  ...
+# Subtest: 10 explicit approval succeeds
+ok 19 - 10 explicit approval succeeds
+  ---
+  duration_ms: 10.371868
+  type: 'test'
+  ...
+# Subtest: 11 arbitrary action denied
+ok 20 - 11 arbitrary action denied
+  ---
+  duration_ms: 4.551513
+  type: 'test'
+  ...
+# Subtest: 12 cross-project dependency denied
+ok 21 - 12 cross-project dependency denied
+  ---
+  duration_ms: 4.039653
+  type: 'test'
+  ...
+# Subtest: 13 job lease hidden from founder view
+ok 22 - 13 job lease hidden from founder view
+  ---
+  duration_ms: 2.171389
+  type: 'test'
+  ...
+# Subtest: 14 claim first eligible job
+ok 23 - 14 claim first eligible job
+  ---
+  duration_ms: 4.184981
+  type: 'test'
+  ...
+# Subtest: 15 one slot with concurrent claims
+ok 24 - 15 one slot with concurrent claims
+  ---
+  duration_ms: 5.592101
+  type: 'test'
+  ...
+# Subtest: 16 cannot edit scope during active lease
+ok 25 - 16 cannot edit scope during active lease
+  ---
+  duration_ms: 2.836872
+  type: 'test'
+  ...
+# Subtest: 17 reject cross-project result
+ok 26 - 17 reject cross-project result
+  ---
+  duration_ms: 5.279911
+  type: 'test'
+  ...
+# Subtest: 18 wrong lease rejected
+ok 27 - 18 wrong lease rejected
+  ---
+  duration_ms: 1.944788
+  type: 'test'
+  ...
+# Subtest: 19 heartbeat extends lease
+ok 28 - 19 heartbeat extends lease
+  ---
+  duration_ms: 3.016211
+  type: 'test'
+  ...
+# Subtest: 20 result succeeds
+ok 29 - 20 result succeeds
+  ---
+  duration_ms: 3.48657
+  type: 'test'
+  ...
+# Subtest: 21 identical result replay succeeds without extra execution
+ok 30 - 21 identical result replay succeeds without extra execution
+  ---
+  duration_ms: 1.90622
+  type: 'test'
+  ...
+# Subtest: 22 dependent becomes eligible and real client executes
+ok 31 - 22 dependent becomes eligible and real client executes
+  ---
+  duration_ms: 6.873245
+  type: 'test'
+  ...
+# Subtest: 23 another project claims after prior job
+ok 32 - 23 another project claims after prior job
+  ---
+  duration_ms: 3.789016
+  type: 'test'
+  ...
+# Subtest: 24 active cancel is cooperative
+ok 33 - 24 active cancel is cooperative
+  ---
+  duration_ms: 10.933453
+  type: 'test'
+  ...
+# Subtest: 25 queued cancel immediate
+ok 34 - 25 queued cancel immediate
+  ---
+  duration_ms: 3.848696
+  type: 'test'
+  ...
+# Subtest: 26 scope revision invalidates queued job
+ok 35 - 26 scope revision invalidates queued job
+  ---
+  duration_ms: 8.067468
+  type: 'test'
+  ...
+# Subtest: 27 old dependency revision denied
+ok 36 - 27 old dependency revision denied
+  ---
+  duration_ms: 6.001727
+  type: 'test'
+  ...
+# Subtest: 28 expired lease becomes interrupted; no auto replay
+ok 37 - 28 expired lease becomes interrupted; no auto replay
+  ---
+  duration_ms: 11.160785
+  type: 'test'
+  ...
+# Subtest: 29 expired lease freezes queue until Founder confirms worker stopped
+ok 38 - 29 expired lease freezes queue until Founder confirms worker stopped
+  ---
+  duration_ms: 15.322832
+  type: 'test'
+  ...
+# Subtest: 30 explicit retry creates new attempt
+ok 39 - 30 explicit retry creates new attempt
+  ---
+  duration_ms: 9.211831
+  type: 'test'
+  ...
+# Subtest: 31 failure and bounded retry
+ok 40 - 31 failure and bounded retry
+  ---
+  duration_ms: 3.876107
+  type: 'test'
+  ...
+# Subtest: 32 project event scoping
+ok 41 - 32 project event scoping
+  ---
+  duration_ms: 1.153186
+  type: 'test'
+  ...
+# Subtest: 33 heartbeat staleness becomes Unknown
+ok 42 - 33 heartbeat staleness becomes Unknown
+  ---
+  duration_ms: 1.916275
+  type: 'test'
+  ...
+# Subtest: 34 non-loopback runner target denied
+ok 43 - 34 non-loopback runner target denied
+  ---
+  duration_ms: 0.646864
+  type: 'test'
+  ...
+# Subtest: 35 no pending work returns idle
+ok 44 - 35 no pending work returns idle
+  ---
+  duration_ms: 3.722986
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 589.637631
