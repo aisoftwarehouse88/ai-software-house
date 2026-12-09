@@ -1,0 +1,526 @@
+TAP version 13
+# (node:5621) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: retained original needs contact repair; exact reviewed renderer fixture satisfies deterministic checks
+ok 1 - retained original needs contact repair; exact reviewed renderer fixture satisfies deterministic checks
+  ---
+  duration_ms: 3.365721
+  type: 'test'
+  ...
+# Subtest: targeted repair and independent review use exact source; resume and completed replay never repeat roles
+ok 2 - targeted repair and independent review use exact source; resume and completed replay never repeat roles
+  ---
+  duration_ms: 68.56329
+  type: 'test'
+  ...
+# Subtest: deterministic failure loops directly to Developer; same defect stops after three repairs
+ok 3 - deterministic failure loops directly to Developer; same defect stops after three repairs
+  ---
+  duration_ms: 61.272717
+  type: 'test'
+  ...
+# Subtest: QA REVISE routes to Developer, fresh independent review after changed candidate
+ok 4 - QA REVISE routes to Developer, fresh independent review after changed candidate
+  ---
+  duration_ms: 92.887197
+  type: 'test'
+  ...
+# Subtest: known protocol error retains usage and retries once, repeated invalid blocks
+ok 5 - known protocol error retains usage and retries once, repeated invalid blocks
+  ---
+  duration_ms: 52.84367
+  type: 'test'
+  ...
+# Subtest: unknown outcome freezes and cannot replay; unknown usage counted
+ok 6 - unknown outcome freezes and cannot replay; unknown usage counted
+  ---
+  duration_ms: 49.921095
+  type: 'test'
+  ...
+# Subtest: durable reservation without receipt freezes after restart
+ok 7 - durable reservation without receipt freezes after restart
+  ---
+  duration_ms: 42.641588
+  type: 'test'
+  ...
+# Subtest: fixture journal cannot be reused as live and tampered receipt refused
+ok 8 - fixture journal cannot be reused as live and tampered receipt refused
+  ---
+  duration_ms: 40.374486
+  type: 'test'
+  ...
+# Subtest: false gate starts zero calls; non-Windows native preflight denied
+ok 9 - false gate starts zero calls; non-Windows native preflight denied
+  ---
+  duration_ms: 37.345171
+  type: 'test'
+  ...
+# Subtest: same acceptance entrypoint stages and runs actual API jobs, then reads all five saved receipts on restart
+ok 10 - same acceptance entrypoint stages and runs actual API jobs, then reads all five saved receipts on restart
+  ---
+  duration_ms: 2450.854759
+  type: 'test'
+  ...
+# (node:5622) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: real loopback API authentication and read-only vs operator; no unauthenticated state mutation
+ok 11 - real loopback API authentication and read-only vs operator; no unauthenticated state mutation
+  ---
+  duration_ms: 380.408713
+  type: 'test'
+  ...
+# Subtest: explicit pinned creation ignores mutable default; duplicate ID and cross-release substitution denied
+ok 12 - explicit pinned creation ignores mutable default; duplicate ID and cross-release substitution denied
+  ---
+  duration_ms: 288.354675
+  type: 'test'
+  ...
+# Subtest: API runs actual pinned fixtures and returns only verified public summary, not raw source; replay unchanged
+ok 13 - API runs actual pinned fixtures and returns only verified public summary, not raw source; replay unchanged
+  ---
+  duration_ms: 1370.142067
+  type: 'test'
+  ...
+# Subtest: historical team and QA evidence use same API and incomplete gates stay NOT_RUN
+ok 14 - historical team and QA evidence use same API and incomplete gates stay NOT_RUN
+  ---
+  duration_ms: 515.749721
+  type: 'test'
+  ...
+# Subtest: invalid scope, arbitrary parameters, shell, live actions and unknown routes denied
+ok 15 - invalid scope, arbitrary parameters, shell, live actions and unknown routes denied
+  ---
+  duration_ms: 194.978652
+  type: 'test'
+  ...
+# Subtest: API denies cross-origin, mismatched host, non-json and oversized body
+ok 16 - API denies cross-origin, mismatched host, non-json and oversized body
+  ---
+  duration_ms: 220.764562
+  type: 'test'
+  ...
+# Subtest: API recovery uses completion proof only; corrupt receipt not returned
+ok 17 - API recovery uses completion proof only; corrupt receipt not returned
+  ---
+  duration_ms: 708.422731
+  type: 'test'
+  ...
+# Subtest: remote queue to real loopback API to actual fixed worker and durable receipt; no second execution
+ok 18 - remote queue to real loopback API to actual fixed worker and durable receipt; no second execution
+  ---
+  duration_ms: 780.613058
+  type: 'test'
+  ...
+# Subtest: publish fails before remote write; restart and expired TTL republishes exact local receipt, never reruns
+ok 19 - publish fails before remote write; restart and expired TTL republishes exact local receipt, never reruns
+  ---
+  duration_ms: 844.242999
+  type: 'test'
+  ...
+# Subtest: lost publish response with remote result already present validates without duplicate publish
+ok 20 - lost publish response with remote result already present validates without duplicate publish
+  ---
+  duration_ms: 737.866992
+  type: 'test'
+  ...
+# Subtest: expired fresh work does not reserve or execute; unauthenticated author ignored
+ok 21 - expired fresh work does not reserve or execute; unauthenticated author ignored
+  ---
+  duration_ms: 234.751218
+  type: 'test'
+  ...
+# Subtest: remote result cannot manufacture a local completed job
+ok 22 - remote result cannot manufacture a local completed job
+  ---
+  duration_ms: 755.511782
+  type: 'test'
+  ...
+# Subtest: a remote envelope cannot take over an existing local job
+ok 23 - a remote envelope cannot take over an existing local job
+  ---
+  duration_ms: 160.124813
+  type: 'test'
+  ...
+# Subtest: edited comment, duplicate ID, mismatched permit, target or TTL rejected
+ok 24 - edited comment, duplicate ID, mismatched permit, target or TTL rejected
+  ---
+  duration_ms: 0.928603
+  type: 'test'
+  ...
+# Subtest: replacement envelope after durable binding denied even if request ID is identical
+ok 25 - replacement envelope after durable binding denied even if request ID is identical
+  ---
+  duration_ms: 607.97481
+  type: 'test'
+  ...
+# Subtest: interrupted job freezes bridge and no automatic reconcile or replay
+ok 26 - interrupted job freezes bridge and no automatic reconcile or replay
+  ---
+  duration_ms: 209.98182
+  type: 'test'
+  ...
+# Subtest: wrong GitHub account and closed queue do not dispatch
+ok 27 - wrong GitHub account and closed queue do not dispatch
+  ---
+  duration_ms: 182.286574
+  type: 'test'
+  ...
+# Subtest: GitHub HTTP adapter mock pins official account/private repo/new issue and rejects redirect/changed queue
+ok 28 - GitHub HTTP adapter mock pins official account/private repo/new issue and rejects redirect/changed queue
+  ---
+  duration_ms: 1.607838
+  type: 'test'
+  ...
+# (node:5623) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: pinned archived QA evidence bound to historical job, release, candidate and fixture HTML; incomplete gates never become delivered
+ok 29 - pinned archived QA evidence bound to historical job, release, candidate and fixture HTML; incomplete gates never become delivered
+  ---
+  duration_ms: 536.229861
+  type: 'test'
+  ...
+# Subtest: QA requires a completed historical evidence job; synthetic fixture and queued historic jobs are insufficient
+ok 30 - QA requires a completed historical evidence job; synthetic fixture and queued historic jobs are insufficient
+  ---
+  duration_ms: 665.543651
+  type: 'test'
+  ...
+# Subtest: QA cannot cross project or authorize live work
+ok 31 - QA cannot cross project or authorize live work
+  ---
+  duration_ms: 359.935663
+  type: 'test'
+  ...
+# Subtest: archive tampering and unexpected extra files rejected before staging
+ok 32 - archive tampering and unexpected extra files rejected before staging
+  ---
+  duration_ms: 35.624076
+  type: 'test'
+  ...
+# Subtest: archived QA receipt cannot be relabeled as acceptance
+ok 33 - archived QA receipt cannot be relabeled as acceptance
+  ---
+  duration_ms: 407.908978
+  type: 'test'
+  ...
+# Subtest: completed QA replay requires intact underlying historical evidence and renderer
+ok 34 - completed QA replay requires intact underlying historical evidence and renderer
+  ---
+  duration_ms: 427.291268
+  type: 'test'
+  ...
+# Subtest: after simulated DB commit interruption, valid post-completion marker restores exact QA receipt without rerunning
+ok 35 - after simulated DB commit interruption, valid post-completion marker restores exact QA receipt without rerunning
+  ---
+  duration_ms: 460.413725
+  type: 'test'
+  ...
+# Subtest: valid deterministic fixture completion can reconcile an INTERRUPTED DB row; original artifact unchanged
+ok 36 - valid deterministic fixture completion can reconcile an INTERRUPTED DB row; original artifact unchanged
+  ---
+  duration_ms: 603.283199
+  type: 'test'
+  ...
+# Subtest: no completion marker: freeze even with existing output; never replay or unlock
+ok 37 - no completion marker: freeze even with existing output; never replay or unlock
+  ---
+  duration_ms: 460.873504
+  type: 'test'
+  ...
+# Subtest: invalid completion marker or cross-project reconciliation never unlocks
+ok 38 - invalid completion marker or cross-project reconciliation never unlocks
+  ---
+  duration_ms: 559.060457
+  type: 'test'
+  ...
+# Subtest: valid completion marker cannot recover tampered output
+ok 39 - valid completion marker cannot recover tampered output
+  ---
+  duration_ms: 473.709448
+  type: 'test'
+  ...
+# Subtest: queued job cannot be reconciled
+ok 40 - queued job cannot be reconciled
+  ---
+  duration_ms: 194.678119
+  type: 'test'
+  ...
+# Subtest: QA release build reproduces fixed evidence manifest and refuses changed input
+ok 41 - QA release build reproduces fixed evidence manifest and refuses changed input
+  ---
+  duration_ms: 69.102808
+  type: 'test'
+  ...
+# (node:5797) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: real old and aligned controller/worker fixture chains; immutable jobs across default switch and restart
+ok 42 - real old and aligned controller/worker fixture chains; immutable jobs across default switch and restart
+  ---
+  duration_ms: 1093.269905
+  type: 'test'
+  ...
+# Subtest: unknown release and pin mismatch fail without register or execution
+ok 43 - unknown release and pin mismatch fail without register or execution
+  ---
+  duration_ms: 19.437268
+  type: 'test'
+  ...
+# Subtest: scope and action deny arbitrary work; duplicate id cannot cross projects
+ok 44 - scope and action deny arbitrary work; duplicate id cannot cross projects
+  ---
+  duration_ms: 76.247937
+  type: 'test'
+  ...
+# Subtest: tampered release after staging denied before dispatch
+ok 45 - tampered release after staging denied before dispatch
+  ---
+  duration_ms: 65.221874
+  type: 'test'
+  ...
+# Subtest: crash reservation blocks all dispatch and release switching after reopen
+ok 46 - crash reservation blocks all dispatch and release switching after reopen
+  ---
+  duration_ms: 94.742678
+  type: 'test'
+  ...
+# Subtest: receipt and artifact tampering block replay
+ok 47 - receipt and artifact tampering block replay
+  ---
+  duration_ms: 637.750451
+  type: 'test'
+  ...
+# Subtest: orphan workspace cannot be silently reused
+ok 48 - orphan workspace cannot be silently reused
+  ---
+  duration_ms: 86.767373
+  type: 'test'
+  ...
+# Subtest: job identity tampering detected
+ok 49 - job identity tampering detected
+  ---
+  duration_ms: 81.144976
+  type: 'test'
+  ...
+# Subtest: stage is idempotent and original manifests remain byte-identical
+ok 50 - stage is idempotent and original manifests remain byte-identical
+  ---
+  duration_ms: 137.169079
+  type: 'test'
+  ...
+# Subtest: symlink release and extra payload rejected
+ok 51 - symlink release and extra payload rejected
+  ---
+  duration_ms: 81.514659
+  type: 'test'
+  ...
+# Subtest: cross-release fixture report and artifact rejected even with individually valid hashes
+ok 52 - cross-release fixture report and artifact rejected even with individually valid hashes
+  ---
+  duration_ms: 987.189662
+  type: 'test'
+  ...
+# Subtest: interrupted reservation stays frozen; unknown fields cannot inject arguments or release
+ok 53 - interrupted reservation stays frozen; unknown fields cannot inject arguments or release
+  ---
+  duration_ms: 139.260676
+  type: 'test'
+  ...
+# Subtest: jobs directory substituted by symlink does not permit execution
+ok 54 - jobs directory substituted by symlink does not permit execution
+  ---
+  duration_ms: 110.063831
+  type: 'test'
+  ...
+# Subtest: release registry rejects modified stored receipt
+ok 55 - release registry rejects modified stored receipt
+  ---
+  duration_ms: 581.434581
+  type: 'test'
+  ...
+# Subtest: fresh release builder reproduces exact tested pin without changing input
+ok 56 - fresh release builder reproduces exact tested pin without changing input
+  ---
+  duration_ms: 30.933754
+  type: 'test'
+  ...
+# Subtest: fresh release builder refuses altered legacy payload before making destination
+ok 57 - fresh release builder refuses altered legacy payload before making destination
+  ---
+  duration_ms: 34.289132
+  type: 'test'
+  ...
+# (node:5918) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: same registry and job journal dispatch historic import, fixture team workflow and legacy website fixture; restart and default switch preserve bindings
+ok 58 - same registry and job journal dispatch historic import, fixture team workflow and legacy website fixture; restart and default switch preserve bindings
+  ---
+  duration_ms: 1330.556284
+  type: 'test'
+  ...
+# Subtest: historical report can be imported once; duplicate id idempotent but different id rejected
+ok 59 - historical report can be imported once; duplicate id idempotent but different id rejected
+  ---
+  duration_ms: 183.290932
+  type: 'test'
+  ...
+# Subtest: team workflow is fixed-scope and does not accept live actions, credentials, arbitrary prompts or renderer overrides
+ok 60 - team workflow is fixed-scope and does not accept live actions, credentials, arbitrary prompts or renderer overrides
+  ---
+  duration_ms: 188.800075
+  type: 'test'
+  ...
+# Subtest: team action requires aligned renderer registered before reservation
+ok 61 - team action requires aligned renderer registered before reservation
+  ---
+  duration_ms: 108.919355
+  type: 'test'
+  ...
+# Subtest: team source tampering rejected before subprocess; no candidate workspace
+ok 62 - team source tampering rejected before subprocess; no candidate workspace
+  ---
+  duration_ms: 143.586691
+  type: 'test'
+  ...
+# Subtest: historical report tampering blocks staging
+ok 63 - historical report tampering blocks staging
+  ---
+  duration_ms: 79.737617
+  type: 'test'
+  ...
+# Subtest: historical candidate content tampering blocks replay
+ok 64 - historical candidate content tampering blocks replay
+  ---
+  duration_ms: 356.850686
+  type: 'test'
+  ...
+# Subtest: synthetic report cannot substitute historical import even with same candidate source hash
+ok 65 - synthetic report cannot substitute historical import even with same candidate source hash
+  ---
+  duration_ms: 774.236064
+  type: 'test'
+  ...
+# Subtest: synthetic fixture trace report tamper rejects completed replay
+ok 66 - synthetic fixture trace report tamper rejects completed replay
+  ---
+  duration_ms: 464.078749
+  type: 'test'
+  ...
+# Subtest: candidate result cannot claim website delivered or real tests executed
+ok 67 - candidate result cannot claim website delivered or real tests executed
+  ---
+  duration_ms: 325.040417
+  type: 'test'
+  ...
+# Subtest: unreconciled team reservation freezes other fixture jobs and release changes after restart
+ok 68 - unreconciled team reservation freezes other fixture jobs and release changes after restart
+  ---
+  duration_ms: 138.864577
+  type: 'test'
+  ...
+# Subtest: corrupt aligned renderer refuses new team evidence; no legacy substitution
+ok 69 - corrupt aligned renderer refuses new team evidence; no legacy substitution
+  ---
+  duration_ms: 118.873857
+  type: 'test'
+  ...
+# Subtest: extra files and linked engine directories are rejected
+ok 70 - extra files and linked engine directories are rejected
+  ---
+  duration_ms: 63.36945
+  type: 'test'
+  ...
+# Subtest: team release builder reproduces same pin; exact source and report immutable
+ok 71 - team release builder reproduces same pin; exact source and report immutable
+  ---
+  duration_ms: 56.524314
+  type: 'test'
+  ...
+# Subtest: original database schema with no new index upgrades in place, queued job survives
+ok 72 - original database schema with no new index upgrades in place, queued job survives
+  ---
+  duration_ms: 734.908949
+  type: 'test'
+  ...
+# (node:6017) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: fixed release package builder reproducible, exact inventory and explicit pins
+ok 73 - fixed release package builder reproducible, exact inventory and explicit pins
+  ---
+  duration_ms: 43.118921
+  type: 'test'
+  ...
+# Subtest: single launcher runs actual old/new API and same durable job database across update and rollback
+ok 74 - single launcher runs actual old/new API and same durable job database across update and rollback
+  ---
+  duration_ms: 1403.012324
+  type: 'test'
+  ...
+# Subtest: same launcher imports team and QA evidence; incomplete acceptance remains explicit
+ok 75 - same launcher imports team and QA evidence; incomplete acceptance remains explicit
+  ---
+  duration_ms: 590.085699
+  type: 'test'
+  ...
+# Subtest: active service blocks second instance and stage, switch, rollback from separate process
+ok 76 - active service blocks second instance and stage, switch, rollback from separate process
+  ---
+  duration_ms: 313.967124
+  type: 'test'
+  ...
+# Subtest: queued job prevents release switch until completed; retains original pinned data release
+ok 77 - queued job prevents release switch until completed; retains original pinned data release
+  ---
+  duration_ms: 732.607191
+  type: 'test'
+  ...
+# Subtest: interrupted job prevents update and rollback even after restart
+ok 78 - interrupted job prevents update and rollback even after restart
+  ---
+  duration_ms: 264.292466
+  type: 'test'
+  ...
+# Subtest: tampered payload, extra files, hardlink and symlink are rejected
+ok 79 - tampered payload, extra files, hardlink and symlink are rejected
+  ---
+  duration_ms: 25.520211
+  type: 'test'
+  ...
+# Subtest: corrupt selected release refuses service; verified previous can be explicitly rolled back
+ok 80 - corrupt selected release refuses service; verified previous can be explicitly rolled back
+  ---
+  duration_ms: 87.389243
+  type: 'test'
+  ...
+# Subtest: failed service configuration releases lock only after clean shutdown; no tokens in launcher history
+ok 81 - failed service configuration releases lock only after clean shutdown; no tokens in launcher history
+  ---
+  duration_ms: 71.841554
+  type: 'test'
+  ...
+# Subtest: single entrypoint bridge uses mock transport and same API receipt; no duplicate job after update
+ok 82 - single entrypoint bridge uses mock transport and same API receipt; no duplicate job after update
+  ---
+  duration_ms: 604.360558
+  type: 'test'
+  ...
+# Subtest: actual CLI launcher process starts loopback health and releases lock on graceful stop
+ok 83 - actual CLI launcher process starts loopback health and releases lock on graceful stop
+  ---
+  duration_ms: 187.385169
+  type: 'test'
+  ...
+# Subtest: actual killed CLI leaves lock and refuses restart or update; no automatic stale removal
+ok 84 - actual killed CLI leaves lock and refuses restart or update; no automatic stale removal
+  ---
+  duration_ms: 186.693851
+  type: 'test'
+  ...
+1..84
+# tests 84
+# suites 0
+# pass 84
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12089.851291

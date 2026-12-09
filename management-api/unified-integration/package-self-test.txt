@@ -1,0 +1,15 @@
+(node:5559) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS acceptance-old
+PASS acceptance-new
+PASS acceptance-history
+PASS acceptance-qa
+PASS acceptance-team-fixture
+Local acceptance report: /tmp/ash-packaged-acceptance-gctCVH/reports/unified-acceptance-report-1796829351825-163ef606.json
+PASS acceptance-old (saved receipt)
+PASS acceptance-new (saved receipt)
+PASS acceptance-history (saved receipt)
+PASS acceptance-qa (saved receipt)
+PASS acceptance-team-fixture (saved receipt)
+Local acceptance report: /tmp/ash-packaged-acceptance-gctCVH/reports/unified-acceptance-report-1796829351952-1a52cf1e.json
+PACKAGE SELF-TEST PASS; 5 saved receipts reused; zero inference.
