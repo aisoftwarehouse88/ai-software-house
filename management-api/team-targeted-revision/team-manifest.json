@@ -1,0 +1,301 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "name": "AGENT-OPERATING-MODEL.md",
+      "sha256": "19dbde845e86fd0aae430a0e4651ca455cf298b7c9f06f263ae0e2625e020eb1"
+    },
+    {
+      "name": "PROTOCOL-RECOVERY.md",
+      "sha256": "3a3c15764f6b8bc8fe36ef8aed3996bdf8ded1df589ee09926bec267bee4873b"
+    },
+    {
+      "name": "TARGETED-REVISION.md",
+      "sha256": "66be2e69a9b0b68923013eec58d3ca3974040cc9d13ce18ceb4acc786ec53edb"
+    },
+    {
+      "name": "TEAM-ENGINEERING.md",
+      "sha256": "4a0fa26af09eaba927f61c3e480da90923e7d9d9574b92c66f2ba6d4d723acd0"
+    },
+    {
+      "name": "engine/README.txt",
+      "sha256": "2f992178563ab93cc3664c25ec6021fd8eb365c7f08c920360e4e937adc594bb"
+    },
+    {
+      "name": "engine/adaptive-launch.mjs",
+      "sha256": "719c40daab9e265aca28dcc46eeb11e931378da4ddfea512ea3e6abfa894c400"
+    },
+    {
+      "name": "engine/adaptive-manifest.json",
+      "sha256": "e09c471c44aca8144e82d32f4ec82b47a0f11617146c35d9fcee1986c9789281"
+    },
+    {
+      "name": "engine/adaptive-release.mjs",
+      "sha256": "b05de88da433b4b30246e8e7d449029a1fdfb617bd1bbc99cc124d7eb32d3dff"
+    },
+    {
+      "name": "engine/adaptive-role-adapter-v2.mjs",
+      "sha256": "86efd5be28b4d98f60dbcd37c1e5fd2c35593ea4417ac08a73f8f3aaec4d87be"
+    },
+    {
+      "name": "engine/adaptive-workflow-v2.mjs",
+      "sha256": "48589eb7f59b49936057cb11e5a92b2065e5a9c466d18fddd8c2c2f22e57a59c"
+    },
+    {
+      "name": "engine/adaptive_review.schema.json",
+      "sha256": "811f36a01bcbfaa80fe097c85eee024aa0116a470a6247b55e4a5bf4cbfb0d7d"
+    },
+    {
+      "name": "engine/api.mjs",
+      "sha256": "fa462d907cc5667c15a3ee7f38e1f0b2800dd0b19f6a5f0bf400c3adcfba2f33"
+    },
+    {
+      "name": "engine/bug-control.mjs",
+      "sha256": "20a2a88eef3a2af3b5d12e4cdaae43f403962281f2428da915843501547a2e45"
+    },
+    {
+      "name": "engine/codex-adapter-v2.mjs",
+      "sha256": "7bd714d26044ec0ee5f799f81b6fa28d72c6aec011f39de8d49f39d7d9c509f5"
+    },
+    {
+      "name": "engine/codex-adapter-v3.mjs",
+      "sha256": "ad00eaa19267e151e807ab9e620f720ddd5a16592927f87c3e17e45c86c271d5"
+    },
+    {
+      "name": "engine/codex-adapter.mjs",
+      "sha256": "b05904c6035cb7af4d71b580d462e16b81e85bdf3fa3f4541db8f8f38611051c"
+    },
+    {
+      "name": "engine/codex-contract.mjs",
+      "sha256": "377196ca298cf7ff8926f4e680b0fa2204f4e5ca73567dbcd00847c32c11e368"
+    },
+    {
+      "name": "engine/cto.schema.json",
+      "sha256": "84ec38bcd26d14505de03a37465d95f2ffe1678882dff621fbff88e6983741cc"
+    },
+    {
+      "name": "engine/fixture-release-check.mjs",
+      "sha256": "abc5e7af54daeb65f73f28f3ad0f84fd66e9fd4f77990f134dc2ace44e5e5865"
+    },
+    {
+      "name": "engine/index.html",
+      "sha256": "024c80b8dc09785df495c6b668adbc6903c0a96de2a379a052e4d8598705f2a3"
+    },
+    {
+      "name": "engine/intake.mjs",
+      "sha256": "a37b037ee6438bf1803b45a4ac4d232768609c4e87096b8b2079020cc08f91d1"
+    },
+    {
+      "name": "engine/integrated-execution-v2.mjs",
+      "sha256": "068835953c595126ed7b726f6521613ca47d600e80e4e6c8aeeb9c1ee1db6683"
+    },
+    {
+      "name": "engine/integrated-execution.mjs",
+      "sha256": "12c29006bc6b173ab28943d93a6e61cf21a33dc4c72e5074a010f0dba47ecc7e"
+    },
+    {
+      "name": "engine/live-continuation.mjs",
+      "sha256": "81d79c809617a3f711b0e6a74812558663cdb1d20f8e461e630a3ea1882d2168"
+    },
+    {
+      "name": "engine/live-launch.mjs",
+      "sha256": "12126ca7e3110424e3f877943425e147b22526b4c3a1a54ec6ea47d899fda2f7"
+    },
+    {
+      "name": "engine/mentor.schema.json",
+      "sha256": "778309ea8771befb43a4882176fea1770e8aefd919c3b06814e54dd25fa46c54"
+    },
+    {
+      "name": "engine/native-transport-v2.mjs",
+      "sha256": "36afccef040d1363132a992b31bfe7f1e4ebf821e6803510d58e2c4d3130a936"
+    },
+    {
+      "name": "engine/native-transport.mjs",
+      "sha256": "707cc7310153f10dfd20c342d183844f724a5c9ad08cb98b7439780df063accd"
+    },
+    {
+      "name": "engine/pro_design.schema.json",
+      "sha256": "b0381ab9ba61793a073debeeccfdc00cdb79a1405256dffeec527eb8e2329cbf"
+    },
+    {
+      "name": "engine/pro_develop.schema.json",
+      "sha256": "9f0df0f6dc7fdb6e3179caa31aea076e96314b77b5ba0715293cb24a09074194"
+    },
+    {
+      "name": "engine/pro_review.schema.json",
+      "sha256": "43223daa7d3ba758e9863df5c0941483e63b26bf54e9407d9d973acda7d338f2"
+    },
+    {
+      "name": "engine/professional-fixture.mjs",
+      "sha256": "c763194251308286e2f29b2fae929dd23a6b02c86d31d1493ed7318603f0ab89"
+    },
+    {
+      "name": "engine/professional-validation-v2.mjs",
+      "sha256": "62de1184469b6eb7f11e7b955815093a7ee3061f645a52d118ec8f5b533af9b0"
+    },
+    {
+      "name": "engine/professional.mjs",
+      "sha256": "7c19c9f5eb043a570ba6ed91b36112657741b98de6447f91da84f8214e72ee9f"
+    },
+    {
+      "name": "engine/project-status.mjs",
+      "sha256": "6c3830478573275fc683d667d55349520ca1beda73ecd48abcb25ed31758c6b9"
+    },
+    {
+      "name": "engine/qa-rubric.mjs",
+      "sha256": "d32762e0fafc659627a6277f42c5d4ffad2f89182b54b30423b92a19f0881bea"
+    },
+    {
+      "name": "engine/recover-professional.mjs",
+      "sha256": "7f41b39660d61eff05b81151ced75b3750b24c06c60abb60f94d8b5b594f56e6"
+    },
+    {
+      "name": "engine/remote-v2.mjs",
+      "sha256": "81b6ed304feb7170b58f260248eb3700c022582b986890e38a2064eaa97ca9ca"
+    },
+    {
+      "name": "engine/remote-v3.mjs",
+      "sha256": "e9d0c7abc5c7afaed2623c9519d528658d0f2193d599fa1fe8c95dd48fc5ad6f"
+    },
+    {
+      "name": "engine/remote.mjs",
+      "sha256": "42e72e1c5d36c6416866cc89fc1562c57744695dde780d23e46acb5de0742c80"
+    },
+    {
+      "name": "engine/runner-client.mjs",
+      "sha256": "9a8e8fcc624ed87392d66d16b28d1ac22ddcac1d0a487075b41b84c3da674a34"
+    },
+    {
+      "name": "engine/runner-process.mjs",
+      "sha256": "170a0dc51485058d9365ea664cf33fb571296a63bffbf0499b3cb609cd6934ff"
+    },
+    {
+      "name": "engine/server.mjs",
+      "sha256": "7eae25537c0b5227101b939e909fcbc876ae3da70d2a713b0e457f15efd2be37"
+    },
+    {
+      "name": "engine/site-spec.mjs",
+      "sha256": "f32b28b7ff632e22fe1554daa0a5661e4a8f43cc30118d6ba995c36dbf7dba81"
+    },
+    {
+      "name": "engine/staged-release.mjs",
+      "sha256": "28a6eb25772d1d3c60e01199f15897658114aecf3023940b8fb42f10174b420c"
+    },
+    {
+      "name": "engine/structured-schema.mjs",
+      "sha256": "e4e39fe38b6d9f4a112d7f4c33110e2e5b92e8ae713f4e2a5d485fafbae5ce1d"
+    },
+    {
+      "name": "engine/style.css",
+      "sha256": "551071b7e237bcfc2452510b1c8c8940b86e6a9fe3443703a8f2731d1bc6866e"
+    },
+    {
+      "name": "engine/ui.js",
+      "sha256": "fd3d89174638c656136a7a9dc2c7df492ad975d8449b656698bb63008d19cad1"
+    },
+    {
+      "name": "engine/unified-launch.mjs",
+      "sha256": "467296e974b3eaca1e2d4d8115e12d1fd02557b21e0cad9d4286d41796bc0966"
+    },
+    {
+      "name": "engine/worker.mjs",
+      "sha256": "1406f3aa2d637c6dc6b6a9df8ffc9fa6069361865f75b970aa358d8dc6c07d7c"
+    },
+    {
+      "name": "engine/zip.mjs",
+      "sha256": "463dae6d49a76dd825ac3581703563bb9b75379bcc7794c9ae69a5b0b47ba2f1"
+    },
+    {
+      "name": "evidence/Recovered-Tidy-Studio-UNVERIFIED.html",
+      "sha256": "b246e7c1c83221c03cc32eaf2247735e2aa20be4dee160f2df985c8dd157c5de"
+    },
+    {
+      "name": "evidence/TEAM-TASK.md",
+      "sha256": "de7c03920705fc6cac7ae14d633da279542120b785581856afbe45207ef61715"
+    },
+    {
+      "name": "evidence/design.json",
+      "sha256": "efbff0b77f54759d3cc2c7c3b1e36b3196067cb2b47ea17d99494db1bc1ad7f0"
+    },
+    {
+      "name": "evidence/evidence.json",
+      "sha256": "e3c36fd2ecf50340fa656ad516a55922f4ab0fe1de7862ecaacb61f649462ad7"
+    },
+    {
+      "name": "evidence/last-review.json",
+      "sha256": "8800db75c5c5e38cb1d2721b094c81cda8ac78f4fd658e6be9727e98e4d2d8b0"
+    },
+    {
+      "name": "evidence/manifest.json",
+      "sha256": "49610f638ae029dbca530f97bdce86ca57715d1ff1d458cc26d0e28436cd8220"
+    },
+    {
+      "name": "evidence/page.json",
+      "sha256": "7c8598193ce400c41b2f4ac4cf5f95d1b96bbe73da3f4ed426d63745fb733996"
+    },
+    {
+      "name": "evidence/verification.json",
+      "sha256": "7de5f6fc1a56155a073ba7b9c3a5ff34e5821c0ff5b2d225a2056eddfc9a4783"
+    },
+    {
+      "name": "protocol-recovery-test-report.txt",
+      "sha256": "91a3dbc918e6befdd687c0072e22ec966a0341ffb36fc9b673e840e9cdef62e9"
+    },
+    {
+      "name": "protocol-recovery.test.mjs",
+      "sha256": "ae5896a157aca5ae60d13f88ec5b2affe1236d1066e02b14329c102a94e4f0f2"
+    },
+    {
+      "name": "recovery-origin.json",
+      "sha256": "fbb37ac5392943dfa37d6c7cdccbf9a8cea9b385219977c31ab7c1c7dc4161ba"
+    },
+    {
+      "name": "revision-adapter.mjs",
+      "sha256": "816c657a3835254548784783a8bd946f077f3601cb78698c2573a62a65919d2f"
+    },
+    {
+      "name": "revision-hub.mjs",
+      "sha256": "c9030c644fd0f9e73727cd0a5dc071b6346ee51f0ad7b9f9bd77b064caf5a044"
+    },
+    {
+      "name": "revision-launch.mjs",
+      "sha256": "0de86ffb632b5a7d858bb3397b4edfaaa2f44226801d2ad76c86ed203573d9da"
+    },
+    {
+      "name": "revision-origin.json",
+      "sha256": "e05de9a46ef4fce2d63295e63476fc663931a20b29b2b18b956d12239eb569db"
+    },
+    {
+      "name": "revision.test.mjs",
+      "sha256": "c81ae6d20218816510b6045c61e835456fe86b054a8620ad6318f4e60326cb06"
+    },
+    {
+      "name": "targeted-revision-test-report.txt",
+      "sha256": "a8474258783a30e5204bf21bc90284e9835e5584a12e52ec32842d877a825a76"
+    },
+    {
+      "name": "team-evidence.mjs",
+      "sha256": "20cdbe6f99783a228ff691482ce23e835ecbb9d3b202c2be0a47a4bd29d3050f"
+    },
+    {
+      "name": "team-hub.mjs",
+      "sha256": "83c6597eb7879c5b77138ebcebbbbc7cbb2ec270f42af504bac6095b9720920c"
+    },
+    {
+      "name": "team-hub.test.mjs",
+      "sha256": "047ea79de9cd6ec1a75641bcc44b08b44ceafdbe288abcd26c84688ebac0f312"
+    },
+    {
+      "name": "team-launch.mjs",
+      "sha256": "643cc867821e96ae6204e0899e654a24cb75f325e82d0756816e08de4829c328"
+    },
+    {
+      "name": "team-native-adapter.mjs",
+      "sha256": "10c05096a25d69f717d38458ef9f4c8d13635a8f292a362cec8cc9db114c46d3"
+    },
+    {
+      "name": "team-native.test.mjs",
+      "sha256": "8e93b039a68b033a7c7255a10e11221524c09ae74065e25bd4dc6caa5efd7bd7"
+    }
+  ]
+}

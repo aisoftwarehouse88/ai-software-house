@@ -1,0 +1,307 @@
+TAP version 13
+# (node:879) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: actual founder report exact hash, full event/context reconstruction, only Architect queued; restart preserves ID and totals
+ok 1 - actual founder report exact hash, full event/context reconstruction, only Architect queued; restart preserves ID and totals
+  ---
+  duration_ms: 20.081241
+  type: 'test'
+  ...
+# Subtest: tampered original report denied, unmodified old bytes
+ok 2 - tampered original report denied, unmodified old bytes
+  ---
+  duration_ms: 7.270985
+  type: 'test'
+  ...
+# Subtest: imported CTO output actually available to new Architect; original failed role retried once only
+ok 3 - imported CTO output actually available to new Architect; original failed role retried once only
+  ---
+  duration_ms: 17.165669
+  type: 'test'
+  ...
+# Subtest: valid Architect recovery continues to Developer, no replay; known invalid next stage correction persists across restart
+ok 4 - valid Architect recovery continues to Developer, no replay; known invalid next stage correction persists across restart
+  ---
+  duration_ms: 41.69899
+  type: 'test'
+  ...
+# Subtest: later protocol correction bounded to one; repeat invalid blocks
+ok 5 - later protocol correction bounded to one; repeat invalid blocks
+  ---
+  duration_ms: 53.476335
+  type: 'test'
+  ...
+# Subtest: unknown outcome freezes across restart, no replay or fabricated usage
+ok 6 - unknown outcome freezes across restart, no replay or fabricated usage
+  ---
+  duration_ms: 24.336384
+  type: 'test'
+  ...
+# Subtest: identity mismatch and missing diagnostic retention fail closed, never correction
+ok 7 - identity mismatch and missing diagnostic retention fail closed, never correction
+  ---
+  duration_ms: 38.935927
+  type: 'test'
+  ...
+# Subtest: typed diagnosis and local-only redacted evidence; raw text absent from returned receipt
+ok 8 - typed diagnosis and local-only redacted evidence; raw text absent from returned receipt
+  ---
+  duration_ms: 3.665102
+  type: 'test'
+  ...
+# Subtest: diagnostic storage error preserves usage but disallows correction
+ok 9 - diagnostic storage error preserves usage but disallows correction
+  ---
+  duration_ms: 23.317435
+  type: 'test'
+  ...
+# Subtest: schema pins task/context and allowed evidence/file refs; semantic safety unchanged
+ok 10 - schema pins task/context and allowed evidence/file refs; semantic safety unchanged
+  ---
+  duration_ms: 0.935565
+  type: 'test'
+  ...
+# Subtest: actual recovery report through native transport fixture: all subsequent stages, no CTO triage, only synthetic candidate staged
+ok 11 - actual recovery report through native transport fixture: all subsequent stages, no CTO triage, only synthetic candidate staged
+  ---
+  duration_ms: 118.04727
+  type: 'test'
+  ...
+# (node:880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# CONTEXT BYTES fixture: V2 equivalent broad 91669; V3 revise 28710; review 42538; QA 37181
+# Subtest: exact founder checkpoint: 41 historical events, 11 receipts, candidate and two findings; starts Developer not CTO
+ok 12 - exact founder checkpoint: 41 historical events, 11 receipts, candidate and two findings; starts Developer not CTO
+  ---
+  duration_ms: 19.275356
+  type: 'test'
+  ...
+# Subtest: tampered origin and unsafe baseline rejected
+ok 13 - tampered origin and unsafe baseline rejected
+  ---
+  duration_ms: 0.726651
+  type: 'test'
+  ...
+# Subtest: exact unique text replacements, no whole-file replay, duplicate/missing anchor and no-op rejected
+ok 14 - exact unique text replacements, no whole-file replay, duplicate/missing anchor and no-op rejected
+  ---
+  duration_ms: 0.391598
+  type: 'test'
+  ...
+# Subtest: happy path uses Developer -> independent Reviewer -> QA only, candidate staged as text and exact hash, not executed
+ok 15 - happy path uses Developer -> independent Reviewer -> QA only, candidate staged as text and exact hash, not executed
+  ---
+  duration_ms: 50.872982
+  type: 'test'
+  ...
+# Subtest: review REVISE routes directly to Developer, no architecture or CTO replay
+ok 16 - review REVISE routes directly to Developer, no architecture or CTO replay
+  ---
+  duration_ms: 74.806345
+  type: 'test'
+  ...
+# Subtest: same defect after three repairs escalates without fourth repair; original candidate never overwritten
+ok 17 - same defect after three repairs escalates without fourth repair; original candidate never overwritten
+  ---
+  duration_ms: 68.409043
+  type: 'test'
+  ...
+# Subtest: explicit architecture/scope escalation pauses without extra roles
+ok 18 - explicit architecture/scope escalation pauses without extra roles
+  ---
+  duration_ms: 14.552827
+  type: 'test'
+  ...
+# Subtest: safe pause restart retains revised candidate and queues reviewer only
+ok 19 - safe pause restart retains revised candidate and queues reviewer only
+  ---
+  duration_ms: 64.389227
+  type: 'test'
+  ...
+# Subtest: unknown result freezes across restart; no retry
+ok 20 - unknown result freezes across restart; no retry
+  ---
+  duration_ms: 26.992102
+  type: 'test'
+  ...
+# Subtest: post gate uncertainty retains known usage and freezes; no rerun
+ok 21 - post gate uncertainty retains known usage and freezes; no rerun
+  ---
+  duration_ms: 25.040746
+  type: 'test'
+  ...
+# Subtest: candidate identity mismatch cannot stage or trigger correction
+ok 22 - candidate identity mismatch cannot stage or trigger correction
+  ---
+  duration_ms: 18.432606
+  type: 'test'
+  ...
+# Subtest: one retained protocol correction only, no correction after repeated invalid reply
+ok 23 - one retained protocol correction only, no correction after repeated invalid reply
+  ---
+  duration_ms: 26.321695
+  type: 'test'
+  ...
+# Subtest: QA cannot mark readiness without all six required checks, candidate cannot stage early
+ok 24 - QA cannot mark readiness without all six required checks, candidate cannot stage early
+  ---
+  duration_ms: 38.818354
+  type: 'test'
+  ...
+# Subtest: QA local revision invalidates review and re-review is mandatory
+ok 25 - QA local revision invalidates review and re-review is mandatory
+  ---
+  duration_ms: 49.621062
+  type: 'test'
+  ...
+# Subtest: candidate hash cycle is detected instead of repeated work
+ok 26 - candidate hash cycle is detected instead of repeated work
+  ---
+  duration_ms: 48.544335
+  type: 'test'
+  ...
+# Subtest: context reduced and source selected by role; exact source retained for reviewer, QA rubric only for QA
+ok 27 - context reduced and source selected by role; exact source retained for reviewer, QA rubric only for QA
+  ---
+  duration_ms: 50.408118
+  type: 'test'
+  ...
+# Subtest: native trace parser accepts actual shape fixture and identifies exact invalid structured summary
+ok 28 - native trace parser accepts actual shape fixture and identifies exact invalid structured summary
+  ---
+  duration_ms: 10.767204
+  type: 'test'
+  ...
+# Subtest: disabled transport never starts child
+ok 29 - disabled transport never starts child
+  ---
+  duration_ms: 7.40743
+  type: 'test'
+  ...
+# Subtest: unauthorized phase rejected before state write
+ok 30 - unauthorized phase rejected before state write
+  ---
+  duration_ms: 1.167032
+  type: 'test'
+  ...
+# Subtest: state snapshot candidate tamper and chain tamper rejected
+ok 31 - state snapshot candidate tamper and chain tamper rejected
+  ---
+  duration_ms: 15.08061
+  type: 'test'
+  ...
+# Subtest: native adapter mocked CLI full targeted sequence uses schema and exact candidate identity; zero actual inference
+ok 32 - native adapter mocked CLI full targeted sequence uses schema and exact candidate identity; zero actual inference
+  ---
+  duration_ms: 40.215121
+  type: 'test'
+  ...
+# Subtest: reserved prototype finding IDs refused
+ok 33 - reserved prototype finding IDs refused
+  ---
+  duration_ms: 5.86854
+  type: 'test'
+  ...
+# (node:881) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: unsupported existing capability routed to architect BEFORE developer; alternative plan verified by developer, CTO, reviewer and QA
+ok 34 - unsupported existing capability routed to architect BEFORE developer; alternative plan verified by developer, CTO, reviewer and QA
+  ---
+  duration_ms: 80.031595
+  type: 'test'
+  ...
+# Subtest: developer can challenge plan immediately, independent architect gets blocker evidence
+ok 35 - developer can challenge plan immediately, independent architect gets blocker evidence
+  ---
+  duration_ms: 90.612274
+  type: 'test'
+  ...
+# Subtest: same unsupported capability with new prose is blocked without repeated developer calls
+ok 36 - same unsupported capability with new prose is blocked without repeated developer calls
+  ---
+  duration_ms: 25.269374
+  type: 'test'
+  ...
+# Subtest: repeated developer blocker with same plan stops cycle
+ok 37 - repeated developer blocker with same plan stops cycle
+  ---
+  duration_ms: 52.566013
+  type: 'test'
+  ...
+# Subtest: gate pause/restart preserves completed role, no replay; deterministic progress callbacks
+ok 38 - gate pause/restart preserves completed role, no replay; deterministic progress callbacks
+  ---
+  duration_ms: 61.838308
+  type: 'test'
+  ...
+# Subtest: unknown receipt freezes after restart, no auto replay
+ok 39 - unknown receipt freezes after restart, no auto replay
+  ---
+  duration_ms: 16.220785
+  type: 'test'
+  ...
+# Subtest: invalid reply is distinct from product bug, retains known tokens, no automatic replay
+ok 40 - invalid reply is distinct from product bug, retains known tokens, no automatic replay
+  ---
+  duration_ms: 27.641466
+  type: 'test'
+  ...
+# Subtest: model cannot reference invented evidence or propose unapproved files or old base
+ok 41 - model cannot reference invented evidence or propose unapproved files or old base
+  ---
+  duration_ms: 44.571822
+  type: 'test'
+  ...
+# Subtest: changed baseline prevents staging; reviewer veto prevents test-plan dispatch
+ok 42 - changed baseline prevents staging; reviewer veto prevents test-plan dispatch
+  ---
+  duration_ms: 58.218769
+  type: 'test'
+  ...
+# Subtest: same session ID cannot impersonate a different role
+ok 43 - same session ID cannot impersonate a different role
+  ---
+  duration_ms: 26.508465
+  type: 'test'
+  ...
+# Subtest: post-gate uncertainty retains measured receipt but refuses next role
+ok 44 - post-gate uncertainty retains measured receipt but refuses next role
+  ---
+  duration_ms: 16.299369
+  type: 'test'
+  ...
+# (node:912) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: exact recovered page and prior source review match, actual supported tag catalogue excludes form and label
+ok 45 - exact recovered page and prior source review match, actual supported tag catalogue excludes form and label
+  ---
+  duration_ms: 3.25118
+  type: 'test'
+  ...
+# Subtest: actual recovered evidence through native schema transport, capability check and independent candidate review; fixture only
+ok 46 - actual recovered evidence through native schema transport, capability check and independent candidate review; fixture only
+  ---
+  duration_ms: 153.353487
+  type: 'test'
+  ...
+# Subtest: trace validation retains measured invalid output and refuses tool events
+ok 47 - trace validation retains measured invalid output and refuses tool events
+  ---
+  duration_ms: 3.587726
+  type: 'test'
+  ...
+# Subtest: disabled adapter and alternate credential deny subprocess
+ok 48 - disabled adapter and alternate credential deny subprocess
+  ---
+  duration_ms: 0.531508
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 787.965162
