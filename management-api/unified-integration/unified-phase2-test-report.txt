@@ -1,0 +1,200 @@
+TAP version 13
+# (node:6446) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: real old and aligned controller/worker fixture chains; immutable jobs across default switch and restart
+ok 1 - real old and aligned controller/worker fixture chains; immutable jobs across default switch and restart
+  ---
+  duration_ms: 550.482477
+  type: 'test'
+  ...
+# Subtest: unknown release and pin mismatch fail without register or execution
+ok 2 - unknown release and pin mismatch fail without register or execution
+  ---
+  duration_ms: 8.07671
+  type: 'test'
+  ...
+# Subtest: scope and action deny arbitrary work; duplicate id cannot cross projects
+ok 3 - scope and action deny arbitrary work; duplicate id cannot cross projects
+  ---
+  duration_ms: 26.353637
+  type: 'test'
+  ...
+# Subtest: tampered release after staging denied before dispatch
+ok 4 - tampered release after staging denied before dispatch
+  ---
+  duration_ms: 33.512389
+  type: 'test'
+  ...
+# Subtest: crash reservation blocks all dispatch and release switching after reopen
+ok 5 - crash reservation blocks all dispatch and release switching after reopen
+  ---
+  duration_ms: 31.899278
+  type: 'test'
+  ...
+# Subtest: receipt and artifact tampering block replay
+ok 6 - receipt and artifact tampering block replay
+  ---
+  duration_ms: 260.93957
+  type: 'test'
+  ...
+# Subtest: orphan workspace cannot be silently reused
+ok 7 - orphan workspace cannot be silently reused
+  ---
+  duration_ms: 35.717699
+  type: 'test'
+  ...
+# Subtest: job identity tampering detected
+ok 8 - job identity tampering detected
+  ---
+  duration_ms: 26.318784
+  type: 'test'
+  ...
+# Subtest: stage is idempotent and original manifests remain byte-identical
+ok 9 - stage is idempotent and original manifests remain byte-identical
+  ---
+  duration_ms: 24.511603
+  type: 'test'
+  ...
+# Subtest: symlink release and extra payload rejected
+ok 10 - symlink release and extra payload rejected
+  ---
+  duration_ms: 14.428202
+  type: 'test'
+  ...
+# Subtest: cross-release fixture report and artifact rejected even with individually valid hashes
+ok 11 - cross-release fixture report and artifact rejected even with individually valid hashes
+  ---
+  duration_ms: 508.601117
+  type: 'test'
+  ...
+# Subtest: interrupted reservation stays frozen; unknown fields cannot inject arguments or release
+ok 12 - interrupted reservation stays frozen; unknown fields cannot inject arguments or release
+  ---
+  duration_ms: 30.674284
+  type: 'test'
+  ...
+# Subtest: jobs directory substituted by symlink does not permit execution
+ok 13 - jobs directory substituted by symlink does not permit execution
+  ---
+  duration_ms: 21.458907
+  type: 'test'
+  ...
+# Subtest: release registry rejects modified stored receipt
+ok 14 - release registry rejects modified stored receipt
+  ---
+  duration_ms: 285.10272
+  type: 'test'
+  ...
+# Subtest: fresh release builder reproduces exact tested pin without changing input
+ok 15 - fresh release builder reproduces exact tested pin without changing input
+  ---
+  duration_ms: 13.681508
+  type: 'test'
+  ...
+# Subtest: fresh release builder refuses altered legacy payload before making destination
+ok 16 - fresh release builder refuses altered legacy payload before making destination
+  ---
+  duration_ms: 4.892451
+  type: 'test'
+  ...
+# (node:6447) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: same registry and job journal dispatch historic import, fixture team workflow and legacy website fixture; restart and default switch preserve bindings
+ok 17 - same registry and job journal dispatch historic import, fixture team workflow and legacy website fixture; restart and default switch preserve bindings
+  ---
+  duration_ms: 690.648718
+  type: 'test'
+  ...
+# Subtest: historical report can be imported once; duplicate id idempotent but different id rejected
+ok 18 - historical report can be imported once; duplicate id idempotent but different id rejected
+  ---
+  duration_ms: 56.910611
+  type: 'test'
+  ...
+# Subtest: team workflow is fixed-scope and does not accept live actions, credentials, arbitrary prompts or renderer overrides
+ok 19 - team workflow is fixed-scope and does not accept live actions, credentials, arbitrary prompts or renderer overrides
+  ---
+  duration_ms: 69.428666
+  type: 'test'
+  ...
+# Subtest: team action requires aligned renderer registered before reservation
+ok 20 - team action requires aligned renderer registered before reservation
+  ---
+  duration_ms: 34.976054
+  type: 'test'
+  ...
+# Subtest: team source tampering rejected before subprocess; no candidate workspace
+ok 21 - team source tampering rejected before subprocess; no candidate workspace
+  ---
+  duration_ms: 46.272968
+  type: 'test'
+  ...
+# Subtest: historical report tampering blocks staging
+ok 22 - historical report tampering blocks staging
+  ---
+  duration_ms: 23.562329
+  type: 'test'
+  ...
+# Subtest: historical candidate content tampering blocks replay
+ok 23 - historical candidate content tampering blocks replay
+  ---
+  duration_ms: 154.391632
+  type: 'test'
+  ...
+# Subtest: synthetic report cannot substitute historical import even with same candidate source hash
+ok 24 - synthetic report cannot substitute historical import even with same candidate source hash
+  ---
+  duration_ms: 389.314561
+  type: 'test'
+  ...
+# Subtest: synthetic fixture trace report tamper rejects completed replay
+ok 25 - synthetic fixture trace report tamper rejects completed replay
+  ---
+  duration_ms: 274.847748
+  type: 'test'
+  ...
+# Subtest: candidate result cannot claim website delivered or real tests executed
+ok 26 - candidate result cannot claim website delivered or real tests executed
+  ---
+  duration_ms: 167.303443
+  type: 'test'
+  ...
+# Subtest: unreconciled team reservation freezes other fixture jobs and release changes after restart
+ok 27 - unreconciled team reservation freezes other fixture jobs and release changes after restart
+  ---
+  duration_ms: 45.18129
+  type: 'test'
+  ...
+# Subtest: corrupt aligned renderer refuses new team evidence; no legacy substitution
+ok 28 - corrupt aligned renderer refuses new team evidence; no legacy substitution
+  ---
+  duration_ms: 37.058719
+  type: 'test'
+  ...
+# Subtest: extra files and linked engine directories are rejected
+ok 29 - extra files and linked engine directories are rejected
+  ---
+  duration_ms: 17.825095
+  type: 'test'
+  ...
+# Subtest: team release builder reproduces same pin; exact source and report immutable
+ok 30 - team release builder reproduces same pin; exact source and report immutable
+  ---
+  duration_ms: 18.130823
+  type: 'test'
+  ...
+# Subtest: original database schema with no new index upgrades in place, queued job survives
+ok 31 - original database schema with no new index upgrades in place, queued job survives
+  ---
+  duration_ms: 355.776443
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2449.755788
