@@ -1,0 +1,108 @@
+TAP version 13
+# (node:5563) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: real old and aligned controller/worker fixture chains; immutable jobs across default switch and restart
+ok 1 - real old and aligned controller/worker fixture chains; immutable jobs across default switch and restart
+  ---
+  duration_ms: 555.011644
+  type: 'test'
+  ...
+# Subtest: unknown release and pin mismatch fail without register or execution
+ok 2 - unknown release and pin mismatch fail without register or execution
+  ---
+  duration_ms: 7.564324
+  type: 'test'
+  ...
+# Subtest: scope and action deny arbitrary work; duplicate id cannot cross projects
+ok 3 - scope and action deny arbitrary work; duplicate id cannot cross projects
+  ---
+  duration_ms: 23.058047
+  type: 'test'
+  ...
+# Subtest: tampered release after staging denied before dispatch
+ok 4 - tampered release after staging denied before dispatch
+  ---
+  duration_ms: 25.989565
+  type: 'test'
+  ...
+# Subtest: crash reservation blocks all dispatch and release switching after reopen
+ok 5 - crash reservation blocks all dispatch and release switching after reopen
+  ---
+  duration_ms: 27.085258
+  type: 'test'
+  ...
+# Subtest: receipt and artifact tampering block replay
+ok 6 - receipt and artifact tampering block replay
+  ---
+  duration_ms: 213.296275
+  type: 'test'
+  ...
+# Subtest: orphan workspace cannot be silently reused
+ok 7 - orphan workspace cannot be silently reused
+  ---
+  duration_ms: 23.0542
+  type: 'test'
+  ...
+# Subtest: job identity tampering detected
+ok 8 - job identity tampering detected
+  ---
+  duration_ms: 22.354541
+  type: 'test'
+  ...
+# Subtest: stage is idempotent and original manifests remain byte-identical
+ok 9 - stage is idempotent and original manifests remain byte-identical
+  ---
+  duration_ms: 23.044596
+  type: 'test'
+  ...
+# Subtest: symlink release and extra payload rejected
+ok 10 - symlink release and extra payload rejected
+  ---
+  duration_ms: 17.330362
+  type: 'test'
+  ...
+# Subtest: cross-release fixture report and artifact rejected even with individually valid hashes
+ok 11 - cross-release fixture report and artifact rejected even with individually valid hashes
+  ---
+  duration_ms: 499.148231
+  type: 'test'
+  ...
+# Subtest: interrupted reservation stays frozen; unknown fields cannot inject arguments or release
+ok 12 - interrupted reservation stays frozen; unknown fields cannot inject arguments or release
+  ---
+  duration_ms: 26.637216
+  type: 'test'
+  ...
+# Subtest: jobs directory substituted by symlink does not permit execution
+ok 13 - jobs directory substituted by symlink does not permit execution
+  ---
+  duration_ms: 24.632138
+  type: 'test'
+  ...
+# Subtest: release registry rejects modified stored receipt
+ok 14 - release registry rejects modified stored receipt
+  ---
+  duration_ms: 240.04909
+  type: 'test'
+  ...
+# Subtest: fresh release builder reproduces exact tested pin without changing input
+ok 15 - fresh release builder reproduces exact tested pin without changing input
+  ---
+  duration_ms: 11.272934
+  type: 'test'
+  ...
+# Subtest: fresh release builder refuses altered legacy payload before making destination
+ok 16 - fresh release builder refuses altered legacy payload before making destination
+  ---
+  duration_ms: 4.722846
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1820.066256
