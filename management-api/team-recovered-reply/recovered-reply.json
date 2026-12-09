@@ -1,0 +1,69 @@
+{
+  "taskId": "e9982392-eaee-48cd-8637-0415c08bc070",
+  "parentHash": "24eaef8902f0e7055600a3d5f7b85cb3b4436882cc8e408dc0bdf2f09d395b64",
+  "candidateHash": "a8295f1067fa88e39231cf56572ada485619393c96f905d8f8591814443f86e2",
+  "decision": "REVISED",
+  "summary": "Propose compact renderer-owned list markup for the decorative glyphs. Standard HTML permits omitted list-item end tags, which offsets the accessibility attribute while preserving the 3,900-character cap and the legacy size calculation. The hidden container and its rows use an explicit contrasting palette across class combinations. The sibling caption remains exposed. This is an edit proposal. Verification remains pending.",
+  "findings": [
+    {
+      "id": "legacy_markup_limit",
+      "description": "Adding aria-hidden to the existing div serialization can reject previously valid pages near the fragment limit. The replacement uses a hidden list with compact list-item serialization that is at most as long as the original div markup for each matched illustration."
+    },
+    {
+      "id": "glyph_contrast",
+      "description": "The glyph container or its rows can carry classes that set dark backgrounds. The renderer sets a light background and dark foreground on the hidden container and lets its rows inherit that foreground against the same surface."
+    }
+  ],
+  "edits": [
+    {
+      "find": "  let count=0,h1=0,links=0,hasForm=false;",
+      "replace": "  let count=0,h1=0,links=0,hasForm=false,legacyGlyphSavings=0;"
+    },
+    {
+      "find": "  function node(n,depth,section,parents=[]){",
+      "replace": "  function node(n,depth,section,parents=[],glyphRow=false){"
+    },
+    {
+      "find": "    const attrs=(n.classes.length?' class=\"'+n.classes.join(' ')+'\"':'')+\n      (n.tag==='a'?' href=\"'+n.href+'\"':'')+(decorative?' aria-hidden=\"true\"':'');\n    return '<'+n.tag+attrs+'>'+n.children.map(c=>node(c,depth+1,section,[...parents,n])).join('')+'</'+n.tag+'>';",
+      "replace": "    const classAttr=list=>list.length?' class=\"'+list.join(' ')+'\"':'';\n    const attrs=classAttr(n.classes)+(n.tag==='a'?' href=\"'+n.href+'\"':'');\n    const children=n.children.map(c=>node(c,depth+1,section,[...parents,n],decorative)).join('');\n    // A glyph row closes at the next li or at the end of the renderer-owned ul.\n    if(glyphRow)return '<li'+attrs+'>'+children;\n    if(decorative){\n      const listAttrs=classAttr(n.classes.filter(c=>c!=='feature'))+' aria-hidden=true';\n      // Each li saves seven characters and the ul tag pair saves two more.\n      legacyGlyphSavings+=attrs.length-listAttrs.length+2+7*n.children.length;\n      return '<ul'+listAttrs+'>'+children+'</ul>';\n    }\n    return '<'+n.tag+attrs+'>'+children+'</'+n.tag+'>';"
+    },
+    {
+      "find": "  if(html.length>3900)throw Error('markup_size_limit');",
+      "replace": "  if(html.length>3900||(!hasForm&&html.length+legacyGlyphSavings>3900))throw Error('markup_size_limit');"
+    },
+    {
+      "find": ".card,.panel,.feature{padding:",
+      "replace": ".card,.panel,.feature,.hero ul[aria-hidden=true]{padding:"
+    },
+    {
+      "find": ".hero .feature[aria-hidden=\"true\"]{color:var(--ink)}",
+      "replace": ".hero ul[aria-hidden=true]{margin:0;list-style:none;background:var(--bg);color:var(--ink)}.hero ul[aria-hidden=true]>li{list-style:none;background:transparent;color:inherit}"
+    }
+  ],
+  "checks": [
+    {
+      "id": "legacy_markup_limit",
+      "description": "Verify marker-free legacy fragments from 3,882 through 3,900 characters with one or more matched illustrations, including one-row illustrations with additional classes. Confirm the parsed row count, actual fragment cap and rejection at a pre-decoration legacy length of 3,901."
+    },
+    {
+      "id": "glyph_contrast",
+      "description": "Check computed glyph foreground and background across all themes and permitted container and row class combinations, including accent, highlight and panel. Verify that the illustration is excluded from the accessibility tree and its sibling caption remains exposed."
+    },
+    {
+      "id": "form_semantics",
+      "description": "Verify only one exact marker in the approved slot expands. Check persistent labels with unique matching control IDs, visible disclosure, absence of field names and submit controls, CSP form-action none and absence of success feedback."
+    },
+    {
+      "id": "schema_integrity",
+      "description": "Verify byte equality with the pinned Developer schema at schemaSpec and adaptiveSpec. Exercise the unchanged runtime validation for placement, duplicates, JSON size, expanded markup, nodes and depth."
+    },
+    {
+      "id": "frozen_checks",
+      "description": "Run the existing runtime and frozen checks on the retained page after replacing its checklist with the exact marker. Verify that the page digest changes and reaches QA retest, then obtain fresh source review for contact_clarity and accessibility bound to the rendered candidate HTML hash."
+    },
+    {
+      "id": "browser_acceptance",
+      "description": "Verify label persistence during entry, keyboard focus and contrast on actual surfaces, mobile stacking, the hero links to contact and services, the contact return link, and absence of transmission or success feedback."
+    }
+  ]
+}
