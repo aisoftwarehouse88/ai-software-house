@@ -1,0 +1,9 @@
+{
+  "id": "ash-remote-smoke-20261210-01",
+  "project": "remote-smoke",
+  "release": "e09c471c44aca8144e82d32f4ec82b47a0f11617146c35d9fcee1986c9789281",
+  "action": "fixture_check",
+  "binding": "949c8027550626142cb9938f1c3569004d8626421b0f4200979258f2d2b3f465",
+  "state": "PASS",
+  "receipt": "{\"binding\":\"949c8027550626142cb9938f1c3569004d8626421b0f4200979258f2d2b3f465\",\"release\":\"e09c471c44aca8144e82d32f4ec82b47a0f11617146c35d9fcee1986c9789281\",\"project\":\"remote-smoke\",\"artifactSha256\":\"733d749783a26312a1ab8dfe8bdd2c8f54647c939e6253f6c334923905d66e9e\",\"reportSha256\":\"e9d9333f1a1f749239fd9eaf4fc44572f6b5a4db3174e46283681a541065c763\",\"actualModelCalls\":0,\"mode\":\"fixture_only\",\"websiteDelivered\":false}"
+}

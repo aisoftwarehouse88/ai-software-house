@@ -1,0 +1,41 @@
+{
+  "mode": "connector-mediated",
+  "phase": "verify",
+  "sourceSnapshotSha256": "71fd7832245abf1d355285a58d4fc3d28d88831a4b3511efdc0a5cb8c1677148",
+  "issue": 6,
+  "request": {
+    "id": "ash-remote-smoke-20261210-01",
+    "project": "remote-smoke",
+    "action": "fixture_check",
+    "release": "e09c471c44aca8144e82d32f4ec82b47a0f11617146c35d9fcee1986c9789281"
+  },
+  "poll": {
+    "status": "IDLE"
+  },
+  "publishCalls": 0,
+  "job": {
+    "id": "ash-remote-smoke-20261210-01",
+    "project": "remote-smoke",
+    "action": "fixture_check",
+    "release": "e09c471c44aca8144e82d32f4ec82b47a0f11617146c35d9fcee1986c9789281",
+    "binding": "949c8027550626142cb9938f1c3569004d8626421b0f4200979258f2d2b3f465",
+    "state": "PASS",
+    "receipt": {
+      "sha256": "6c30486e2ab661f348fda82a44541483185bac2a7aa40fe039dc47b9a6eddcf2",
+      "mode": "fixture_only",
+      "candidateState": null,
+      "artifactSha256": "733d749783a26312a1ab8dfe8bdd2c8f54647c939e6253f6c334923905d66e9e",
+      "candidateSourceSha256": null,
+      "actualModelCalls": 0,
+      "websiteDelivered": false,
+      "sourcePromoted": false,
+      "acceptanceComplete": false,
+      "gates": null
+    }
+  },
+  "proposal": null,
+  "nativePATTransport": "NOT_RUN",
+  "actualModelCalls": 0,
+  "websiteDelivered": false,
+  "dbRowsUnchanged": true
+}

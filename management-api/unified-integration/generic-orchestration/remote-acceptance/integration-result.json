@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "reason": "fixture_source_qa_passed",
+  "mode": "synthetic_fixture_only",
+  "jobs": [
+    {
+      "action": "pro_design",
+      "status": "succeeded",
+      "attempt": 1,
+      "reason": "role_output_verified"
+    },
+    {
+      "action": "pro_develop",
+      "status": "succeeded",
+      "attempt": 1,
+      "reason": "role_output_verified"
+    },
+    {
+      "action": "pro_build",
+      "status": "succeeded",
+      "attempt": 1,
+      "reason": null
+    },
+    {
+      "action": "pro_check",
+      "status": "succeeded",
+      "attempt": 1,
+      "reason": null
+    },
+    {
+      "action": "pro_review",
+      "status": "succeeded",
+      "attempt": 1,
+      "reason": "role_output_verified"
+    }
+  ],
+  "budget": {
+    "attempts": 3,
+    "usage": {
+      "input": 300,
+      "cachedInput": 150,
+      "output": 60,
+      "total": 360,
+      "unknownReceipts": 0
+    },
+    "blocked": false,
+    "tokenCeiling": 1000,
+    "deadline": 1796890935644
+  },
+  "review": {
+    "artifactSha256": "733d749783a26312a1ab8dfe8bdd2c8f54647c939e6253f6c334923905d66e9e",
+    "verdict": "PASS",
+    "findings": [],
+    "summary": "Fixture source review only."
+  },
+  "artifact": {
+    "file": "fixture-preview.html",
+    "sha256": "733d749783a26312a1ab8dfe8bdd2c8f54647c939e6253f6c334923905d66e9e"
+  },
+  "visualAcceptance": "pending",
+  "actualModelCalls": 0,
+  "extraSpendAuthorizedMYR": 0,
+  "actualCharges": null
+}

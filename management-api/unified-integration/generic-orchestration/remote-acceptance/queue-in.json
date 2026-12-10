@@ -1,0 +1,37 @@
+{
+  "account": {
+    "login": "aisoftwarehouse88",
+    "id": 365581785
+  },
+  "repository": {
+    "full_name": "aisoftwarehouse88/ai-software-house",
+    "private": true,
+    "owner": {
+      "login": "aisoftwarehouse88",
+      "id": 365581785
+    }
+  },
+  "issue": {
+    "number": 6,
+    "title": "ASH-022 — Unified deterministic management bridge",
+    "user": {
+      "login": "aisoftwarehouse88",
+      "id": 365581785
+    },
+    "state": "open",
+    "comments": 1,
+    "pull_request": false
+  },
+  "comments": [
+    {
+      "id": 7579556456,
+      "user": {
+        "login": "aisoftwarehouse88",
+        "id": 365581785
+      },
+      "body": "ASH_UNIFIED_JOB_V1\n{\"schema\":1,\"target\":\"ash-remote-smoke-dec10\",\"request\":{\"id\":\"ash-remote-smoke-20261210-01\",\"project\":\"remote-smoke\",\"action\":\"fixture_check\",\"release\":\"e09c471c44aca8144e82d32f4ec82b47a0f11617146c35d9fcee1986c9789281\"},\"ttlSeconds\":3600}",
+      "created_at": "2026-12-10T08:09:34Z",
+      "updated_at": "2026-12-10T08:09:34Z"
+    }
+  ]
+}

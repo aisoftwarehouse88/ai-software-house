@@ -1,0 +1,42 @@
+{
+  "mode": "connector-mediated",
+  "phase": "first",
+  "sourceSnapshotSha256": "1f0e75b90a06c3028099c2e0015544287da5249e8c80c44542070028e33c174e",
+  "issue": 6,
+  "request": {
+    "id": "ash-remote-smoke-20261210-01",
+    "project": "remote-smoke",
+    "action": "fixture_check",
+    "release": "e09c471c44aca8144e82d32f4ec82b47a0f11617146c35d9fcee1986c9789281"
+  },
+  "poll": {
+    "status": "PUBLISHED",
+    "id": "ash-remote-smoke-20261210-01"
+  },
+  "publishCalls": 1,
+  "job": {
+    "id": "ash-remote-smoke-20261210-01",
+    "project": "remote-smoke",
+    "action": "fixture_check",
+    "release": "e09c471c44aca8144e82d32f4ec82b47a0f11617146c35d9fcee1986c9789281",
+    "binding": "949c8027550626142cb9938f1c3569004d8626421b0f4200979258f2d2b3f465",
+    "state": "PASS",
+    "receipt": {
+      "sha256": "6c30486e2ab661f348fda82a44541483185bac2a7aa40fe039dc47b9a6eddcf2",
+      "mode": "fixture_only",
+      "candidateState": null,
+      "artifactSha256": "733d749783a26312a1ab8dfe8bdd2c8f54647c939e6253f6c334923905d66e9e",
+      "candidateSourceSha256": null,
+      "actualModelCalls": 0,
+      "websiteDelivered": false,
+      "sourcePromoted": false,
+      "acceptanceComplete": false,
+      "gates": null
+    }
+  },
+  "proposal": "ASH_UNIFIED_RESULT_V1\n{\"schema\":1,\"target\":\"ash-remote-smoke-dec10\",\"fingerprint\":\"195f72e049bbba8209c01cc487c18ee468b5c207b19ed4d27851e93ae4c02f29\",\"job\":{\"id\":\"ash-remote-smoke-20261210-01\",\"project\":\"remote-smoke\",\"action\":\"fixture_check\",\"release\":\"e09c471c44aca8144e82d32f4ec82b47a0f11617146c35d9fcee1986c9789281\",\"binding\":\"949c8027550626142cb9938f1c3569004d8626421b0f4200979258f2d2b3f465\",\"state\":\"PASS\",\"receipt\":{\"sha256\":\"6c30486e2ab661f348fda82a44541483185bac2a7aa40fe039dc47b9a6eddcf2\",\"mode\":\"fixture_only\",\"candidateState\":null,\"artifactSha256\":\"733d749783a26312a1ab8dfe8bdd2c8f54647c939e6253f6c334923905d66e9e\",\"candidateSourceSha256\":null,\"actualModelCalls\":0,\"websiteDelivered\":false,\"sourcePromoted\":false,\"acceptanceComplete\":false,\"gates\":null}}}",
+  "nativePATTransport": "NOT_RUN",
+  "actualModelCalls": 0,
+  "websiteDelivered": false,
+  "dbRowsUnchanged": null
+}
