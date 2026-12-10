@@ -1,0 +1,72 @@
+TAP version 13
+# (node:673) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: config rejects live, nonzero spend, duplicate and token alias before dispatch
+ok 1 - config rejects live, nonzero spend, duplicate and token alias before dispatch
+  ---
+  duration_ms: 2.980223
+  type: 'test'
+  ...
+# Subtest: service owns actual workflow and hides direct evidence writes; fixture repair/retest
+ok 2 - service owns actual workflow and hides direct evidence writes; fixture repair/retest
+  ---
+  duration_ms: 158.658402
+  type: 'test'
+  ...
+# Subtest: scope, auth, read-only and extra input checks on actual HTTP
+ok 3 - scope, auth, read-only and extra input checks on actual HTTP
+  ---
+  duration_ms: 67.451973
+  type: 'test'
+  ...
+# Subtest: one heavy slot blocks duplicate workflow, legacy HTTP mutation, bridge and close; status BUSY
+ok 4 - one heavy slot blocks duplicate workflow, legacy HTTP mutation, bridge and close; status BUSY
+  ---
+  duration_ms: 52.879267
+  type: 'test'
+  ...
+# Subtest: restart uses same completed checkpoint and does not replay completed adapter
+ok 5 - restart uses same completed checkpoint and does not replay completed adapter
+  ---
+  duration_ms: 73.103838
+  type: 'test'
+  ...
+# Subtest: unknown role outcome freezes durable reservation and restart does not replay
+ok 6 - unknown role outcome freezes durable reservation and restart does not replay
+  ---
+  duration_ms: 37.061196
+  type: 'test'
+  ...
+# Subtest: live-labelled adapter denied without reserving a role
+ok 7 - live-labelled adapter denied without reserving a role
+  ---
+  duration_ms: 23.044818
+  type: 'test'
+  ...
+# Subtest: independent fixture project has separate artifact and counters
+ok 8 - independent fixture project has separate artifact and counters
+  ---
+  duration_ms: 108.369324
+  type: 'test'
+  ...
+# Subtest: cross-ledger failure after candidate append freezes rather than replaying
+ok 9 - cross-ledger failure after candidate append freezes rather than replaying
+  ---
+  duration_ms: 23.588987
+  type: 'test'
+  ...
+# Subtest: bridge owns slot and can make legacy loopback calls; no workflow starts until it returns
+ok 10 - bridge owns slot and can make legacy loopback calls; no workflow starts until it returns
+  ---
+  duration_ms: 1.496887
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 662.466925

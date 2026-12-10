@@ -1,0 +1,4 @@
+import {DatabaseSync} from 'node:sqlite';import path from 'node:path';import {createHash} from 'node:crypto';
+export const LEGACY='1'.repeat(64),ALIGNED='2'.repeat(64),TEAM_RELEASE='3'.repeat(64),QA_RELEASE='4'.repeat(64);
+const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+export function openReleaseController(state){const db=new DatabaseSync(path.join(state,'release-control.sqlite'));db.exec('CREATE TABLE IF NOT EXISTS mock_jobs (id TEXT PRIMARY KEY, data TEXT)');return {createPinned(x){const j={...x,binding:digest({id:x.id,project:x.project,release:x.release,action:x.action}),state:'QUEUED',receipt:null};db.prepare('INSERT INTO mock_jobs VALUES(?,?)').run(x.id,JSON.stringify(j));return j},status(id){const r=db.prepare('SELECT data FROM mock_jobs WHERE id=?').get(id);if(!r)throw Error('unknown_job');return JSON.parse(r.data)},close(){db.close()}}}
