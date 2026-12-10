@@ -1,0 +1,162 @@
+TAP version 13
+# (node:10189) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: existing launcher service, native role protocol, reviewer and QA fixture, exact ledger and restart, old receipt preserved
+ok 1 - existing launcher service, native role protocol, reviewer and QA fixture, exact ledger and restart, old receipt preserved
+  ---
+  duration_ms: 794.904866
+  type: 'test'
+  ...
+# Subtest: failed deterministic check repairs, exact fresh artifact retests before independent roles
+ok 2 - failed deterministic check repairs, exact fresh artifact retests before independent roles
+  ---
+  duration_ms: 595.488878
+  type: 'test'
+  ...
+# Subtest: same defect after three failed repairs triggers separate RCA and CTO continuation, then verified improvement
+ok 3 - same defect after three failed repairs triggers separate RCA and CTO continuation, then verified improvement
+  ---
+  duration_ms: 812.507211
+  type: 'test'
+  ...
+# Subtest: Reviewer REVISE directly triggers developer repair and fresh review then QA
+ok 4 - Reviewer REVISE directly triggers developer repair and fresh review then QA
+  ---
+  duration_ms: 580.916737
+  type: 'test'
+  ...
+# Subtest: QA REVISE causes fresh deterministic retest and Reviewer before QA accepts
+ok 5 - QA REVISE causes fresh deterministic retest and Reviewer before QA accepts
+  ---
+  duration_ms: 629.886852
+  type: 'test'
+  ...
+# Subtest: missing required browser test remains NOT_RUN and stops before reviewer or QA
+ok 6 - missing required browser test remains NOT_RUN and stops before reviewer or QA
+  ---
+  duration_ms: 479.743789
+  type: 'test'
+  ...
+# Subtest: eligibility pause before reservation and cancellation before next call do not consume receipt
+ok 7 - eligibility pause before reservation and cancellation before next call do not consume receipt
+  ---
+  duration_ms: 515.743163
+  type: 'test'
+  ...
+# Subtest: unknown role completion freezes persistent workflow and denies old writes and bridge, no replay
+ok 8 - unknown role completion freezes persistent workflow and denies old writes and bridge, no replay
+  ---
+  duration_ms: 504.214023
+  type: 'test'
+  ...
+# Subtest: crash after durable reviewer receipt before workflow commit: recover exact receipt, no repeat
+ok 9 - crash after durable reviewer receipt before workflow commit: recover exact receipt, no repeat
+  ---
+  duration_ms: 579.582425
+  type: 'test'
+  ...
+# Subtest: ledger advanced but workflow commit failed: freeze instead of repeating model/ledger write
+ok 10 - ledger advanced but workflow commit failed: freeze instead of repeating model/ledger write
+  ---
+  duration_ms: 552.586803
+  type: 'test'
+  ...
+# Subtest: actual parser, static security allowlist and Chromium checks on controlled website fixture; Firefox missing is NOT_RUN
+ok 11 - actual parser, static security allowlist and Chromium checks on controlled website fixture; Firefox missing is NOT_RUN
+  ---
+  duration_ms: 3531.308008
+  type: 'test'
+  ...
+# Subtest: actual restricted validator refuses active content and does not render it
+ok 12 - actual restricted validator refuses active content and does not render it
+  ---
+  duration_ms: 894.079963
+  type: 'test'
+  ...
+# Subtest: explicit recheck resumes NOT_RUN gate on same artifact and does not replay developer
+ok 13 - explicit recheck resumes NOT_RUN gate on same artifact and does not replay developer
+  ---
+  duration_ms: 576.845597
+  type: 'test'
+  ...
+# Subtest: missing historical scope denied on restart
+ok 14 - missing historical scope denied on restart
+  ---
+  duration_ms: 714.041546
+  type: 'test'
+  ...
+# Subtest: unreconciled live reservation denies stage-data after shutdown
+ok 15 - unreconciled live reservation denies stage-data after shutdown
+  ---
+  duration_ms: 589.467942
+  type: 'test'
+  ...
+# Subtest: in-flight cancellation with unknown receipt freezes and prevents next role
+ok 16 - in-flight cancellation with unknown receipt freezes and prevents next role
+  ---
+  duration_ms: 452.278418
+  type: 'test'
+  ...
+# Subtest: native request remains disabled in this candidate, no fixture can claim live acceptance
+ok 17 - native request remains disabled in this candidate, no fixture can claim live acceptance
+  ---
+  duration_ms: 456.31006
+  type: 'test'
+  ...
+# Subtest: separate project scope and usage; synthetic sessions never become actual model calls
+ok 18 - separate project scope and usage; synthetic sessions never become actual model calls
+  ---
+  duration_ms: 630.733905
+  type: 'test'
+  ...
+# Subtest: service denies concurrent legacy writes, bridge and close during role reservation
+ok 19 - service denies concurrent legacy writes, bridge and close during role reservation
+  ---
+  duration_ms: 894.603793
+  type: 'test'
+  ...
+# Subtest: tampered persisted receipt fails closed and cannot permit further legacy writes
+ok 20 - tampered persisted receipt fails closed and cannot permit further legacy writes
+  ---
+  duration_ms: 531.917361
+  type: 'test'
+  ...
+# Subtest: candidate builder rejects tampered parent payload before output
+ok 21 - candidate builder rejects tampered parent payload before output
+  ---
+  duration_ms: 7.837502
+  type: 'test'
+  ...
+# Subtest: candidate builder rejects changed release source without matching manifest pin
+ok 22 - candidate builder rejects changed release source without matching manifest pin
+  ---
+  duration_ms: 4.450845
+  type: 'test'
+  ...
+# Subtest: durable completion marker repairs exact pre-commit crash gap without another model dispatch
+ok 23 - durable completion marker repairs exact pre-commit crash gap without another model dispatch
+  ---
+  duration_ms: 575.049433
+  type: 'test'
+  ...
+# Subtest: unknown actual outcome cannot be reconciled without a durable marker
+ok 24 - unknown actual outcome cannot be reconciled without a durable marker
+  ---
+  duration_ms: 450.581878
+  type: 'test'
+  ...
+# Subtest: tampered durable marker cannot authorize recovery
+ok 25 - tampered durable marker cannot authorize recovery
+  ---
+  duration_ms: 492.249073
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16988.051567

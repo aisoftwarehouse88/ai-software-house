@@ -1,0 +1,36 @@
+TAP version 13
+# (node:10128) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: reproducible RC3 archive and exact runtime/package inventory
+ok 1 - reproducible RC3 archive and exact runtime/package inventory
+  ---
+  duration_ms: 206.20744
+  type: 'test'
+  ...
+# Subtest: tampered helper and unexpected inventory deny execution
+ok 2 - tampered helper and unexpected inventory deny execution
+  ---
+  duration_ms: 121.402818
+  type: 'test'
+  ...
+# Subtest: non-Windows default startup denies before state access or prompts
+ok 3 - non-Windows default startup denies before state access or prompts
+  ---
+  duration_ms: 147.014521
+  type: 'test'
+  ...
+# Subtest: Windows-only process acceptance helper refuses Linux; Python syntax parsed without execution
+ok 4 - Windows-only process acceptance helper refuses Linux; Python syntax parsed without execution
+  ---
+  duration_ms: 396.090164
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1009.368486
