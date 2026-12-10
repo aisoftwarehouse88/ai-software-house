@@ -1,0 +1,60 @@
+TAP version 13
+# (node:2133) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: strict role/context/hash and known usage; invalid reply retains measured usage
+ok 1 - strict role/context/hash and known usage; invalid reply retains measured usage
+  ---
+  duration_ms: 8.690645
+  type: 'test'
+  ...
+# Subtest: unexpected tools and incomplete trace uncertain, QA cannot accept missing or failed evidence
+ok 2 - unexpected tools and incomplete trace uncertain, QA cannot accept missing or failed evidence
+  ---
+  duration_ms: 3.708919
+  type: 'test'
+  ...
+# Subtest: phase RM0 and eligibility checks, invalid phase or quota cannot reserve
+ok 3 - phase RM0 and eligibility checks, invalid phase or quota cannot reserve
+  ---
+  duration_ms: 21.414228
+  type: 'test'
+  ...
+# Subtest: scope denial, exact replay and independent role sessions; restart retains usage and no fixture live claim
+ok 4 - scope denial, exact replay and independent role sessions; restart retains usage and no fixture live claim
+  ---
+  duration_ms: 39.770092
+  type: 'test'
+  ...
+# Subtest: unknown result freezes globally, including after restart and fresh phase
+ok 5 - unknown result freezes globally, including after restart and fresh phase
+  ---
+  duration_ms: 16.624998
+  type: 'test'
+  ...
+# Subtest: duplicate role session freezes; known prior usage not double-counted
+ok 6 - duplicate role session freezes; known prior usage not double-counted
+  ---
+  duration_ms: 32.097523
+  type: 'test'
+  ...
+# Subtest: persisted reservation from crash cannot replay
+ok 7 - persisted reservation from crash cannot replay
+  ---
+  duration_ms: 21.959913
+  type: 'test'
+  ...
+# Subtest: native label cannot promote a synthetic adapter; Linux refuses real native factory
+ok 8 - native label cannot promote a synthetic adapter; Linux refuses real native factory
+  ---
+  duration_ms: 20.783429
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 290.845429

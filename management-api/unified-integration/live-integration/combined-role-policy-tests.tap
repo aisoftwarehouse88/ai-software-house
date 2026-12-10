@@ -1,0 +1,84 @@
+TAP version 13
+# Subtest: three failed verified repairs require independent RCA, unrelated defect unchanged
+ok 1 - three failed verified repairs require independent RCA, unrelated defect unchanged
+  ---
+  duration_ms: 3.610616
+  type: 'test'
+  ...
+# Subtest: identical candidate immediately requires RCA; no blind retry
+ok 2 - identical candidate immediately requires RCA; no blind retry
+  ---
+  duration_ms: 0.358184
+  type: 'test'
+  ...
+# Subtest: new strategy and measurable improvement required after first RCA
+ok 3 - new strategy and measurable improvement required after first RCA
+  ---
+  duration_ms: 2.586256
+  type: 'test'
+  ...
+# Subtest: receipt, candidate, test catalogue and independent session bound; resolved recurrence retains history
+ok 4 - receipt, candidate, test catalogue and independent session bound; resolved recurrence retains history
+  ---
+  duration_ms: 0.546029
+  type: 'test'
+  ...
+# (node:2453) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: strict role/context/hash and known usage; invalid reply retains measured usage
+ok 5 - strict role/context/hash and known usage; invalid reply retains measured usage
+  ---
+  duration_ms: 6.333157
+  type: 'test'
+  ...
+# Subtest: unexpected tools and incomplete trace uncertain, QA cannot accept missing or failed evidence
+ok 6 - unexpected tools and incomplete trace uncertain, QA cannot accept missing or failed evidence
+  ---
+  duration_ms: 3.1753
+  type: 'test'
+  ...
+# Subtest: phase RM0 and eligibility checks, invalid phase or quota cannot reserve
+ok 7 - phase RM0 and eligibility checks, invalid phase or quota cannot reserve
+  ---
+  duration_ms: 13.978681
+  type: 'test'
+  ...
+# Subtest: scope denial, exact replay and independent role sessions; restart retains usage and no fixture live claim
+ok 8 - scope denial, exact replay and independent role sessions; restart retains usage and no fixture live claim
+  ---
+  duration_ms: 22.630509
+  type: 'test'
+  ...
+# Subtest: unknown result freezes globally, including after restart and fresh phase
+ok 9 - unknown result freezes globally, including after restart and fresh phase
+  ---
+  duration_ms: 15.315502
+  type: 'test'
+  ...
+# Subtest: duplicate role session freezes; known prior usage not double-counted
+ok 10 - duplicate role session freezes; known prior usage not double-counted
+  ---
+  duration_ms: 23.889011
+  type: 'test'
+  ...
+# Subtest: persisted reservation from crash cannot replay
+ok 11 - persisted reservation from crash cannot replay
+  ---
+  duration_ms: 13.29695
+  type: 'test'
+  ...
+# Subtest: native label cannot promote a synthetic adapter; Linux refuses real native factory
+ok 12 - native label cannot promote a synthetic adapter; Linux refuses real native factory
+  ---
+  duration_ms: 8.704312
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 219.769144
