@@ -1,0 +1,17 @@
+AI SOFTWARE HOUSE — Unified Profile Acceptance RC4.1 / Runtime 5.2.8
+Pre-authentication Windows candidate ONLY. Native Dispatch, login and provider probe OFF.
+The prior RC3.1 Windows evidence is pinned and preserved; no browser rerun.
+
+Extract to a NEW folder. Keep RC1/RC1.1 and other Codex runs stopped.
+Open Windows File Explorer yourself, outside a Codex/Work/Dot-run shell, and double-click Start-ASH.bat.
+Do not unset, edit, reveal, or bypass environment variables, security policies or credentials.
+If the ambient environment is blocked, the program stops before creating a profile or starting
+any helper, prints a short message and writes a redacted JSON with fixed known names and counts.
+Unknown variable names and ALL variable values are omitted. Even known session markers remain blocked.
+A clean environment preflight is NOT proof of no concurrent processes or a clean effective config.
+If the environment is clear, previously pinned tools are checked and the original consent prompt
+for a fresh empty restricted profile and unauthenticated startup-config check follows.
+Approve Y only if you authorize those local operations; no login, model, paid action or auth copy.
+No elevation, installation, policy modification, personal configuration changes, history reset,
+or active runtime switch. Actual Windows ACL and managed-layer startup remain subject to review.
+Send only the generated ASH-Profile-Acceptance-*.json next to the extracted folder; exit 2 expected.
