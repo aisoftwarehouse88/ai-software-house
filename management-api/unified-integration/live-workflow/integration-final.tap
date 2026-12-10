@@ -1,0 +1,144 @@
+TAP version 13
+# (node:5646) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: existing launcher service, native role protocol, reviewer and QA fixture, exact ledger and restart, old receipt preserved
+ok 1 - existing launcher service, native role protocol, reviewer and QA fixture, exact ledger and restart, old receipt preserved
+  ---
+  duration_ms: 853.668991
+  type: 'test'
+  ...
+# Subtest: failed deterministic check repairs, exact fresh artifact retests before independent roles
+ok 2 - failed deterministic check repairs, exact fresh artifact retests before independent roles
+  ---
+  duration_ms: 706.147395
+  type: 'test'
+  ...
+# Subtest: same defect after three failed repairs triggers separate RCA and CTO continuation, then verified improvement
+ok 3 - same defect after three failed repairs triggers separate RCA and CTO continuation, then verified improvement
+  ---
+  duration_ms: 866.813631
+  type: 'test'
+  ...
+# Subtest: Reviewer REVISE directly triggers developer repair and fresh review then QA
+ok 4 - Reviewer REVISE directly triggers developer repair and fresh review then QA
+  ---
+  duration_ms: 734.954966
+  type: 'test'
+  ...
+# Subtest: QA REVISE causes fresh deterministic retest and Reviewer before QA accepts
+ok 5 - QA REVISE causes fresh deterministic retest and Reviewer before QA accepts
+  ---
+  duration_ms: 655.422867
+  type: 'test'
+  ...
+# Subtest: missing required browser test remains NOT_RUN and stops before reviewer or QA
+ok 6 - missing required browser test remains NOT_RUN and stops before reviewer or QA
+  ---
+  duration_ms: 555.352464
+  type: 'test'
+  ...
+# Subtest: eligibility pause before reservation and cancellation before next call do not consume receipt
+ok 7 - eligibility pause before reservation and cancellation before next call do not consume receipt
+  ---
+  duration_ms: 602.452609
+  type: 'test'
+  ...
+# Subtest: unknown role completion freezes persistent workflow and denies old writes and bridge, no replay
+ok 8 - unknown role completion freezes persistent workflow and denies old writes and bridge, no replay
+  ---
+  duration_ms: 542.687705
+  type: 'test'
+  ...
+# Subtest: crash after durable reviewer receipt before workflow commit: recover exact receipt, no repeat
+ok 9 - crash after durable reviewer receipt before workflow commit: recover exact receipt, no repeat
+  ---
+  duration_ms: 576.340909
+  type: 'test'
+  ...
+# Subtest: ledger advanced but workflow commit failed: freeze instead of repeating model/ledger write
+ok 10 - ledger advanced but workflow commit failed: freeze instead of repeating model/ledger write
+  ---
+  duration_ms: 524.516497
+  type: 'test'
+  ...
+# Subtest: actual parser, static security allowlist and Chromium checks on controlled website fixture; Firefox missing is NOT_RUN
+ok 11 - actual parser, static security allowlist and Chromium checks on controlled website fixture; Firefox missing is NOT_RUN
+  ---
+  duration_ms: 3722.889256
+  type: 'test'
+  ...
+# Subtest: actual restricted validator refuses active content and does not render it
+ok 12 - actual restricted validator refuses active content and does not render it
+  ---
+  duration_ms: 936.302484
+  type: 'test'
+  ...
+# Subtest: explicit recheck resumes NOT_RUN gate on same artifact and does not replay developer
+ok 13 - explicit recheck resumes NOT_RUN gate on same artifact and does not replay developer
+  ---
+  duration_ms: 589.153824
+  type: 'test'
+  ...
+# Subtest: missing historical scope denied on restart
+ok 14 - missing historical scope denied on restart
+  ---
+  duration_ms: 659.78097
+  type: 'test'
+  ...
+# Subtest: unreconciled live reservation denies stage-data after shutdown
+ok 15 - unreconciled live reservation denies stage-data after shutdown
+  ---
+  duration_ms: 608.360483
+  type: 'test'
+  ...
+# Subtest: in-flight cancellation with unknown receipt freezes and prevents next role
+ok 16 - in-flight cancellation with unknown receipt freezes and prevents next role
+  ---
+  duration_ms: 665.54398
+  type: 'test'
+  ...
+# Subtest: native request remains disabled in this candidate, no fixture can claim live acceptance
+ok 17 - native request remains disabled in this candidate, no fixture can claim live acceptance
+  ---
+  duration_ms: 621.694977
+  type: 'test'
+  ...
+# Subtest: separate project scope and usage; synthetic sessions never become actual model calls
+ok 18 - separate project scope and usage; synthetic sessions never become actual model calls
+  ---
+  duration_ms: 764.187073
+  type: 'test'
+  ...
+# Subtest: service denies concurrent legacy writes, bridge and close during role reservation
+ok 19 - service denies concurrent legacy writes, bridge and close during role reservation
+  ---
+  duration_ms: 1028.25795
+  type: 'test'
+  ...
+# Subtest: tampered persisted receipt fails closed and cannot permit further legacy writes
+ok 20 - tampered persisted receipt fails closed and cannot permit further legacy writes
+  ---
+  duration_ms: 662.156735
+  type: 'test'
+  ...
+# Subtest: candidate builder rejects tampered parent payload before output
+ok 21 - candidate builder rejects tampered parent payload before output
+  ---
+  duration_ms: 12.471992
+  type: 'test'
+  ...
+# Subtest: candidate builder rejects changed release source without matching manifest pin
+ok 22 - candidate builder rejects changed release source without matching manifest pin
+  ---
+  duration_ms: 13.03391
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17087.948053
