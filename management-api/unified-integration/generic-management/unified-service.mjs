@@ -1,0 +1,15 @@
+// Release-local service composition, deterministic only. No live inference.
+import path from 'node:path';
+import {openEvidenceProducer} from './evidence-producer.mjs';
+import {exact,hex,key} from './management-interface.mjs';
+import {openReleaseController} from './release-controller.mjs';
+import {startManagement,managementClient} from './management-interface.mjs';
+import {openBridgeJournal,pollBridge} from './unified-remote-bridge.mjs';
+export function stageData(state,source,pin){const c=openReleaseController(state);try{return c.stage(source,pin)}finally{c.close()}}
+export async function startService({state,readToken,operateToken,scopes,evidenceConfig=null}){
+ const c=openReleaseController(state);let api,journal,producer,busy=false,closing=false;
+ try{let evidence=null;if(evidenceConfig!==null){if(!exact(evidenceConfig,['token','plans','scopes'])||!hex(evidenceConfig.token)||evidenceConfig.token===readToken||evidenceConfig.token===operateToken||!Array.isArray(evidenceConfig.plans)||!Array.isArray(evidenceConfig.scopes)||!evidenceConfig.scopes.length||evidenceConfig.scopes.length>64||!evidenceConfig.scopes.every(x=>exact(x,['project','task'])&&key(x.project)&&key(x.task)&&evidenceConfig.plans.some(p=>p.project===x.project&&p.task===x.task)))throw Error('invalid_evidence_config');producer=openEvidenceProducer(path.join(state,'release-control.sqlite'),evidenceConfig.plans);evidence={token:evidenceConfig.token,scopes:evidenceConfig.scopes,summary:producer.summary}}
+ api=await startManagement({controller:c,readToken,operateToken,scopes,evidence});journal=openBridgeJournal(path.join(state,'bridge'));const client=managementClient(api.origin,operateToken);const health=await fetch(api.origin+'/v1/health',{headers:{Authorization:'Bearer '+readToken},redirect:'error',signal:AbortSignal.timeout(5000)});const h=await health.json();if(!health.ok||h.status!=='READY'||h.liveDispatchAllowed!==false)throw Error('health_failed');
+ return {origin:api.origin,evidence:producer?Object.fromEntries(['summary','candidate','patch','recordCheck','recordReview'].map(k=>[k,(...args)=>{if(closing||busy)throw Error('service_busy_or_closed');return producer[k](...args)}])):null,async poll({transport,target,permits,now}){if(busy||closing)throw Error('bridge_busy_or_closed');busy=true;try{return await pollBridge({transport,journal,client,target,permits,now})}finally{busy=false}},async close(){if(busy)throw Error('bridge_busy');if(closing)throw Error('already_closing');closing=true;await api.close();journal.close();producer?.close();c.close()}};
+ }catch(e){try{await api?.close();journal?.close();producer?.close();c.close()}catch{throw Error('service_cleanup_uncertain')}throw e}
+}
