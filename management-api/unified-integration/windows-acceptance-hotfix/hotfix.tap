@@ -1,0 +1,48 @@
+TAP version 13
+# (node:11164) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 360.33 MiB codex.exe accepted and verified against independent streaming digest
+ok 1 - 360.33 MiB codex.exe accepted and verified against independent streaming digest
+  ---
+  duration_ms: 2108.030422
+  type: 'test'
+  ...
+# Subtest: 512 MiB codex cap and 256 MiB ordinary-tool cap remain enforced
+ok 2 - 512 MiB codex cap and 256 MiB ordinary-tool cap remain enforced
+  ---
+  duration_ms: 1.624713
+  type: 'test'
+  ...
+# Subtest: hardlinks, symlinks and non-files denied; tamper changes fingerprint
+ok 3 - hardlinks, symlinks and non-files denied; tamper changes fingerprint
+  ---
+  duration_ms: 1.69306
+  type: 'test'
+  ...
+# Subtest: actual reported npm vendor bin layout discovered
+ok 4 - actual reported npm vendor bin layout discovered
+  ---
+  duration_ms: 1314.124224
+  type: 'test'
+  ...
+# Subtest: both immutable runtime pins verify, hotfix remains read-only and disabled
+ok 5 - both immutable runtime pins verify, hotfix remains read-only and disabled
+  ---
+  duration_ms: 17.425619
+  type: 'test'
+  ...
+# Subtest: RC3.1 reproducible package verifies complete inventory; tamper denied
+ok 6 - RC3.1 reproducible package verifies complete inventory; tamper denied
+  ---
+  duration_ms: 1090.94554
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4620.224123
