@@ -1,0 +1,96 @@
+TAP version 13
+# (node:3967) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: intake requires fixture, explicit zero extra spend, bounded roles and unique scope
+ok 1 - intake requires fixture, explicit zero extra spend, bounded roles and unique scope
+  ---
+  duration_ms: 2.929946
+  type: 'test'
+  ...
+# Subtest: two independent new project fixtures, real 5.1.0 HTTP, restart and original receipt preserved
+ok 2 - two independent new project fixtures, real 5.1.0 HTTP, restart and original receipt preserved
+  ---
+  duration_ms: 682.532505
+  type: 'test'
+  ...
+# Subtest: failed check automatically targets repair and retests fresh artifact
+ok 3 - failed check automatically targets repair and retests fresh artifact
+  ---
+  duration_ms: 480.625513
+  type: 'test'
+  ...
+# Subtest: same artifact repair stops immediately, no further role calls
+ok 4 - same artifact repair stops immediately, no further role calls
+  ---
+  duration_ms: 638.790492
+  type: 'test'
+  ...
+# Subtest: role cap pauses before review, no extra dispatch
+ok 5 - role cap pauses before review, no extra dispatch
+  ---
+  duration_ms: 443.057788
+  type: 'test'
+  ...
+# Subtest: repair cap stops changed but still failing candidate
+ok 6 - repair cap stops changed but still failing candidate
+  ---
+  duration_ms: 495.875148
+  type: 'test'
+  ...
+# Subtest: review PAUSE preserved on restart; no automatic repair
+ok 7 - review PAUSE preserved on restart; no automatic repair
+  ---
+  duration_ms: 519.471425
+  type: 'test'
+  ...
+# Subtest: unknown adapter outcome freezes durable reservation, restart cannot replay
+ok 8 - unknown adapter outcome freezes durable reservation, restart cannot replay
+  ---
+  duration_ms: 458.693231
+  type: 'test'
+  ...
+# Subtest: invalid context/reviewer response cannot mark acceptance
+ok 9 - invalid context/reviewer response cannot mark acceptance
+  ---
+  duration_ms: 425.977091
+  type: 'test'
+  ...
+# Subtest: externally mutated trusted ledger freezes workflow, unapproved scope denied
+ok 10 - externally mutated trusted ledger freezes workflow, unapproved scope denied
+  ---
+  duration_ms: 467.678006
+  type: 'test'
+  ...
+# Subtest: intake cannot change approved brief or max budget after start
+ok 11 - intake cannot change approved brief or max budget after start
+  ---
+  duration_ms: 395.666464
+  type: 'test'
+  ...
+# Subtest: one bounded run drives development, failed check, repair, retest and review
+ok 12 - one bounded run drives development, failed check, repair, retest and review
+  ---
+  duration_ms: 473.658212
+  type: 'test'
+  ...
+# Subtest: review REVISE resumes after restart and fresh candidate requires fresh checks
+ok 13 - review REVISE resumes after restart and fresh candidate requires fresh checks
+  ---
+  duration_ms: 523.424069
+  type: 'test'
+  ...
+# Subtest: concurrent invocation observes reserved state and does not dispatch duplicate role
+ok 14 - concurrent invocation observes reserved state and does not dispatch duplicate role
+  ---
+  duration_ms: 459.19616
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6598.14823
