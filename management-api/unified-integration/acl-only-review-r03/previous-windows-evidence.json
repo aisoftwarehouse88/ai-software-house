@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "release": "4e8ca84bb8846fa70111f4bed1f017df9e9ac96c0f3a8dc20d901ab19e1dc40d",
+  "stage": "WINDOWS_ACCEPTANCE",
+  "generatedAt": "2026-12-10T10:26:07.343Z",
+  "toolFingerprints": {
+    "pythonSha256": "03168c01b7b7491423350e82c26fee71f35b43694d1319d3c668bda6903a0c38",
+    "codexSha256": "943ad74573ce3d54e8d052600ce1a43e2aeeba8b9622743915ec4505c94409c4",
+    "provenance": "OPERATOR_ATTESTED_OBSERVED_HASHES_NOT_INDEPENDENTLY_VERIFIED",
+    "playwrightVersion": "1.65.3",
+    "lxmlVersion": "6.2.1",
+    "chromiumSha256": "9b5b0b9d91b08bc432f53ddf9946aaec7ab100b3f887819656c2ee63cde1757e",
+    "firefoxSha256": "a8fa6c08d8a9e8cb961e74a626dd2f4c5064a853de38bcde3df3cb145ec44530"
+  },
+  "operatorAttestation": {
+    "trustedLocalToolsConfirmed": true,
+    "billingAndOtherRunsAttested": true,
+    "providerVerified": false
+  },
+  "modelDispatchAllowed": false,
+  "actualModelCalls": 0,
+  "extraSpendAuthorizedMYR": 0,
+  "providerCharges": null,
+  "readiness": {
+    "schema": 1,
+    "status": "BLOCKED",
+    "liveDispatchAllowed": false,
+    "actualModelCalls": 0,
+    "extraSpendAuthorizedMYR": 0,
+    "providerCharges": null,
+    "gates": {
+      "platform": "PASS",
+      "historicalState": "CLEAR",
+      "teamRelease": "PASS",
+      "tools": "PASS",
+      "containment": "PASS",
+      "version": "PASS",
+      "login": "PASS",
+      "account": "NOT_RUN",
+      "quota": "NOT_RUN",
+      "creditBalance": "NOT_RUN",
+      "autoReload": "NOT_VERIFIED",
+      "dependencyTrust": "NOT_VERIFIED",
+      "chromium": "PASS",
+      "firefox": "PASS",
+      "processCancellation": "PASS"
+    },
+    "reconciliation": {
+      "schema": 1,
+      "state": "CLEAR",
+      "attempts": [],
+      "scopes": [],
+      "legacyUnresolved": 0,
+      "writePerformed": false
+    },
+    "providerSnapshot": null
+  },
+  "stopReason": "native_activation_requires_reviewed_windows_evidence"
+}

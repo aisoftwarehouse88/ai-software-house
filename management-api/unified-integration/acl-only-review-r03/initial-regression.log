@@ -1,0 +1,87 @@
+test_bounded_actual_worker (__main__.Capture.test_bounded_actual_worker) ... ok
+test_fixed_host_block_reports (__main__.Capture.test_fixed_host_block_reports) ... ok
+test_worker_overflow (__main__.Capture.test_worker_overflow) ... ok
+test_worker_timeout (__main__.Capture.test_worker_timeout) ... ok
+test_bad_pin (__main__.Package.test_bad_pin) ... ok
+test_no_raw_argument_echo (__main__.Package.test_no_raw_argument_echo) ... ok
+test_no_startup_or_provider_payload (__main__.Package.test_no_startup_or_provider_payload) ... ok
+test_real_nonwindows_denied (__main__.Package.test_real_nonwindows_denied) ... ok
+test_real_verify_only (__main__.Package.test_real_verify_only) ... ok
+test_reproducible_and_exact_inventory (__main__.Package.test_reproducible_and_exact_inventory) ... ok
+test_tampered_helper (__main__.Package.test_tampered_helper) ... ok
+test_unexpected_executable (__main__.Package.test_unexpected_executable) ... ok
+test_active_process (__main__.Tests.test_active_process) ... ok
+test_attempt_exists (__main__.Tests.test_attempt_exists) ... ok
+test_config_changed (__main__.Tests.test_config_changed) ... ok
+test_directory_substitution (__main__.Tests.test_directory_substitution) ... ok
+test_duplicate_json_keys_rejected (__main__.Tests.test_duplicate_json_keys_rejected) ... ok
+test_environment_denial (__main__.Tests.test_environment_denial) ... ok
+test_extra_stream (__main__.Tests.test_extra_stream) ... ok
+test_final_snapshot_lock_detected_and_retained (__main__.Tests.test_final_snapshot_lock_detected_and_retained) ... ok
+test_fixed_request (__main__.Tests.test_fixed_request) ... ok
+test_hardlink (__main__.Tests.test_hardlink) ... ok
+test_helper_block_no_write (__main__.Tests.test_helper_block_no_write) ... ok
+test_helper_source_scope (__main__.Tests.test_helper_source_scope) ... ok
+test_historical_lock_preserved (__main__.Tests.test_historical_lock_preserved) ... ERROR
+test_historical_snapshot_no_sqlite_write (__main__.Tests.test_historical_snapshot_no_sqlite_write) ... ok
+test_history_changed_after_write (__main__.Tests.test_history_changed_after_write) ... ok
+test_history_changed_before_write (__main__.Tests.test_history_changed_before_write) ... ok
+test_known_folder_mismatch_precedes_filesystem_probe (__main__.Tests.test_known_folder_mismatch_precedes_filesystem_probe) ... ok
+test_lease_exists (__main__.Tests.test_lease_exists) ... ok
+test_lease_helper_block_retained (__main__.Tests.test_lease_helper_block_retained) ... ok
+test_lease_metadata_and_inventory_changed (__main__.Tests.test_lease_metadata_and_inventory_changed) ... ok
+test_lease_retained_on_success_and_retry_blocked (__main__.Tests.test_lease_retained_on_success_and_retry_blocked) ... ok
+test_n1_final_process_conflict (__main__.Tests.test_n1_final_process_conflict) ... ok
+test_n2_receipt_scope_explicit (__main__.Tests.test_n2_receipt_scope_explicit) ... ok
+test_n3_lock_and_sidecar_during_digest (__main__.Tests.test_n3_lock_and_sidecar_during_digest) ... ok
+test_n4_lease_ads_checked_before_target (__main__.Tests.test_n4_lease_ads_checked_before_target) ... ok
+test_n5_history_after_parent_gate (__main__.Tests.test_n5_history_after_parent_gate) ... ok
+test_no_consent (__main__.Tests.test_no_consent) ... ok
+test_parent_rejection_no_history_read (__main__.Tests.test_parent_rejection_no_history_read) ... ok
+test_parser_block_no_write (__main__.Tests.test_parser_block_no_write) ... ok
+test_process_initial_and_intermediate_stop (__main__.Tests.test_process_initial_and_intermediate_stop) ... ok
+test_process_unknown_final (__main__.Tests.test_process_unknown_final) ... ok
+test_report_rejects_extra_fields (__main__.Tests.test_report_rejects_extra_fields) ... ok
+test_report_rejects_false_pass (__main__.Tests.test_report_rejects_false_pass) ... ok
+test_report_rejects_raw_paths (__main__.Tests.test_report_rejects_raw_paths) ... ok
+test_safety_flags_on_block (__main__.Tests.test_safety_flags_on_block) ... ok
+test_snapshot_inventory_changed_during_digest (__main__.Tests.test_snapshot_inventory_changed_during_digest) ... ok
+test_success_local_fixture (__main__.Tests.test_success_local_fixture) ... ok
+test_symlink (__main__.Tests.test_symlink) ... ok
+test_uncertain_capture_preserved (__main__.Tests.test_uncertain_capture_preserved) ... ok
+test_unexpected_exception_redaction (__main__.Tests.test_unexpected_exception_redaction) ... ok
+test_unexpected_inventory (__main__.Tests.test_unexpected_inventory) ... ok
+
+======================================================================
+ERROR: test_historical_lock_preserved (__main__.Tests.test_historical_lock_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/ash-r03-dev/test_acl.py", line 99, in test_historical_lock_preserved
+    h=self.root/'hist';h.mkdir();(h/'instance.lock').write_text('old');self.assertRaises(m.Stop,m.snapshot_history,h);self.assertEqual((h/'instance.lock').read_text(),'old')
+                                                                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/case.py", line 795, in assertRaises
+    return context.handle('assertRaises', args, kwargs)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/unittest/case.py", line 238, in handle
+    callable_obj(*args, **kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/tmp/ash-r03-dev/acl-only.py", line 166, in snapshot_history
+    first_dirs=dirs();barriers();first_names=names();first_db=identity(plain(db))
+  File "/tmp/ash-r03-dev/acl-only.py", line 165, in dirs
+    def dirs():return (identity(plain(root,True)),identity(plain(state,True)))
+                                                           ~~~~~^^^^^^^^^^^^
+  File "/tmp/ash-r03-dev/acl-only.py", line 76, in plain
+    p=Path(p); s=p.lstat()
+                 ~~~~~~~^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 437, in lstat
+    return self.stat(follow_symlinks=False)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 517, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp8tq9v90h/hist/state'
+
+----------------------------------------------------------------------
+Ran 53 tests in 14.324s
+
+FAILED (errors=1)

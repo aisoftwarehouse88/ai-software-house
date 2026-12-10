@@ -1,0 +1,14 @@
+model_provider = "openai"
+forced_login_method = "chatgpt"
+cli_auth_credentials_store = "file"
+approval_policy = "never"
+sandbox_mode = "read-only"
+check_for_update_on_startup = false
+[analytics]
+enabled = false
+[features]
+apps = false
+hooks = false
+plugins = false
+fast_mode = false
+remote_plugin = false

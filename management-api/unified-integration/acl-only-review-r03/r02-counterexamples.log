@@ -1,0 +1,5 @@
+N1 reproduced: final BLOCKED but processSnapshotClear=True
+N2 reproduced: changed receipt content invisible
+N3 reproduced: lock appeared during digest, snapshot returned
+N4 reproduced: lease not inspected
+N5 reproduced: ['snapshot', 'parser', 'parents', 'snapshot', 'empty', 'configured', 'snapshot']
