@@ -1,0 +1,240 @@
+TAP version 13
+# (node:1105) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: new pin reproducible and baseline unmodified; new config cannot run on old runtime
+ok 1 - new pin reproducible and baseline unmodified; new config cannot run on old runtime
+  ---
+  duration_ms: 186.843949
+  type: 'test'
+  ...
+# Subtest: real upgrade, project scoped read-only API, local producer, rollback and restart preserve both records and old receipt
+ok 2 - real upgrade, project scoped read-only API, local producer, rollback and restart preserve both records and old receipt
+  ---
+  duration_ms: 932.859884
+  type: 'test'
+  ...
+# Subtest: producer binding rejects forged project, mode, reviewer, evidence bytes, stale artifact and unplanned scope
+ok 3 - producer binding rejects forged project, mode, reviewer, evidence bytes, stale artifact and unplanned scope
+  ---
+  duration_ms: 669.463098
+  type: 'test'
+  ...
+# Subtest: invalid evidence config fails closed, token not reused, unplanned scope denied
+ok 4 - invalid evidence config fails closed, token not reused, unplanned scope denied
+  ---
+  duration_ms: 159.865174
+  type: 'test'
+  ...
+# Subtest: tampered evidence payload refuses API projection; no raw evidence leak
+ok 5 - tampered evidence payload refuses API projection; no raw evidence leak
+  ---
+  duration_ms: 594.529205
+  type: 'test'
+  ...
+# (node:1106) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: intake requires fixture, explicit zero extra spend, bounded roles and unique scope
+ok 6 - intake requires fixture, explicit zero extra spend, bounded roles and unique scope
+  ---
+  duration_ms: 3.134481
+  type: 'test'
+  ...
+# Subtest: two independent new project fixtures, real 5.1.0 HTTP, restart and original receipt preserved
+ok 7 - two independent new project fixtures, real 5.1.0 HTTP, restart and original receipt preserved
+  ---
+  duration_ms: 1015.025439
+  type: 'test'
+  ...
+# Subtest: failed check automatically targets repair and retests fresh artifact
+ok 8 - failed check automatically targets repair and retests fresh artifact
+  ---
+  duration_ms: 827.351356
+  type: 'test'
+  ...
+# Subtest: same artifact repair stops immediately, no further role calls
+ok 9 - same artifact repair stops immediately, no further role calls
+  ---
+  duration_ms: 726.495609
+  type: 'test'
+  ...
+# Subtest: role cap pauses before review, no extra dispatch
+ok 10 - role cap pauses before review, no extra dispatch
+  ---
+  duration_ms: 623.776664
+  type: 'test'
+  ...
+# Subtest: repair cap stops changed but still failing candidate
+ok 11 - repair cap stops changed but still failing candidate
+  ---
+  duration_ms: 489.512226
+  type: 'test'
+  ...
+# Subtest: review PAUSE preserved on restart; no automatic repair
+ok 12 - review PAUSE preserved on restart; no automatic repair
+  ---
+  duration_ms: 512.190321
+  type: 'test'
+  ...
+# Subtest: unknown adapter outcome freezes durable reservation, restart cannot replay
+ok 13 - unknown adapter outcome freezes durable reservation, restart cannot replay
+  ---
+  duration_ms: 483.257903
+  type: 'test'
+  ...
+# Subtest: invalid context/reviewer response cannot mark acceptance
+ok 14 - invalid context/reviewer response cannot mark acceptance
+  ---
+  duration_ms: 588.457155
+  type: 'test'
+  ...
+# Subtest: externally mutated trusted ledger freezes workflow, unapproved scope denied
+ok 15 - externally mutated trusted ledger freezes workflow, unapproved scope denied
+  ---
+  duration_ms: 465.063312
+  type: 'test'
+  ...
+# Subtest: intake cannot change approved brief or max budget after start
+ok 16 - intake cannot change approved brief or max budget after start
+  ---
+  duration_ms: 457.206836
+  type: 'test'
+  ...
+# Subtest: one bounded run drives development, failed check, repair, retest and review
+ok 17 - one bounded run drives development, failed check, repair, retest and review
+  ---
+  duration_ms: 475.210942
+  type: 'test'
+  ...
+# Subtest: review REVISE resumes after restart and fresh candidate requires fresh checks
+ok 18 - review REVISE resumes after restart and fresh candidate requires fresh checks
+  ---
+  duration_ms: 522.188057
+  type: 'test'
+  ...
+# Subtest: concurrent invocation observes reserved state and does not dispatch duplicate role
+ok 19 - concurrent invocation observes reserved state and does not dispatch duplicate role
+  ---
+  duration_ms: 466.319895
+  type: 'test'
+  ...
+# (node:1108) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: unresolved real workflow reservation blocks rollback and activation after shutdown
+ok 20 - unresolved real workflow reservation blocks rollback and activation after shutdown
+  ---
+  duration_ms: 969.013935
+  type: 'test'
+  ...
+# Subtest: completed step and valid evidence permit rollback and reactivation, no lost state
+ok 21 - completed step and valid evidence permit rollback and reactivation, no lost state
+  ---
+  duration_ms: 838.132216
+  type: 'test'
+  ...
+# Subtest: external evidence drift blocks runtime switching
+ok 22 - external evidence drift blocks runtime switching
+  ---
+  duration_ms: 697.650024
+  type: 'test'
+  ...
+# (node:1237) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# node:internal/modules/run_main:123
+#     triggerUncaughtException(
+#     ^
+# AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+#   assert.ok(bundle&&evidence)
+#     at file:///tmp/ash022-reconstructed/generic-project-evidence/project-evidence-integration.test.mjs:2:88
+#     at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:644:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+#   generatedMessage: true,
+#   code: 'ERR_ASSERTION',
+#   actual: undefined,
+#   expected: true,
+#   operator: '=='
+# }
+# Node.js v22.16.0
+# Subtest: generic-project-evidence/project-evidence-integration.test.mjs
+not ok 4 - generic-project-evidence/project-evidence-integration.test.mjs
+  ---
+  duration_ms: 101.712063
+  type: 'test'
+  location: '/tmp/ash022-reconstructed/generic-project-evidence/project-evidence-integration.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# (node:1243) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: unique exact text patch with base and no mutation
+ok 24 - unique exact text patch with base and no mutation
+  ---
+  duration_ms: 3.140155
+  type: 'test'
+  ...
+# Subtest: fixture cannot claim product delivery, persisted evidence and original table intact
+ok 25 - fixture cannot claim product delivery, persisted evidence and original table intact
+  ---
+  duration_ms: 31.918985
+  type: 'test'
+  ...
+# Subtest: separate candidate project and same task ID remain isolated
+ok 26 - separate candidate project and same task ID remain isolated
+  ---
+  duration_ms: 23.53289
+  type: 'test'
+  ...
+# Subtest: immutable plan, reviewer separation, missing gates deny accept
+ok 27 - immutable plan, reviewer separation, missing gates deny accept
+  ---
+  duration_ms: 19.848546
+  type: 'test'
+  ...
+# Subtest: no-progress and stale base denied; new candidate clears current gates without erasing prior evidence
+ok 28 - no-progress and stale base denied; new candidate clears current gates without erasing prior evidence
+  ---
+  duration_ms: 22.14825
+  type: 'test'
+  ...
+# Subtest: NOT_RUN cannot be treated as PASS; later test on same artifact recorded
+ok 29 - NOT_RUN cannot be treated as PASS; later test on same artifact recorded
+  ---
+  duration_ms: 43.626422
+  type: 'test'
+  ...
+# Subtest: pause retained with no automatic actions
+ok 30 - pause retained with no automatic actions
+  ---
+  duration_ms: 17.165585
+  type: 'test'
+  ...
+# Subtest: tampered payload and chain gap rejected
+ok 31 - tampered payload and chain gap rejected
+  ---
+  duration_ms: 19.855457
+  type: 'test'
+  ...
+# Subtest: gate not in plan rejected
+ok 32 - gate not in plan rejected
+  ---
+  duration_ms: 17.383677
+  type: 'test'
+  ...
+# Subtest: candidate handoff requires actual supplied review and every gate, never deploys
+ok 33 - candidate handoff requires actual supplied review and every gate, never deploys
+  ---
+  duration_ms: 25.908457
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 32
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7798.010923
