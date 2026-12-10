@@ -1,0 +1,66 @@
+{
+  "baseZipSha256": "23fc554fd5bf24be0ee0066a30fc2c851fc4c6da1867467dfdf378d1a313297a",
+  "version": "5.2.10",
+  "files": [
+    {
+      "name": "completion-evidence.mjs",
+      "sha256": "eb139d0b902b1e9b23a9999784aa5af1a31d80367792948f73ee0982d710fdc1"
+    },
+    {
+      "name": "contained-capture.mjs",
+      "sha256": "83ef1ca5d0e2280bbf815b12a090a783876644080c8134a9d5620e115e7faed7"
+    },
+    {
+      "name": "defect-policy.mjs",
+      "sha256": "9b7bd9687354ea7ad66fd7f2ab63b5b35ece50b5534cf2920837ad35ddbccfb3"
+    },
+    {
+      "name": "evidence-producer.mjs",
+      "sha256": "5ab4dbe6b228896e1710591fc1da92fa1c69ff90d671bffef4b1d58996c3350b"
+    },
+    {
+      "name": "execution-profile.mjs",
+      "sha256": "5b6fbdb20b685594dda8962cf510c369f64055085bb2bed2b4e1e45edc50c292"
+    },
+    {
+      "name": "live-controller.mjs",
+      "sha256": "45b722a786845621f5efa4d14ed6ef8d8c31e8e8df1a05e397f320f5dc940e31"
+    },
+    {
+      "name": "local-validator.mjs",
+      "sha256": "e45c7630148581de29f9c44cc93182fdf230d0c8a9810fa8c0df054e4330527b"
+    },
+    {
+      "name": "native-readiness.mjs",
+      "sha256": "93c00331342c0ec55be57d3fb48f9cb4e9a6ec7a945141ca4bbcd06702dd4ad7"
+    },
+    {
+      "name": "native-roles.mjs",
+      "sha256": "744a8d12601c9a223134073be6d94bf7964e08df996f18ea54345edac536d8cf"
+    },
+    {
+      "name": "profile-binding.mjs",
+      "sha256": "edfbe980305d00fa0fa613c2fb1f10d4f292ae8f8dadc604e3c7ffee9d515b2e"
+    },
+    {
+      "name": "project-evidence.mjs",
+      "sha256": "ed990642abafa9686130cf1ffcd46baec155f1ab1f98fb04efd628e15a2adb90"
+    },
+    {
+      "name": "reconcile-report.mjs",
+      "sha256": "ee438e81b9b135620641a6040bd54244e3366504f6b4682ee0627a108ff82d67"
+    },
+    {
+      "name": "role-journal.mjs",
+      "sha256": "f99a0e8d9a342c58eb177ce95874c30152b3ab183787c136a5bd8d521c11bf6e"
+    },
+    {
+      "name": "team-release.mjs",
+      "sha256": "150eb77a41e5ea438512acb84e20b9b8f0c1e0401b3a7ddbd883cff800d1ed8b"
+    },
+    {
+      "name": "website-validator.py",
+      "sha256": "9664be5aabda7b3106768647df84329aa4a5da608635dbf2e659b723933a2a48"
+    }
+  ]
+}
