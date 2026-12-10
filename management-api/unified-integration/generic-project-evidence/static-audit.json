@@ -1,0 +1,64 @@
+{
+  "artifactSha256": "1aed32ce40a46c1ccd4615c4049c530fdbdc053ad41a73b09f5995c96c06fe27",
+  "method": "separate lxml static inspection, current CTO session; not independent QA agent",
+  "checks": [
+    {
+      "name": "document language",
+      "status": "PASS"
+    },
+    {
+      "name": "title and meta description",
+      "status": "PASS"
+    },
+    {
+      "name": "single h1 and main",
+      "status": "PASS"
+    },
+    {
+      "name": "unique ids",
+      "status": "PASS"
+    },
+    {
+      "name": "internal link targets",
+      "status": "PASS"
+    },
+    {
+      "name": "no scripts or event handlers",
+      "status": "PASS"
+    },
+    {
+      "name": "no external resource refs",
+      "status": "PASS"
+    },
+    {
+      "name": "CSP form action none",
+      "status": "PASS"
+    },
+    {
+      "name": "3 labeled controls",
+      "status": "PASS"
+    },
+    {
+      "name": "demo form no submission",
+      "status": "PASS"
+    },
+    {
+      "name": "decorative glyph hidden and visible caption",
+      "status": "PASS"
+    },
+    {
+      "name": "fictional demo disclaimer",
+      "status": "PASS"
+    }
+  ],
+  "pass": 12,
+  "fail": 0,
+  "reviewAgent": "NOT_RUN",
+  "firefox": "NOT_RUN",
+  "websiteDelivered": false,
+  "limitations": [
+    "not a WCAG audit or security penetration test",
+    "no actual form submission by design",
+    "commercial visual quality pending"
+  ]
+}

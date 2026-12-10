@@ -1,0 +1,80 @@
+TAP version 13
+# (node:2190) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: actual existing Unified Runner fixture journal coexists with two projects; restart reuses five original receipts
+ok 1 - actual existing Unified Runner fixture journal coexists with two projects; restart reuses five original receipts
+  ---
+  duration_ms: 1996.902453
+  type: 'test'
+  ...
+# (node:2191) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: unique exact text patch with base and no mutation
+ok 2 - unique exact text patch with base and no mutation
+  ---
+  duration_ms: 2.671649
+  type: 'test'
+  ...
+# Subtest: fixture cannot claim product delivery, persisted evidence and original table intact
+ok 3 - fixture cannot claim product delivery, persisted evidence and original table intact
+  ---
+  duration_ms: 32.778108
+  type: 'test'
+  ...
+# Subtest: separate candidate project and same task ID remain isolated
+ok 4 - separate candidate project and same task ID remain isolated
+  ---
+  duration_ms: 19.983598
+  type: 'test'
+  ...
+# Subtest: immutable plan, reviewer separation, missing gates deny accept
+ok 5 - immutable plan, reviewer separation, missing gates deny accept
+  ---
+  duration_ms: 41.880974
+  type: 'test'
+  ...
+# Subtest: no-progress and stale base denied; new candidate clears current gates without erasing prior evidence
+ok 6 - no-progress and stale base denied; new candidate clears current gates without erasing prior evidence
+  ---
+  duration_ms: 26.376701
+  type: 'test'
+  ...
+# Subtest: NOT_RUN cannot be treated as PASS; later test on same artifact recorded
+ok 7 - NOT_RUN cannot be treated as PASS; later test on same artifact recorded
+  ---
+  duration_ms: 43.555725
+  type: 'test'
+  ...
+# Subtest: pause retained with no automatic actions
+ok 8 - pause retained with no automatic actions
+  ---
+  duration_ms: 24.156347
+  type: 'test'
+  ...
+# Subtest: tampered payload and chain gap rejected
+ok 9 - tampered payload and chain gap rejected
+  ---
+  duration_ms: 30.525248
+  type: 'test'
+  ...
+# Subtest: gate not in plan rejected
+ok 10 - gate not in plan rejected
+  ---
+  duration_ms: 19.064998
+  type: 'test'
+  ...
+# Subtest: candidate handoff requires actual supplied review and every gate, never deploys
+ok 11 - candidate handoff requires actual supplied review and every gate, never deploys
+  ---
+  duration_ms: 28.084036
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2226.117864
