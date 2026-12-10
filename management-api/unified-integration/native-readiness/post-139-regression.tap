@@ -1,0 +1,148 @@
+TAP version 13
+# (node:8235) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: operator writes denied during bridge await; private bridge succeeds; envelope ownership persists
+ok 1 - operator writes denied during bridge await; private bridge succeeds; envelope ownership persists
+  ---
+  duration_ms: 1875.019289
+  type: 'test'
+  ...
+# Subtest: out-of-scope bridge job denied even with local permit
+ok 2 - out-of-scope bridge job denied even with local permit
+  ---
+  duration_ms: 684.617946
+  type: 'test'
+  ...
+# Subtest: failed publish does not release envelope ownership or re-run completed job
+ok 3 - failed publish does not release envelope ownership or re-run completed job
+  ---
+  duration_ms: 1059.338331
+  type: 'test'
+  ...
+# Subtest: security downgrade is denied after a remote job is bound, old release remains staged
+ok 4 - security downgrade is denied after a remote job is bound, old release remains staged
+  ---
+  duration_ms: 870.940283
+  type: 'test'
+  ...
+# Subtest: candidate manifest pin, inventory and changed payload bytes are exact; historical manifest unchanged
+ok 5 - candidate manifest pin, inventory and changed payload bytes are exact; historical manifest unchanged
+  ---
+  duration_ms: 7.813002
+  type: 'test'
+  ...
+# Subtest: unapproved base manifest refused without staging output
+ok 6 - unapproved base manifest refused without staging output
+  ---
+  duration_ms: 3.887763
+  type: 'test'
+  ...
+# Subtest: exact base manifest cannot authorize altered payloads
+ok 7 - exact base manifest cannot authorize altered payloads
+  ---
+  duration_ms: 5.599005
+  type: 'test'
+  ...
+# Subtest: three failed verified repairs require independent RCA, unrelated defect unchanged
+ok 8 - three failed verified repairs require independent RCA, unrelated defect unchanged
+  ---
+  duration_ms: 6.07732
+  type: 'test'
+  ...
+# Subtest: identical candidate immediately requires RCA; no blind retry
+ok 9 - identical candidate immediately requires RCA; no blind retry
+  ---
+  duration_ms: 0.674801
+  type: 'test'
+  ...
+# Subtest: new strategy and measurable improvement required after first RCA
+ok 10 - new strategy and measurable improvement required after first RCA
+  ---
+  duration_ms: 15.54844
+  type: 'test'
+  ...
+# Subtest: receipt, candidate, test catalogue and independent session bound; resolved recurrence retains history
+ok 11 - receipt, candidate, test catalogue and independent session bound; resolved recurrence retains history
+  ---
+  duration_ms: 1.274295
+  type: 'test'
+  ...
+# (node:8243) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: strict role/context/hash and known usage; invalid reply retains measured usage
+ok 12 - strict role/context/hash and known usage; invalid reply retains measured usage
+  ---
+  duration_ms: 26.502978
+  type: 'test'
+  ...
+# Subtest: unexpected tools and incomplete trace uncertain, QA cannot accept missing or failed evidence
+ok 13 - unexpected tools and incomplete trace uncertain, QA cannot accept missing or failed evidence
+  ---
+  duration_ms: 4.05536
+  type: 'test'
+  ...
+# Subtest: phase RM0 and eligibility checks, invalid phase or quota cannot reserve
+ok 14 - phase RM0 and eligibility checks, invalid phase or quota cannot reserve
+  ---
+  duration_ms: 56.258607
+  type: 'test'
+  ...
+# Subtest: scope denial, exact replay and independent role sessions; restart retains usage and no fixture live claim
+ok 15 - scope denial, exact replay and independent role sessions; restart retains usage and no fixture live claim
+  ---
+  duration_ms: 85.595339
+  type: 'test'
+  ...
+# Subtest: unknown result freezes globally, including after restart and fresh phase
+ok 16 - unknown result freezes globally, including after restart and fresh phase
+  ---
+  duration_ms: 109.708068
+  type: 'test'
+  ...
+# Subtest: duplicate role session freezes; known prior usage not double-counted
+ok 17 - duplicate role session freezes; known prior usage not double-counted
+  ---
+  duration_ms: 68.844896
+  type: 'test'
+  ...
+# Subtest: persisted reservation from crash cannot replay
+ok 18 - persisted reservation from crash cannot replay
+  ---
+  duration_ms: 49.480846
+  type: 'test'
+  ...
+# Subtest: native label cannot promote a synthetic adapter; Linux refuses real native factory
+ok 19 - native label cannot promote a synthetic adapter; Linux refuses real native factory
+  ---
+  duration_ms: 25.762229
+  type: 'test'
+  ...
+# (node:8281) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: real pinned runtime build, legacy receipt preserved, workflow config denied on 5.1 and explicit 5.2 activation
+ok 20 - real pinned runtime build, legacy receipt preserved, workflow config denied on 5.1 and explicit 5.2 activation
+  ---
+  duration_ms: 1236.244877
+  type: 'test'
+  ...
+# Subtest: unknown role outcome preserves frozen reservation and prevents rollback
+ok 21 - unknown role outcome preserves frozen reservation and prevents rollback
+  ---
+  duration_ms: 726.20569
+  type: 'test'
+  ...
+# Subtest: actual deterministic bridge controller and SQLite receipt with synthetic remote transport; no replay
+ok 22 - actual deterministic bridge controller and SQLite receipt with synthetic remote transport; no replay
+  ---
+  duration_ms: 1169.123336
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4691.190459

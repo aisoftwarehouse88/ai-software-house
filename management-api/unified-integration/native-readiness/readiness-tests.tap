@@ -1,0 +1,90 @@
+TAP version 13
+# (node:8861) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: exact 5.2.3 build and launcher manifest; unchanged 5.2.2 parent
+ok 1 - exact 5.2.3 build and launcher manifest; unchanged 5.2.2 parent
+  ---
+  duration_ms: 18.128353
+  type: 'test'
+  ...
+# Subtest: tampered parent and candidate inputs are rejected before output
+ok 2 - tampered parent and candidate inputs are rejected before output
+  ---
+  duration_ms: 27.183985
+  type: 'test'
+  ...
+# Subtest: non-Windows readiness does not create state, infer quota, invoke model or activate
+ok 3 - non-Windows readiness does not create state, infer quota, invoke model or activate
+  ---
+  duration_ms: 4.009415
+  type: 'test'
+  ...
+# Subtest: tool pins reject changed bytes, invalid path and config; environment stripped
+ok 4 - tool pins reject changed bytes, invalid path and config; environment stripped
+  ---
+  duration_ms: 3.340965
+  type: 'test'
+  ...
+# Subtest: containment result strict; no success for missing descendant proof, malformed or over-limit output
+ok 5 - containment result strict; no success for missing descendant proof, malformed or over-limit output
+  ---
+  duration_ms: 50.99728
+  type: 'test'
+  ...
+# Subtest: account protocol classifier refuses unknown or paid state; even positive quota is not auto-reload proof
+ok 6 - account protocol classifier refuses unknown or paid state; even positive quota is not auto-reload proof
+  ---
+  duration_ms: 37.489385
+  type: 'test'
+  ...
+# Subtest: real 5.2.3 service preserves old receipt, native hard disabled, completed workflow audited read-only
+ok 7 - real 5.2.3 service preserves old receipt, native hard disabled, completed workflow audited read-only
+  ---
+  duration_ms: 782.526827
+  type: 'test'
+  ...
+# Subtest: known receipt committed before workflow step: exact replay classification and no duplicate dispatch
+ok 8 - known receipt committed before workflow step: exact replay classification and no duplicate dispatch
+  ---
+  duration_ms: 664.15093
+  type: 'test'
+  ...
+# Subtest: unknown usage stays frozen; audit never writes or replays, even after restart
+ok 9 - unknown usage stays frozen; audit never writes or replays, even after restart
+  ---
+  duration_ms: 524.348389
+  type: 'test'
+  ...
+# Subtest: partial ledger completion classified without inventing receipt or changing prior evidence
+ok 10 - partial ledger completion classified without inventing receipt or changing prior evidence
+  ---
+  duration_ms: 529.768979
+  type: 'test'
+  ...
+# Subtest: tampered receipt cannot produce clear audit
+ok 11 - tampered receipt cannot produce clear audit
+  ---
+  duration_ms: 778.124659
+  type: 'test'
+  ...
+# Subtest: upgrade 5.2.2 completed live-scope state to 5.2.3 without replay or history modification
+ok 12 - upgrade 5.2.2 completed live-scope state to 5.2.3 without replay or history modification
+  ---
+  duration_ms: 248.941617
+  type: 'test'
+  ...
+# Subtest: unresolved 5.2.2 live state blocks 5.2.3 activation rather than bypassing journal
+ok 13 - unresolved 5.2.2 live state blocks 5.2.3 activation rather than bypassing journal
+  ---
+  duration_ms: 126.890777
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3945.317485
