@@ -1,0 +1,28 @@
+& {
+  $ErrorActionPreference='Stop'
+  try {
+    $z=Read-Host 'Full path to original RC4.6 ZIP (no quotes)'
+    if($z -notmatch '^[A-Za-z]:\\' -or $z.Substring(2).Contains(':')){throw 'invalid_local_path'}
+    if(([IO.DriveInfo]::new([IO.Path]::GetPathRoot($z))).DriveType -ne [IO.DriveType]::Fixed){throw 'not_fixed'}
+    $parents=@();$d=[IO.Directory]::GetParent([IO.Path]::GetFullPath($z));while($null -ne $d){$parents+=$d.FullName;$d=$d.Parent};[array]::Reverse($parents)
+    foreach($d in $parents){$di=Get-Item -LiteralPath $d -Force;if(!$di.PSIsContainer -or ([int]$di.Attributes -band [int][IO.FileAttributes]::ReparsePoint)){throw 'archive_ancestor'}}
+    $item=Get-Item -LiteralPath $z -Force
+    if($item.PSIsContainer -or ([int]$item.Attributes -band [int][IO.FileAttributes]::ReparsePoint)){throw 'invalid_file'}
+    $hash=(Get-FileHash -LiteralPath $z -Algorithm SHA256).Hash.ToLowerInvariant()
+    if($hash -ne '3f9d28a89535560fbb24323e34f49910837bf080a6db24d003bb479e16f0bc8b'){Write-Output 'ZIP_HASH=MISMATCH';return}
+    Write-Output 'ZIP_HASH=MATCH'
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $a=[IO.Compression.ZipFile]::OpenRead($z)
+    try {
+      $expected=@('README.txt','Start-ASH.bat','acl-only.py','config.toml','previous-windows-evidence.json','windows-profile-security.ps1','package-manifest.json')
+      $names=@($a.Entries | ForEach-Object {$_.FullName})
+      if($names.Count -ne 7 -or @($names|Sort-Object -Unique).Count -ne 7 -or @(Compare-Object ($expected|Sort-Object) ($names|Sort-Object) -CaseSensitive).Count -ne 0){throw 'archive_inventory'}
+      Write-Output 'ZIP_INVENTORY=EXACT'
+    } finally {$a.Dispose()}
+    $streams=@(Get-Item -LiteralPath $z -Stream * -ErrorAction Stop)
+    $zone=@($streams|Where-Object {$_.Stream -eq 'Zone.Identifier'})
+    Write-Output ('ZIP_ZONE_PRESENT='+($zone.Count -eq 1))
+    if($zone.Count -eq 1){$v=@(Get-Content -LiteralPath $z -Stream Zone.Identifier|Where-Object {$_ -match '^ZoneId=[0-4]$'});if($v.Count -eq 1){Write-Output ('ZIP_'+$v[0])}else{Write-Output 'ZIP_ZONE_ID=UNKNOWN'}}
+    Write-Output 'ARCHIVE_METADATA_ONLY=COMPLETE'
+  } catch {Write-Output 'ARCHIVE_METADATA_ONLY=UNKNOWN_OR_BLOCKED'}
+}

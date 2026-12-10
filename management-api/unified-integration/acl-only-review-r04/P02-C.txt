@@ -1,0 +1,102 @@
+& {
+ $ErrorActionPreference='Stop'
+ $stage='HOST_ENVIRONMENT'
+ $r=[ordered]@{schema=1;candidate='RC4.6-ACL-only';phase='P02_METADATA_ONLY';status='BLOCKED_PENDING_REVIEW';hostTrust='UNKNOWN';helperExecution='NOT_RUN';trustAuthorization='PENDING';nativeDispatch=$false;modelCalls=0;checks=[ordered]@{}}
+ function Observe([string]$name,[scriptblock]$fn){try{$r.checks[$name]= & $fn}catch{$r.checks[$name]='UNKNOWN'}}
+ function Hash([string]$p){(Get-FileHash -LiteralPath $p -Algorithm SHA256).Hash.ToLowerInvariant()}
+ function Plain([string]$p,[bool]$dir){$x=Get-Item -LiteralPath $p -Force; if(([int]$x.Attributes -band [int][IO.FileAttributes]::ReparsePoint) -or [bool]$x.PSIsContainer -ne $dir){throw 'path_type'}; $x}
+ function Ancestors([string]$p){
+   $x=[IO.Path]::GetFullPath($p);if($p -notmatch '^[A-Za-z]:\\' -or $x -notmatch '^[A-Za-z]:\\' -or $x.Substring(2).Contains(':')){throw 'path_type'}
+   if(([IO.DriveInfo]::new([IO.Path]::GetPathRoot($x))).DriveType -ne [IO.DriveType]::Fixed){throw 'not_fixed'}
+   $chain=@();while($x){$chain+= $x;$parent=[IO.Directory]::GetParent($x);if($null -eq $parent){break};$x=$parent.FullName}
+   [array]::Reverse($chain);$chain
+ }
+ function AclObservation([string]$p,[bool]$dir,[bool]$os){
+   $null=Plain $p $dir
+   $a=Get-Acl -LiteralPath $p
+   $raw=[System.Security.AccessControl.RawSecurityDescriptor]::new($a.GetSecurityDescriptorBinaryForm(),0)
+   $trusted=@($sid,'S-1-5-18','S-1-5-32-544')
+   if($os){$trusted+='S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464'}
+   if($null -eq $raw.DiscretionaryAcl -or $raw.Owner.Value -notin $trusted){return $false}
+   $danger=0x50000000 -bor 0x000d0156
+   foreach($ace in $raw.DiscretionaryAcl){
+     if($ace -isnot [System.Security.AccessControl.CommonAce] -or $ace.IsCallback -or $ace.AceType -notin @([System.Security.AccessControl.AceType]::AccessAllowed,[System.Security.AccessControl.AceType]::AccessDenied)){return $false}
+     if($ace.AceType -eq [System.Security.AccessControl.AceType]::AccessAllowed -and -not ([int]$ace.AceFlags -band [int][System.Security.AccessControl.AceFlags]::InheritOnly) -and $ace.SecurityIdentifier.Value -notin $trusted -and ([int64]$ace.AccessMask -band $danger)){return $false}
+   };$true
+ }
+ function ChainObservation([string]$p){foreach($n in (Ancestors $p)){if(!(AclObservation $n $true $true)){return 'BLOCKED'}};'OBSERVED_NO_UNTRUSTED_WRITE_ACE'}
+ function Signature([string]$p,[string]$expected){$s=Get-AuthenticodeSignature -LiteralPath $p; $publisher=$false;if($s.SignerCertificate){$publisher=$s.SignerCertificate.Subject -match $expected};[ordered]@{status=[string]$s.Status;expectedPublisherObserved=[bool]$publisher}}
+ try {
+   $identity=[Security.Principal.WindowsIdentity]::GetCurrent();$sid=$identity.User.Value;$principal=[Security.Principal.WindowsPrincipal]::new($identity)
+   $r.checks.ordinaryUser= -not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+   $r.checks.powershellVersion51=($PSVersionTable.PSVersion.Major -eq 5 -and $PSVersionTable.PSVersion.Minor -eq 1)
+   $r.checks.fullLanguage=($ExecutionContext.SessionState.LanguageMode -eq 'FullLanguage')
+   $envPattern='^(OPENAI_|CODEX_|AZURE_OPENAI_|ANTHROPIC_API_KEY|NODE_OPTIONS$|NODE_PATH$|PYTHON|PSExecutionPolicyPreference$|__COMPAT_LAYER$|COR_|CORECLR_|DOTNET_STARTUP_HOOKS$|COMPLUS_)'
+   $r.checks.alternateEnvironmentClear=(@(Get-ChildItem Env:|Where-Object {$_.Name -match $envPattern -and $_.Value}).Count -eq 0)
+   $r.checks.policy=[ordered]@{};foreach($e in Get-ExecutionPolicy -List){$r.checks.policy[[string]$e.Scope]=[string]$e.ExecutionPolicy};$r.checks.effectivePolicy=[string](Get-ExecutionPolicy)
+   if(!$r.checks.ordinaryUser -or !$r.checks.powershellVersion51 -or !$r.checks.fullLanguage -or !$r.checks.alternateEnvironmentClear -or $r.checks.policy.Count -ne 5 -or $r.checks.effectivePolicy -ne 'RemoteSigned' -or $r.checks.policy.CurrentUser -ne 'RemoteSigned' -or $r.checks.policy.MachinePolicy -ne 'Undefined' -or $r.checks.policy.UserPolicy -ne 'Undefined' -or $r.checks.policy.Process -ne 'Undefined' -or $r.checks.policy.LocalMachine -ne 'Undefined'){throw 'host_environment_blocked'}
+   $local=[Environment]::GetFolderPath([Environment+SpecialFolder]::LocalApplicationData);$userHome=[Environment]::GetFolderPath([Environment+SpecialFolder]::UserProfile);$common=[Environment]::GetFolderPath([Environment+SpecialFolder]::CommonApplicationData)
+   $osDir=[Environment]::SystemDirectory;$ps=Join-Path $osDir 'WindowsPowerShell\v1.0\powershell.exe'
+   $r.checks.knownFoldersMatch=[bool]($local -and $userHome -and $common -and $local -eq $env:LOCALAPPDATA -and $userHome -eq $env:USERPROFILE -and $common -eq $env:ProgramData -and $local.StartsWith($userHome.TrimEnd('\')+'\',[StringComparison]::OrdinalIgnoreCase) -and $osDir -eq (Join-Path $env:SystemRoot 'System32') -and (Join-Path $PSHOME 'powershell.exe') -eq $ps)
+   if(!$r.checks.knownFoldersMatch){throw 'known_folders'}
+   $stage='EXTRACTION_ANCESTOR_ACL'
+   $root=Read-Host 'Full path to NEW extracted folder (no quotes)'
+   $r.checks.extractionAncestorAcl=ChainObservation $root
+   if($r.checks.extractionAncestorAcl -ne 'OBSERVED_NO_UNTRUSTED_WRITE_ACE'){throw 'extraction_ancestors'}
+   $stage='EXACT_INVENTORY'
+   $pins=@{
+     'README.txt'='9fd1358e367b3d05ab796eba8b61525c59c18a34fa8cb2295f109c33c58d25ed'
+     'Start-ASH.bat'='d0156383c2ac531ced7ed7f2fd3a25d28fd5ae8df5693b3a832d13ad4f43f881'
+     'acl-only.py'='b9bc7d18c44d33f62ede3eb7f3b6e5c412fe50755ac9203d29da005bdbb8c535'
+     'config.toml'='3f126b1d992abf6b4563673e1e53fc5bf9a0f09fd8a3670e37a24e0f2ec16372'
+     'package-manifest.json'='f122425f6dc556bb7bf499bdf30cbfe7a95e1c6ee35d1c7fbb101a38f251db85'
+     'previous-windows-evidence.json'='d3b55b7e17d0ab17dff6a663e2152b0ffc1305c9e9c1c631b9ab21d28b43f12e'
+     'windows-profile-security.ps1'='426dde4fc27b36029e523bc986148ea4ec4f6a2af537842472b98b5f734aba01'
+   }
+   $names=@(Get-ChildItem -LiteralPath $root -Force|ForEach-Object {$_.Name})
+   $r.checks.exactInventory=($names.Count -eq 7 -and @(Compare-Object ($pins.Keys|Sort-Object) ($names|Sort-Object) -CaseSensitive).Count -eq 0)
+   if(!$r.checks.exactInventory){throw 'inventory'}
+   $r.checks.payloads=[ordered]@{}
+   $stage='PAYLOAD_METADATA'
+   foreach($name in ($pins.Keys|Sort-Object)){
+     $p=Join-Path $root $name;$null=Plain $p $false
+     $safe=AclObservation $p $false $true
+     if(!$safe){throw 'file_acl'}
+     $match=(Hash $p) -eq $pins[$name]
+     if(!$match){$r.checks.payloads[$name]=@{hashMatch=$false};throw 'payload_hash'}
+     $st=@(Get-Item -LiteralPath $p -Stream *)
+     $onlyExpected=@($st|Where-Object {$_.Stream -notin @(':$DATA','Zone.Identifier')}).Count -eq 0
+     $zone=@($st|Where-Object {$_.Stream -eq 'Zone.Identifier'});$zoneId='ABSENT'
+     if($zone.Count -eq 1){$v=@(Get-Content -LiteralPath $p -Stream Zone.Identifier|Where-Object {$_ -match '^ZoneId=[0-4]$'});$zoneId=if($v.Count -eq 1){$v[0]}else{'UNKNOWN'}}
+     $links='UNKNOWN'
+     try{$fs=Join-Path $osDir 'fsutil.exe';$fSig=Signature $fs 'Microsoft';if($fSig.status -eq 'Valid' -and $fSig.expectedPublisherObserved){$list=@(& $fs hardlink list $p 2>$null);if($LASTEXITCODE -eq 0){$links=if($list.Count -eq 1 -and $list[0] -match '^\\'){'SINGLE_OBSERVED'}else{'BLOCKED_OR_UNKNOWN'}}}}catch{}
+     $r.checks.payloads[$name]=@{hashMatch=$true;aclObserved=$safe;expectedStreamsOnly=$onlyExpected;zone=$zoneId;links=$links}
+     if(!$onlyExpected -or $links -ne 'SINGLE_OBSERVED'){throw 'stream_or_link_uncertain'}
+   }
+   $stage='HELPER_SIGNATURE'
+   $helper=Join-Path $root 'windows-profile-security.ps1'
+   $hs=Get-AuthenticodeSignature -LiteralPath $helper;$r.checks.helperSignature=[string]$hs.Status # no publisher claim for unsigned project helper
+   $r.checks.extractionDirectoryAds='UNKNOWN_PS51_DIRECTORY_STREAM_LIMIT' # do not infer from file ADS checks
+   $stage='TOOL_METADATA'
+   $python=Join-Path $local 'Programs\Python\Python314\python.exe'
+   Observe 'pythonInstallAncestorAcl' {ChainObservation ([IO.Path]::GetDirectoryName($python))}
+   Observe 'pythonExe' {if($r.checks.pythonInstallAncestorAcl -ne 'OBSERVED_NO_UNTRUSTED_WRITE_ACE'){throw 'acl'}; $null=Plain $python $false;if(!(AclObservation $python $false $true)){throw 'acl'};[ordered]@{hashMatch=((Hash $python) -eq '03168c01b7b7491423350e82c26fee71f35b43694d1319d3c668bda6903a0c38');signature=(Signature $python 'Python Software Foundation')}}
+   Observe 'pythonCoreDll' {if($r.checks.pythonInstallAncestorAcl -ne 'OBSERVED_NO_UNTRUSTED_WRITE_ACE'){throw 'acl'};$p=Join-Path ([IO.Path]::GetDirectoryName($python)) 'python314.dll';$null=Plain $p $false;if(!(AclObservation $p $false $true)){throw 'acl'};[ordered]@{hash=(Hash $p);signature=(Signature $p 'Python Software Foundation')}}
+   Observe 'powershellAncestorAcl' {ChainObservation ([IO.Path]::GetDirectoryName($ps))}
+   Observe 'powershellExe' {if($r.checks.powershellAncestorAcl -ne 'OBSERVED_NO_UNTRUSTED_WRITE_ACE'){throw 'acl'};$null=Plain $ps $false;if(!(AclObservation $ps $false $true)){throw 'acl'};$sig=Signature $ps 'Microsoft';[ordered]@{signature=$sig;observedHash=(Hash $ps)}}
+   $r.checks.osCoreDlls=[ordered]@{};foreach($n in @('kernel32.dll','advapi32.dll','shell32.dll','ole32.dll')){try{$p=Join-Path $osDir $n;$null=Plain $p $false;if(!(AclObservation $p $false $true)){throw 'acl'};$r.checks.osCoreDlls[$n]=Signature $p 'Microsoft'}catch{$r.checks.osCoreDlls[$n]='UNKNOWN'}}
+   $r.checks.psModuleManifests=[ordered]@{};foreach($n in @('Microsoft.PowerShell.Management','Microsoft.PowerShell.Security','Microsoft.PowerShell.Utility')){try{$d=Join-Path $PSHOME ('Modules\'+$n);if((ChainObservation $d) -ne 'OBSERVED_NO_UNTRUSTED_WRITE_ACE'){throw 'acl'};$p=Join-Path $d ($n+'.psd1');$null=Plain $p $false;if(!(AclObservation $p $false $true)){throw 'acl'};$r.checks.psModuleManifests[$n]=@{hash=(Hash $p);signature=(Signature $p 'Microsoft')}}catch{$r.checks.psModuleManifests[$n]='UNKNOWN'}}
+   $r.checks.pythonFullDependencyProvenance='UNKNOWN_REVIEW_REQUIRED';$r.checks.osAndModuleFullDependencyProvenance='UNKNOWN_REVIEW_REQUIRED'
+   $stage='RUNNER_AND_STATE_METADATA'
+   Observe 'otherKnownRunnerNamesClear' {@(Get-Process|Where-Object {$_.Id -ne $PID -and $_.ProcessName -match '^(codex(?:-.*)?|node|python(?:w|[0-9.]*)?|py|powershell|pwsh)$'}).Count -eq 0}
+   Observe 'localAppDataAncestorAcl' {ChainObservation $local}
+   Observe 'oldStateMetadataOnly' {
+     $h=Join-Path $userHome 'AI-Software-House\unified-v1-acceptance';$state=Join-Path $h 'state';if((ChainObservation $h) -ne 'OBSERVED_NO_UNTRUSTED_WRITE_ACE' -or (ChainObservation $state) -ne 'OBSERVED_NO_UNTRUSTED_WRITE_ACE'){throw 'acl'}
+     function Absent([string]$p){try{$null=Get-Item -LiteralPath $p -Force -ErrorAction Stop;return $false}catch [System.Management.Automation.ItemNotFoundException]{return $true}}
+     $db=Join-Path $state 'release-control.sqlite';$null=Plain $db $false
+     [ordered]@{oldLockAbsent=(Absent (Join-Path $h 'instance.lock'));walAbsent=(Absent ($db+'-wal'));shmAbsent=(Absent ($db+'-shm'));journalAbsent=(Absent ($db+'-journal'));pocLeaseAbsent=(Absent (Join-Path $local 'ASH-ACL-POC-lease'))}
+   }
+   $r.checks.offlineInterval='NOT_RUN';$r.checks.noConcurrentAccess='PENDING_OPERATOR_AND_REVIEWER';$r.checks.collection='COMPLETE_METADATA_ONLY'
+ } catch {$r.checks.collection='UNKNOWN_OR_BLOCKED';$r.checks.remaining='NOT_RUN';$r.checks.failureStage=$stage;$kind=$_.Exception.GetType().Name;$r.checks.failureType=if($kind -cin @('InvalidCastException','UnauthorizedAccessException','ItemNotFoundException','IOException','RuntimeException','MethodInvocationException')){$kind}else{'OTHER'}}
+ $r|ConvertTo-Json -Depth 8
+}
