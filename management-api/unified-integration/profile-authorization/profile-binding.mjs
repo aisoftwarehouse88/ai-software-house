@@ -1,0 +1,13 @@
+// Native grants are process-local, never accepted from HTTP, disk or a caller's booleans.
+// This candidate has no approved issuer. New reviewed release required for real authentication/dispatch.
+import path from 'node:path';import {createHash} from 'node:crypto';import {CONFIG_PIN,inspectProfile} from './execution-profile.mjs';
+const check=(x,m)=>{if(!x)throw Error(m)},sha=b=>createHash('sha256').update(b).digest('hex'),hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x),uuid=x=>typeof x==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(x);
+const exact=(x,ks)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).sort().join('|')===ks.slice().sort().join('|');
+export const PROFILE_NATIVE_APPROVED=false;
+const approved=new WeakMap(); // intentionally no issuance in this release
+export function bindingPlan({profileId,configPin,pythonPin,codexPin,evidencePin,authorizationId,issuedAt,expiresAt}={}){check(uuid(profileId)&&configPin===CONFIG_PIN&&[pythonPin,codexPin,evidencePin].every(hex)&&uuid(authorizationId)&&Number.isSafeInteger(issuedAt)&&Number.isSafeInteger(expiresAt)&&expiresAt>issuedAt&&expiresAt-issuedAt<=45*60*1000,'invalid_profile_binding');const spec={profileId,configPin,pythonPin,codexPin,evidencePin,authorizationId,issuedAt,expiresAt};return Object.freeze({...spec,bindingPin:sha(JSON.stringify(spec))});}
+export function bindingMatches(b,expected,now=Date.now()){try{const {bindingPin,...spec}=b;return exact(b,['profileId','configPin','pythonPin','codexPin','evidencePin','authorizationId','issuedAt','expiresAt','bindingPin'])&&bindingPlan(spec).bindingPin===bindingPin&&b.profileId===expected.profileId&&b.configPin===expected.configPin&&b.pythonPin===expected.pythonPin&&b.codexPin===expected.codexPin&&b.evidencePin===expected.evidencePin&&b.authorizationId===expected.authorizationId&&now>=b.issuedAt&&now<b.expiresAt}catch{return false}}
+export function requireProfileDispatch(auth){check(PROFILE_NATIVE_APPROVED&&process.platform==='win32'&&approved.has(auth),'profile_native_dispatch_not_approved');const g=approved.get(auth);check(bindingMatches(g.binding,g.expected),'profile_binding_invalid_or_expired');const p=inspectProfile(process.env.LOCALAPPDATA,g.binding.profileId);check(p.configPin===g.binding.configPin&&p.home===g.home&&path.isAbsolute(p.home),'profile_binding_changed');return g;}
+export function profileEligibility(){return {subscriptionAllowanceAttested:false,processClear:false,noPaidCredits:false,autoReloadOff:false,accountAttested:false}}
+// Only a branded approval can inject CODEX_HOME. No ambient or arbitrary caller-supplied profile.
+export function boundEnvironment(safe,auth){const g=requireProfileDispatch(auth);return {...safe,CODEX_HOME:g.home};}

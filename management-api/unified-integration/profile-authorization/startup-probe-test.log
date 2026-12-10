@@ -1,0 +1,10 @@
+test_invalid_json_never_passes (__main__.Tests.test_invalid_json_never_passes) ... ok
+test_no_raw_auth_or_path (__main__.Tests.test_no_raw_auth_or_path) ... ok
+test_nonzero_never_passes (__main__.Tests.test_nonzero_never_passes) ... ok
+test_only_known_shape_not_values (__main__.Tests.test_only_known_shape_not_values) ... ok
+test_output_limit (__main__.Tests.test_output_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK

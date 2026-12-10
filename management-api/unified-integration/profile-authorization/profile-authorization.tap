@@ -1,0 +1,66 @@
+TAP version 13
+# (node:2110) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: account binding rejects a different profile, authorization generation, tool hash or expiry
+ok 1 - account binding rejects a different profile, authorization generation, tool hash or expiry
+  ---
+  duration_ms: 1.683969
+  type: 'test'
+  ...
+# Subtest: binding plans cannot issue native grants or inject a CODEX_HOME
+ok 2 - binding plans cannot issue native grants or inject a CODEX_HOME
+  ---
+  duration_ms: 1.138382
+  type: 'test'
+  ...
+# Subtest: old unbound and forged native adapter factories both fail before subprocess access
+ok 3 - old unbound and forged native adapter factories both fail before subprocess access
+  ---
+  duration_ms: 0.44043
+  type: 'test'
+  ...
+# Subtest: local security diagnostic is exact and cannot promote an unknown ACL or policy
+ok 4 - local security diagnostic is exact and cannot promote an unknown ACL or policy
+  ---
+  duration_ms: 0.286601
+  type: 'test'
+  ...
+# Subtest: account onboarding requires ACL and local managed check and still forbids login
+ok 5 - account onboarding requires ACL and local managed check and still forbids login
+  ---
+  duration_ms: 0.278133
+  type: 'test'
+  ...
+# Subtest: redacted startup shape cannot contain secrets or assert verified managed configuration
+ok 6 - redacted startup shape cannot contain secrets or assert verified managed configuration
+  ---
+  duration_ms: 0.237328
+  type: 'test'
+  ...
+# Subtest: candidate facade preserves exact prior report, blocks Linux without creating state
+ok 7 - candidate facade preserves exact prior report, blocks Linux without creating state
+  ---
+  duration_ms: 12.070392
+  type: 'test'
+  ...
+# Subtest: actual service native composition remains disabled even with a forged grant
+ok 8 - actual service native composition remains disabled even with a forged grant
+  ---
+  duration_ms: 1.280874
+  type: 'test'
+  ...
+# Subtest: reproducible package full inventory and previous report pin; tampered ACL helper rejected
+ok 9 - reproducible package full inventory and previous report pin; tampered ACL helper rejected
+  ---
+  duration_ms: 1174.817138
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1344.669587
