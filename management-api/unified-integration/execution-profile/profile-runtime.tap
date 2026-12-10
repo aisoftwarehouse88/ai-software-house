@@ -1,0 +1,66 @@
+TAP version 13
+# (node:906) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: fresh profile has only exact pinned configuration and no authentication or personal config copy
+ok 1 - fresh profile has only exact pinned configuration and no authentication or personal config copy
+  ---
+  duration_ms: 7.119888
+  type: 'test'
+  ...
+# Subtest: new account profile is independent; earlier profile retained without copying its auth
+ok 2 - new account profile is independent; earlier profile retained without copying its auth
+  ---
+  duration_ms: 21.129579
+  type: 'test'
+  ...
+# Subtest: config edits, unknown plugin files and path escape fail closed
+ok 3 - config edits, unknown plugin files and path escape fail closed
+  ---
+  duration_ms: 3.944473
+  type: 'test'
+  ...
+# Subtest: symlink and hardlink profile files denied
+ok 4 - symlink and hardlink profile files denied
+  ---
+  duration_ms: 3.865374
+  type: 'test'
+  ...
+# Subtest: exact previous Windows evidence is preserved, tampering denied
+ok 5 - exact previous Windows evidence is preserved, tampering denied
+  ---
+  duration_ms: 0.459664
+  type: 'test'
+  ...
+# Subtest: redacted diagnostics schema denies arbitrary raw errors and false eligibility
+ok 6 - redacted diagnostics schema denies arbitrary raw errors and false eligibility
+  ---
+  duration_ms: 0.287703
+  type: 'test'
+  ...
+# Subtest: candidate manifest and parent integrity, account-only facade no provider dispatch on Linux
+ok 7 - candidate manifest and parent integrity, account-only facade no provider dispatch on Linux
+  ---
+  duration_ms: 4.956042
+  type: 'test'
+  ...
+# Subtest: deterministic rebuild, tampered parent rejected
+ok 8 - deterministic rebuild, tampered parent rejected
+  ---
+  duration_ms: 19.964848
+  type: 'test'
+  ...
+# Subtest: actual 5.2.5 to 5.2.6 service lifecycle preserves isolated historical fixture receipt and denies native assembly
+ok 9 - actual 5.2.5 to 5.2.6 service lifecycle preserves isolated historical fixture receipt and denies native assembly
+  ---
+  duration_ms: 676.482102
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 843.005709

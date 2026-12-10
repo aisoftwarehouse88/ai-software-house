@@ -1,0 +1,17 @@
+test_environment_isolated (__main__.Tests.test_environment_isolated) ... ok
+test_eof_and_nonzero_exit (__main__.Tests.test_eof_and_nonzero_exit) ... ok
+test_exact_read_only_protocol (__main__.Tests.test_exact_read_only_protocol) ... ok
+test_identity_change_discards_snapshot (__main__.Tests.test_identity_change_discards_snapshot) ... ok
+test_identity_mismatch_stops_quota (__main__.Tests.test_identity_mismatch_stops_quota) ... ok
+test_mismatched_bucket_or_expired_reset (__main__.Tests.test_mismatched_bucket_or_expired_reset) ... ok
+test_missing_feature_denied (__main__.Tests.test_missing_feature_denied) ... ok
+test_missing_quota_or_credit_not_assumed (__main__.Tests.test_missing_quota_or_credit_not_assumed) ... ok
+test_provider_errors_are_redacted (__main__.Tests.test_provider_errors_are_redacted) ... ok
+test_real_synthetic_stdio_process (__main__.Tests.test_real_synthetic_stdio_process) ... ok
+test_server_requests_rejected (__main__.Tests.test_server_requests_rejected) ... ok
+test_unsafe_config_blocks_before_account (__main__.Tests.test_unsafe_config_blocks_before_account) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.124s
+
+OK
