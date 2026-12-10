@@ -1,0 +1,248 @@
+{
+  "artifactSha256": "1aed32ce40a46c1ccd4615c4049c530fdbdc053ad41a73b09f5995c96c06fe27",
+  "servedVia": "HTTP navigation blocked by environment; Playwright set_content on blank document using exact local bytes, no live deployment; network requests blocked",
+  "summary": {
+    "PASS": 32,
+    "FAIL": 0,
+    "NOT_RUN": 1
+  },
+  "results": [
+    {
+      "name": "Chromium 1280 headings and title",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Chromium 1280 responsive layout",
+      "status": "PASS",
+      "evidence": {
+        "scroll": 1280,
+        "client": 1280,
+        "copy": 807.921875,
+        "illustration": 230.390625
+      }
+    },
+    {
+      "name": "Chromium 1280 labels, typing and disclosure",
+      "status": "PASS",
+      "evidence": {
+        "labels": 3
+      }
+    },
+    {
+      "name": "Chromium 1280 anchor navigation",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Chromium 1280 keyboard focus",
+      "status": "PASS",
+      "evidence": {
+        "focused": 11
+      }
+    },
+    {
+      "name": "Chromium 1280 no transmission or JS error",
+      "status": "PASS",
+      "evidence": {
+        "externalRequests": 0,
+        "pageErrors": 0
+      }
+    },
+    {
+      "name": "Chromium 1280 decorative glyph contrast",
+      "status": "PASS",
+      "evidence": {
+        "ratio": 14.113770128848245,
+        "rows": 5
+      }
+    },
+    {
+      "name": "Chromium 1280 accessibility tree",
+      "status": "PASS",
+      "evidence": {
+        "captionExposed": true,
+        "glyphExposed": false
+      }
+    },
+    {
+      "name": "Chromium 768 headings and title",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Chromium 768 responsive layout",
+      "status": "PASS",
+      "evidence": {
+        "scroll": 768,
+        "client": 768,
+        "copy": -92.515625,
+        "illustration": -597.0625
+      }
+    },
+    {
+      "name": "Chromium 768 labels, typing and disclosure",
+      "status": "PASS",
+      "evidence": {
+        "labels": 3
+      }
+    },
+    {
+      "name": "Chromium 768 anchor navigation",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Chromium 768 keyboard focus",
+      "status": "PASS",
+      "evidence": {
+        "focused": 11
+      }
+    },
+    {
+      "name": "Chromium 768 no transmission or JS error",
+      "status": "PASS",
+      "evidence": {
+        "externalRequests": 0,
+        "pageErrors": 0
+      }
+    },
+    {
+      "name": "Chromium 768 decorative glyph contrast",
+      "status": "PASS",
+      "evidence": {
+        "ratio": 14.113770128848245,
+        "rows": 5
+      }
+    },
+    {
+      "name": "Chromium 768 accessibility tree",
+      "status": "PASS",
+      "evidence": {
+        "captionExposed": true,
+        "glyphExposed": false
+      }
+    },
+    {
+      "name": "Chromium 375 headings and title",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Chromium 375 responsive layout",
+      "status": "PASS",
+      "evidence": {
+        "scroll": 375,
+        "client": 375,
+        "copy": -332.4375,
+        "illustration": -308.4375
+      }
+    },
+    {
+      "name": "Chromium 375 labels, typing and disclosure",
+      "status": "PASS",
+      "evidence": {
+        "labels": 3
+      }
+    },
+    {
+      "name": "Chromium 375 anchor navigation",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Chromium 375 keyboard focus",
+      "status": "PASS",
+      "evidence": {
+        "focused": 12
+      }
+    },
+    {
+      "name": "Chromium 375 no transmission or JS error",
+      "status": "PASS",
+      "evidence": {
+        "externalRequests": 0,
+        "pageErrors": 0
+      }
+    },
+    {
+      "name": "Chromium 375 decorative glyph contrast",
+      "status": "PASS",
+      "evidence": {
+        "ratio": 14.113770128848245,
+        "rows": 5
+      }
+    },
+    {
+      "name": "Chromium 375 accessibility tree",
+      "status": "PASS",
+      "evidence": {
+        "captionExposed": true,
+        "glyphExposed": false
+      }
+    },
+    {
+      "name": "Chromium 320 headings and title",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Chromium 320 responsive layout",
+      "status": "PASS",
+      "evidence": {
+        "scroll": 320,
+        "client": 320,
+        "copy": -358.4375,
+        "illustration": -334.4375
+      }
+    },
+    {
+      "name": "Chromium 320 labels, typing and disclosure",
+      "status": "PASS",
+      "evidence": {
+        "labels": 3
+      }
+    },
+    {
+      "name": "Chromium 320 anchor navigation",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Chromium 320 keyboard focus",
+      "status": "PASS",
+      "evidence": {
+        "focused": 11
+      }
+    },
+    {
+      "name": "Chromium 320 no transmission or JS error",
+      "status": "PASS",
+      "evidence": {
+        "externalRequests": 0,
+        "pageErrors": 0
+      }
+    },
+    {
+      "name": "Chromium 320 decorative glyph contrast",
+      "status": "PASS",
+      "evidence": {
+        "ratio": 14.113770128848245,
+        "rows": 5
+      }
+    },
+    {
+      "name": "Chromium 320 accessibility tree",
+      "status": "PASS",
+      "evidence": {
+        "captionExposed": true,
+        "glyphExposed": false
+      }
+    },
+    {
+      "name": "Firefox",
+      "status": "NOT_RUN",
+      "reason": "browser binary unavailable"
+    }
+  ]
+}

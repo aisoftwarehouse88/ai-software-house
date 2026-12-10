@@ -1,0 +1,48 @@
+TAP version 13
+# (node:1345) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: pinned package integrity
+ok 1 - pinned package integrity
+  ---
+  duration_ms: 54.552033
+  type: 'test'
+  ...
+# Subtest: exact replay retains PAUSE, four original role receipts, no inference, exactly two changes and fixed artifact
+ok 2 - exact replay retains PAUSE, four original role receipts, no inference, exactly two changes and fixed artifact
+  ---
+  duration_ms: 87.175295
+  type: 'test'
+  ...
+# Subtest: modified RC1 report rejected
+ok 3 - modified RC1 report rejected
+  ---
+  duration_ms: 9.579074
+  type: 'test'
+  ...
+# Subtest: modified Mentor report rejected
+ok 4 - modified Mentor report rejected
+  ---
+  duration_ms: 8.798902
+  type: 'test'
+  ...
+# Subtest: patch leaves input unchanged, refuses repeated patch and absent expected targets
+ok 5 - patch leaves input unchanged, refuses repeated patch and absent expected targets
+  ---
+  duration_ms: 1.649637
+  type: 'test'
+  ...
+# Subtest: duplicate matching disclosure refuses patch
+ok 6 - duplicate matching disclosure refuses patch
+  ---
+  duration_ms: 0.594348
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 255.531387

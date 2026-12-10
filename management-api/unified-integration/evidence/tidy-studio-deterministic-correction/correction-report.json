@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "mode": "offline_deterministic_candidate",
+  "status": "CANDIDATE_BROWSER_AND_INDEPENDENT_REVIEW_PENDING",
+  "originalReport": "a80e364859daba3f36ce5b001e6929f8f91bfe6a4ef8b184dda107cd780ad4e7",
+  "mentorReport": "7bfc20edfdaf5ada20adb8b7e5fe4aac2777e0e445bb90d6c3c94586cc1625a1",
+  "originalState": "RCA_REQUIRED",
+  "mentorState": "RCA_PAUSED",
+  "originalUsage": {
+    "input": 69639,
+    "cachedInput": 0,
+    "output": 3082,
+    "total": 72721,
+    "unknownReceipts": 0
+  },
+  "recoveryUsage": {
+    "input": 22476,
+    "cachedInput": 0,
+    "output": 361,
+    "total": 22837,
+    "unknownReceipts": 0
+  },
+  "actualNewModelCalls": 0,
+  "historyReplay": "PASS",
+  "reconstructedJournalUnchanged": true,
+  "founderDatabaseAccessed": false,
+  "sourceSha256": "a818e6bd67c3b34f9c359b5180d0ca9d734e11a612994ec292bc43be1a3dec75",
+  "release": "72fa977d32af18b10a6513ef37f2fbd4f9f3ef27f2633e8f92ea609b55c944eb",
+  "trace": [
+    {
+      "seq": 1,
+      "strategy": "targeted_page_repair_preserve_approved_design",
+      "strategySource": "pinned RC1 local-acceptance.mjs context() and verified contextHash",
+      "contextHash": "aa6443ec7f8a162bb358856cd722d001f3023a6307aafc1354ff205a59593111",
+      "receiptHash": "5c4e784eba39c604d33f77071b110db748b54908e30b931d6bad670aac840d46",
+      "inputSpecSha256": "8a46620687967d37648cbad08efc69df7e832d9edeaed261de7746dc33ba9bb6",
+      "outputSpecSha256": "b86056b862a00e143b28ff55bdf113d72a4e3c1dac898d5971ba40ee723a8fb7",
+      "inputHtmlSha256": "0df169a5267cef5187eff90518e5ca0ed9a46522d4b5d21ff80a1eb9f5bd6437",
+      "outputHtmlSha256": "3d9c9eadb38b4807f50c7cf37d580056ed3e8a74b336f62023ce44ac11e70475",
+      "findings": [
+        {
+          "severity": "major",
+          "location": "contact_clarity",
+          "issue": "Preserve all three labeled demo fields, no submission, exact visible prototype disclosure, both hero links and the contact return link."
+        },
+        {
+          "severity": "major",
+          "location": "accessibility",
+          "issue": "Preserve the decorative glyph container using the supported feature pattern and a separate readable caption."
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "strategy": "targeted_page_repair_preserve_approved_design",
+      "strategySource": "pinned RC1 local-acceptance.mjs context() and verified contextHash",
+      "contextHash": "a3859acbc1b412f10f5ed1c97aa318fd4524e9921df2074a5e5b806cbc812549",
+      "receiptHash": "f216e89ee7feaefd3c5a90ddadffd59c92056bc00dd31c2890f218df56accf51",
+      "inputSpecSha256": "b86056b862a00e143b28ff55bdf113d72a4e3c1dac898d5971ba40ee723a8fb7",
+      "outputSpecSha256": "b86056b862a00e143b28ff55bdf113d72a4e3c1dac898d5971ba40ee723a8fb7",
+      "inputHtmlSha256": "3d9c9eadb38b4807f50c7cf37d580056ed3e8a74b336f62023ce44ac11e70475",
+      "outputHtmlSha256": "3d9c9eadb38b4807f50c7cf37d580056ed3e8a74b336f62023ce44ac11e70475",
+      "findings": [
+        {
+          "severity": "major",
+          "location": "contact_clarity",
+          "issue": "Preserve all three labeled demo fields, no submission, exact visible prototype disclosure, both hero links and the contact return link."
+        },
+        {
+          "severity": "major",
+          "location": "accessibility",
+          "issue": "Preserve the decorative glyph container using the supported feature pattern and a separate readable caption."
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "strategy": "targeted_page_repair_preserve_approved_design",
+      "strategySource": "pinned RC1 local-acceptance.mjs context() and verified contextHash",
+      "contextHash": "67b4befa11c12c3abc8debfa5cead2281fb1dba779dfaa93bb758591dafcaad6",
+      "receiptHash": "eae711c2b7d91b5570e7885c8ddaad5f4e193541027ddab605a81c4da0f6a983",
+      "inputSpecSha256": "b86056b862a00e143b28ff55bdf113d72a4e3c1dac898d5971ba40ee723a8fb7",
+      "outputSpecSha256": "b86056b862a00e143b28ff55bdf113d72a4e3c1dac898d5971ba40ee723a8fb7",
+      "inputHtmlSha256": "3d9c9eadb38b4807f50c7cf37d580056ed3e8a74b336f62023ce44ac11e70475",
+      "outputHtmlSha256": "3d9c9eadb38b4807f50c7cf37d580056ed3e8a74b336f62023ce44ac11e70475",
+      "findings": [
+        {
+          "severity": "major",
+          "location": "contact_clarity",
+          "issue": "Preserve all three labeled demo fields, no submission, exact visible prototype disclosure, both hero links and the contact return link."
+        },
+        {
+          "severity": "major",
+          "location": "accessibility",
+          "issue": "Preserve the decorative glyph container using the supported feature pattern and a separate readable caption."
+        }
+      ]
+    }
+  ],
+  "patch": {
+    "strategy": "deterministic_exact_contract_correction",
+    "edits": [
+      {
+        "path": "hero.nodes[1].children[0].children[1].children[0]",
+        "rule": "supported_decorative_glyph",
+        "before": " ╲  │ ⊞   │",
+        "after": " ╲  │ ┼   │"
+      },
+      {
+        "path": "contact.nodes[0].children[1].children[0]",
+        "rule": "exact_disclosure",
+        "before": "Inquiry submission is unavailable in this demo. Use sample details to try the form.",
+        "after": "Inquiry submission is unavailable in this prototype. Use sample details to try the form."
+      }
+    ],
+    "inputSpecSha256": "b86056b862a00e143b28ff55bdf113d72a4e3c1dac898d5971ba40ee723a8fb7",
+    "outputSpecSha256": "f8d8d676d3da5fde604f112d89d8899c8cf979835647e52bd6e8b894e44ced4c",
+    "inputHtmlSha256": "3d9c9eadb38b4807f50c7cf37d580056ed3e8a74b336f62023ce44ac11e70475",
+    "outputHtmlSha256": "1aed32ce40a46c1ccd4615c4049c530fdbdc053ad41a73b09f5995c96c06fe27",
+    "findingsBefore": [
+      {
+        "severity": "major",
+        "location": "contact_clarity",
+        "issue": "Preserve all three labeled demo fields, no submission, exact visible prototype disclosure, both hero links and the contact return link."
+      },
+      {
+        "severity": "major",
+        "location": "accessibility",
+        "issue": "Preserve the decorative glyph container using the supported feature pattern and a separate readable caption."
+      }
+    ],
+    "findingsAfter": []
+  },
+  "independentReview": "NOT_RUN",
+  "browserQA": "NOT_RUN",
+  "sourcePromoted": false,
+  "websiteDelivered": false
+}

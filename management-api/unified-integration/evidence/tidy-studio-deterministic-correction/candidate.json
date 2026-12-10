@@ -1,0 +1,365 @@
+{
+  "title": "Tidy Studio | Home Cleaning",
+  "description": "Explore routine home cleaning and one-time resets, see how to plan a visit, and try the demo inquiry form.",
+  "sections": [
+    {
+      "id": "hero",
+      "nodes": [
+        {
+          "tag": "div",
+          "classes": [
+            "stack"
+          ],
+          "href": null,
+          "children": [
+            {
+              "tag": "p",
+              "classes": [
+                "eyebrow"
+              ],
+              "href": null,
+              "children": [
+                "Tidy Studio"
+              ]
+            },
+            {
+              "tag": "h1",
+              "classes": [],
+              "href": null,
+              "children": [
+                "Home cleaning for everyday upkeep and fresh starts"
+              ]
+            },
+            {
+              "tag": "p",
+              "classes": [
+                "lead"
+              ],
+              "href": null,
+              "children": [
+                "Set up routine visits for the rooms you use most, or choose a one-time reset for spaces that need extra attention."
+              ]
+            },
+            {
+              "tag": "div",
+              "classes": [],
+              "href": null,
+              "children": [
+                {
+                  "tag": "a",
+                  "classes": [
+                    "button"
+                  ],
+                  "href": "#contact",
+                  "children": [
+                    "Request a cleaning"
+                  ]
+                },
+                {
+                  "tag": "a",
+                  "classes": [
+                    "button-secondary"
+                  ],
+                  "href": "#services",
+                  "children": [
+                    "Explore services"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "classes": [
+            "panel",
+            "center"
+          ],
+          "href": null,
+          "children": [
+            {
+              "tag": "div",
+              "classes": [
+                "feature"
+              ],
+              "href": null,
+              "children": [
+                {
+                  "tag": "div",
+                  "classes": [],
+                  "href": null,
+                  "children": [
+                    "☀   ╭─────╮"
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "classes": [],
+                  "href": null,
+                  "children": [
+                    " ╲  │ ┼   │"
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "classes": [],
+                  "href": null,
+                  "children": [
+                    "    │   • │"
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "classes": [],
+                  "href": null,
+                  "children": [
+                    "────┴─────┴────"
+                  ]
+                },
+                {
+                  "tag": "div",
+                  "classes": [],
+                  "href": null,
+                  "children": [
+                    "    ╱ ▱▱▱ ╲"
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "p",
+              "classes": [
+                "quiet"
+              ],
+              "href": null,
+              "children": [
+                "Afternoon sun across the front step"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "nodes": [
+        {
+          "tag": "h2",
+          "classes": [
+            "section-head"
+          ],
+          "href": null,
+          "children": [
+            "Cleaning services"
+          ]
+        },
+        {
+          "tag": "div",
+          "classes": [
+            "grid"
+          ],
+          "href": null,
+          "children": [
+            {
+              "tag": "article",
+              "classes": [
+                "card",
+                "stack"
+              ],
+              "href": null,
+              "children": [
+                {
+                  "tag": "h3",
+                  "classes": [],
+                  "href": null,
+                  "children": [
+                    "Routine cleaning"
+                  ]
+                },
+                {
+                  "tag": "p",
+                  "classes": [],
+                  "href": null,
+                  "children": [
+                    "Recurring visits to keep up with floors, surfaces, kitchens, and bathrooms."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "article",
+              "classes": [
+                "card",
+                "stack"
+              ],
+              "href": null,
+              "children": [
+                {
+                  "tag": "h3",
+                  "classes": [],
+                  "href": null,
+                  "children": [
+                    "One-time reset"
+                  ]
+                },
+                {
+                  "tag": "p",
+                  "classes": [],
+                  "href": null,
+                  "children": [
+                    "A single visit to catch up after a busy stretch or get ready for guests. Choose the rooms and surfaces to focus on."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "process",
+      "nodes": [
+        {
+          "tag": "h2",
+          "classes": [
+            "section-head"
+          ],
+          "href": null,
+          "children": [
+            "How to plan a visit"
+          ]
+        },
+        {
+          "tag": "ol",
+          "classes": [
+            "steps"
+          ],
+          "href": null,
+          "children": [
+            {
+              "tag": "li",
+              "classes": [],
+              "href": null,
+              "children": [
+                {
+                  "tag": "h3",
+                  "classes": [],
+                  "href": null,
+                  "children": [
+                    "Choose a service"
+                  ]
+                },
+                {
+                  "tag": "p",
+                  "classes": [],
+                  "href": null,
+                  "children": [
+                    "Pick routine cleaning or a one-time reset and tell us which rooms need attention."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "li",
+              "classes": [],
+              "href": null,
+              "children": [
+                {
+                  "tag": "h3",
+                  "classes": [],
+                  "href": null,
+                  "children": [
+                    "Agree on the details"
+                  ]
+                },
+                {
+                  "tag": "p",
+                  "classes": [],
+                  "href": null,
+                  "children": [
+                    "Confirm what the cleaning will cover and choose a date and time."
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "li",
+              "classes": [],
+              "href": null,
+              "children": [
+                {
+                  "tag": "h3",
+                  "classes": [],
+                  "href": null,
+                  "children": [
+                    "Plan for arrival"
+                  ]
+                },
+                {
+                  "tag": "p",
+                  "classes": [],
+                  "href": null,
+                  "children": [
+                    "Before cleaning day, share entry instructions and let us know about any pets."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "nodes": [
+        {
+          "tag": "div",
+          "classes": [
+            "panel",
+            "wide",
+            "stack"
+          ],
+          "href": null,
+          "children": [
+            {
+              "tag": "h2",
+              "classes": [],
+              "href": null,
+              "children": [
+                "Request a cleaning"
+              ]
+            },
+            {
+              "tag": "p",
+              "classes": [
+                "quiet"
+              ],
+              "href": null,
+              "children": [
+                "Inquiry submission is unavailable in this prototype. Use sample details to try the form."
+              ]
+            },
+            {
+              "tag": "div",
+              "classes": [],
+              "href": null,
+              "children": [
+                "TIDY_STUDIO_DEMO_CONTACT_FORM"
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "a",
+          "classes": [
+            "button-secondary"
+          ],
+          "href": "#services",
+          "children": [
+            "Review cleaning services"
+          ]
+        }
+      ]
+    }
+  ]
+}
